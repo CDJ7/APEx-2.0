@@ -41,6 +41,7 @@ class Nav2Adapter:
         self._lock = threading.Lock()
         self._pose: Pose = initial_pose or (0.0, 0.0, 0.0)
         self._battery = 100.0
+        self._charging = False
         self._status = NavStatus.IDLE
         self._task = ""                       # "nav" | "dock" | "undock" | ""
         self._ready = False
@@ -108,9 +109,18 @@ class Nav2Adapter:
             self._pose = (p.x, p.y, yaw)
 
     def _on_battery(self, msg: BatteryState) -> None:
-        if not math.isnan(msg.percentage):
-            with self._lock:
+        with self._lock:
+            if not math.isnan(msg.percentage):
                 self._battery = float(msg.percentage) * 100.0
+            # charging: the power supply says so, or current flows into the battery (BatteryState: + = charging)
+            self._charging = (msg.power_supply_status in (BatteryState.POWER_SUPPLY_STATUS_CHARGING,
+                                                          BatteryState.POWER_SUPPLY_STATUS_FULL)
+                              or (not math.isnan(msg.current) and msg.current > 0.05))
+
+    def is_charging(self) -> bool:
+        """True while the dock is charging the battery (checked after every docking)."""
+        with self._lock:
+            return bool(self._charging) and self.is_docked()
 
     def _stamped(self, x: float, y: float, yaw: float):
         return self._nav.getPoseStamped([x, y], math.degrees(yaw))

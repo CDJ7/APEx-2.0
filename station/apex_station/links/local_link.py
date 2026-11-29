@@ -6,8 +6,11 @@ FlexBase) behind the **real** allow-listed :class:`apex_plc_bridge.client.PlcCli
 kinematic TurtleBot stand-in, on a background thread. Nothing here needs ROS, so the station
 HMI can be developed, demonstrated and tested on any computer (Windows included).
 
+The site is the Room 101 route graph + zones by default (stations 1-3, drop-off, dock - the same
+files the real robot uses, map frame = room frame); ``site="lab"`` gives the original lab.yaml loop.
+
 Simulation-only extras (shown in the GUI's *Simulation* panel only in this mode): inject a
-cell fault, block a corridor.
+cell fault, place test obstacles (``maps/apex_lab/scenarios.yaml``), break the charger.
 """
 
 from __future__ import annotations
@@ -21,13 +24,12 @@ from apex_station.paths import ensure_apex_packages
 
 ensure_apex_packages()
 
-from apex_bringup.lab_model import LabModel  # noqa: E402
 from apex_bringup.paths import config_file  # noqa: E402
 from apex_cell_sim.cell_model import CellModel, CellTiming, FaultInjection  # noqa: E402
 from apex_orchestrator.config import load_job_config  # noqa: E402
 from apex_orchestrator.job_machine import Job, JobMachine, OrderLine  # noqa: E402
-from apex_orchestrator.router import LoopRouter  # noqa: E402
-from apex_orchestrator.sim_nav import KinematicNav, barriers_from_lab  # noqa: E402
+from apex_orchestrator.sim_nav import KinematicNav  # noqa: E402
+from apex_orchestrator.site_setup import load_site  # noqa: E402
 from apex_plc_bridge.client import InProcessBackend, PlcClient  # noqa: E402
 from apex_plc_bridge.tags import TagSpec  # noqa: E402
 from apex_tilt.port import InProcessTilt  # noqa: E402
@@ -39,24 +41,29 @@ from apex_station.links.base import (  # noqa: E402
 log = logging.getLogger("station.link.sim")
 
 CHARGE_PCT_PER_S = 0.25          # simulated charging on the dock
+STOP_DISTANCE_M = 0.20           # the 20 cm stop rule (job_timeouts / collision monitor on the robot)
 
 
 class LocalJobLink(JobLink):
     mode = "sim"
 
-    def __init__(self, time_scale: float = 4.0, timing: CellTiming | None = None, period_s: float = 0.05):
-        self.lab = LabModel.load()
+    def __init__(self, time_scale: float = 4.0, timing: CellTiming | None = None, period_s: float = 0.05,
+                 site: str = "room101", receipt_mode: str | None = None):
         self.spec = TagSpec.load(config_file("plc_tags.yaml"))
         timeouts, policy, router_cfg = load_job_config(config_file("job_timeouts.yaml"))
+        if receipt_mode:
+            policy.receipt_mode = receipt_mode
+        self.site = load_site(site, router_cfg)
         self.cell = CellModel(self.spec, "D", timing or CellTiming(), FaultInjection())
         self.plc = PlcClient(self.spec, InProcessBackend(self.cell))
         self.plc.connect()
-        dock = self.lab.poses["dock"]
-        self.nav = KinematicNav(dock.x, dock.y, dock.yaw)
-        self.poses = {n: (p.x, p.y, p.yaw) for n, p in self.lab.poses.items()}
+        dx, dy, dyaw = self.site.dock_pose
+        self.nav = KinematicNav(dx, dy, dyaw, dock_xy=(dx, dy), staging_xy=self.site.staging,
+                                stop_distance=STOP_DISTANCE_M if site == "room101" else 0.0, charge_per_s=0.0)
+        self.poses = dict(self.site.poses)
         self.tilt = InProcessTilt()          # the motorised return tray on the robot (simulated)
-        self.machine = JobMachine(self.nav, self.plc, LoopRouter(list(self.lab.corners.values()), **router_cfg),
-                                  self.poses, timeouts, policy, on_event=self._on_machine_event, tilt=self.tilt)
+        self.machine = JobMachine(self.nav, self.plc, self.site.router, self.poses, timeouts, policy,
+                                  on_event=self._on_machine_event, tilt=self.tilt, in_zone=self.site.in_zone)
         self.time_scale = float(time_scale)
         self.period_s = period_s
         self._lock = threading.RLock()
@@ -92,7 +99,7 @@ class LocalJobLink(JobLink):
             self._last_now = now
             self.cell.tick(now)
             self.nav.update(now)
-            if self.nav.is_docked():
+            if self.nav.is_charging():
                 self.nav.battery = min(100.0, self.nav.battery + CHARGE_PCT_PER_S * dt)
             self.tilt.update(now, moving=self.nav.status().value == "running")
             self.machine.tick(now)
@@ -166,15 +173,24 @@ class LocalJobLink(JobLink):
         with self._lock:
             self.cell.faults = FaultInjection()
             self.tilt.ctrl.backend.jam = False
+            self.nav.charger_ok = True
+
+    def set_charger(self, ok: bool) -> None:
+        """Simulate a dock that does not charge (the robot must notice, re-dock, then fault)."""
+        with self._lock:
+            self.nav.charger_ok = bool(ok)
+
+    def obstacle_names(self) -> list[str]:
+        return sorted(self.site.obstacles)
 
     def set_obstacles(self, names: list[str]) -> None:
-        """Place lab.yaml obstacles (``barrier_north`` / ``barrier_south``) in front of the simulated robot."""
+        """Place test obstacles (``scenarios.yaml``, e.g. ``barrier_top``) in the simulated room."""
         with self._lock:
-            unknown = set(names) - set(self.lab.obstacles)
+            unknown = set(names) - set(self.site.obstacles)
             if unknown:
                 raise LinkError(f"unknown obstacles {sorted(unknown)}")
             self.obstacles = list(names)
-            self.nav.barriers = barriers_from_lab(self.lab, self.obstacles, self.lab.raw["corridor_width"])
+            self.nav.barriers = self.site.barriers(self.obstacles)
         log.warning("SIM obstacles: %s", self.obstacles or "none")
 
     # ------------------------------------------------------------------ internals
@@ -194,8 +210,10 @@ class LocalJobLink(JobLink):
             "job": {"step": s["step"], "since_s": s["since_s"], "job_id": s["job_id"], "destination": s["destination"],
                     "expected": s["expected"], "counted": s["counted"], "queue": s["queue"],
                     "fault_code": s["fault_code"], "fault_text": s["fault_text"], "route": s["route"],
-                    "route_xy": s["route_xy"], "blocked_xy": s["blocked_xy"], "not_loaded": s["not_loaded"]},
+                    "route_xy": s["route_xy"], "blocked_xy": s["blocked_xy"], "not_loaded": s["not_loaded"],
+                    "blocked_edges": s.get("blocked_edges", {})},
             "robot": {"x": x, "y": y, "yaw": yaw, "battery": self.nav.battery_pct(), "docked": self.nav.is_docked(),
+                      "charging": self.nav.is_charging(),
                       "tray": self.tilt.state(), "tray_fault": self.tilt.fault_text()},
             "cell": {"connected": bool(t), "backend": "sim", "mode": int(t.get("Cell_Mode", 0)),
                      "mode_name": CELL_MODES.get(int(t.get("Cell_Mode", 0)), "?"),

@@ -51,7 +51,7 @@ def test_receiving_page_closes_order(qapp, sim, monkeypatch):
     import apex_station.ui.pages.receiving as rec
     monkeypatch.setattr(rec, "confirm", lambda *a, **k: True)
     win = _window(sim)
-    o = sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 2}])
+    o = sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 2}])
     assert sim.run_until(lambda: sim.order_status(o["id"]) == "Delivered")
     _drain(qapp)
     page = win.pages[NAV.index("Receiving")].tab
@@ -72,7 +72,7 @@ def test_robot_page_reflects_fault_and_sim_banner(qapp, sim):
     win = _window(sim)
     page = win.pages[NAV.index("Robot & Cell")]
     sim.link.inject_fault("pick_fail_part", 1)
-    sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 1}])
+    sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 1}])
     assert sim.run_until(lambda: sim.job_step() == "FAULT")
     page.update_status(sim.core.status())
     assert page.btn_reset.isEnabled() and not page.btn_resume.isEnabled()

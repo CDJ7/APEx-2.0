@@ -1,0 +1,24 @@
+# Test obstacles for the Room 101 site (map frame = room frame, m). Used by the Gazebo worlds
+# (generate_site.py -> worlds/apex_room101_<scenario>.sdf) and the headless simulation
+# (apex_orchestrator.site_setup / demo_site.py). Boxes sit on the floor: center [x, y], size [sx, sy, sz].
+#
+# A barrier closes the free floor across a path edge (wall-to-island), so Nav2 cannot drive round it;
+# an avoidable box leaves room beside it.
+
+obstacles:
+  box_top:        {center: [15.60, 5.50], size: [0.40, 0.40, 0.40], note: "on the top edge, room to pass (avoidable)"}
+  # spans measured on the map (free floor between objects): the barriers close that side completely
+  barrier_top:    {center: [15.60, 5.725], size: [0.30, 3.05, 0.60], note: "closes the top edge east of Station 2: FlexBase (4.20) to the objects at y 7.25"}
+  barrier_bottom: {center: [12.40, 1.675], size: [0.30, 2.81, 0.60], note: "closes the bottom edge: bottom-wall objects (0.27) to the middle island block (3.08)"}
+  barrier_s2:     {center: [13.34, 5.80], size: [0.60, 0.20, 0.60], note: "on the Station 2 spur - open floor both sides: the kinematic robot stops (fault); Nav2 in Gazebo may drive round it (off-path)"}
+  barrier_left:   {center: [8.80, 3.90], size: [2.68, 0.30, 0.60], note: "closes the left edge: objects at x 7.46 to the west island block (10.14)"}
+  wall_test:      {center: [15.60, 2.26], size: [0.30, 0.80, 0.60], note: "straight across the bottom edge - for the 20 cm stop measurement"}
+
+scenarios:                    # name -> obstacles present (+ what the test expects)
+  normal:         []
+  obstacle:       [box_top]
+  blocked_top:    [barrier_top]
+  blocked_bottom: [barrier_bottom]
+  blocked_both:   [barrier_top, barrier_bottom]
+  blocked_spur:   [barrier_s2]
+  stop_distance:  [wall_test]

@@ -1,98 +1,88 @@
-# APEx 2.0 — Main path, zones and routing in Room 101
+# APEx 2.0 — Room 101: main path, stations, routing, stopping and rerouting
 
-**Stage:** Learning-Based Navigation / real-room navigation. **Status: checkpoint 1 - DRAFT,
-waiting for the team's answers (§6).** No navigation code is written until the team approves
-this page.
+**Stage:** Learning-Based Navigation / real-room navigation (team brief of 2026-11-29: "Annotated lab
+map, main path, and obstacle / rerouting policies").
 
-The team drew the robot's main path and the stations on the real Room 101 map
-(`docs/maps/apex_layout_drawn.png`). This page records how that drawing became a route graph,
-zones and stop poses, every measurement behind them, and what is still to decide. It is also
-the plan for the later parts (default routing, 20 cm stop policy, OAK-D vision, rerouting,
-simulation tests).
+**Status (2026-11-29)**
+
+| Part | What | Status |
+|---|---|---|
+| 1 | Map cleanup + annotation: route graph, zones, stop poses, preferred-path mask, labeled map | ✅ **approved at checkpoint 1** (team answers in §2) |
+| 2 | Default routing on the main path, three stations + drop-off + dock everywhere | ✅ built + tested headless (orchestrator, station HMI, REST, launch files) |
+| 3 | 20 cm stop policy (Collision Monitor, lidar + OAK-D depth), slowdown zone, inflation | ⚙️ **configured** (`nav2_room101.yaml`), checked by tests and in the headless sim; **not run with Nav2 yet** |
+| 4 | Vision: person / moving / static classification on the OAK-D | ⏳ not started (needs DepthAI on the robot); headless "person crosses" scenario only checks stop-and-wait |
+| 5 | Rerouting: blocked edges, replan, clean fault, expiry, log, GUI | ✅ graph replan / fault / expiry / log / GUI built. ⏳ off-path detour with the mask, operator "clear edge" button |
+| — | 7 Gazebo scenarios (checkpoint 2) | ⚙️ worlds generated + validated, **7/7 pass headless**; Gazebo + Nav2 runs blocked here (ROS 2 cannot be installed in the cloud sandbox) - run them on the Ubuntu laptop (§8) |
+
+Everything below is in the frame of the map the robot localises on - the team's merged Room 101
+map `apex_mapping/Connor_Room101/maps/room101_merged.yaml` (**room frame**: origin at the floor's
+lower-left corner, x along the long wall, metres, 0.05 m/pixel, 413 × 219 px, origin (−0.5, −0.5)).
+**That map is never modified** - every new thing is a separate layer on top of it.
+
+---
+
+## 1. The drawing and the result
 
 | | |
 |---|---|
 | ![as drawn](maps/apex_layout_drawn.png) | ![cleaned](../ros2_ws/src/apex_bringup/maps/apex_lab/apex_lab_labeled.png) |
-| as drawn by the team | cleaned: straight path, zones, stop poses (arrows) |
+| the team's drawing (cyan path, green drop-off, blue / red / magenta stations, dock circle) | cleaned: straight path with edge ids, zones, stop poses (arrows), FlexBase keepout (hatched) |
 
-Full-size side by side: [`maps/apex_layout_drawn_side_by_side.png`](maps/apex_layout_drawn_side_by_side.png) ·
-drawing over the cleaned path: [`maps/apex_layout_drawn_overlay.png`](maps/apex_layout_drawn_overlay.png).
+Drawing on top of the cleaned path: [`maps/apex_layout_drawn_overlay.png`](maps/apex_layout_drawn_overlay.png) ·
+side by side: [`maps/apex_layout_drawn_side_by_side.png`](maps/apex_layout_drawn_side_by_side.png) ·
+mask: [`preferred_path_mask_preview.png`](../ros2_ws/src/apex_bringup/maps/apex_lab/preferred_path_mask_preview.png).
 
----
+### How the drawing was read (`route_layout --drawing`)
 
-## 1. Files
+* The drawing is a screenshot of the merged-map figure. The plot frame was found at pixels
+  x 74.5–1258.5, y 72.5–700.5 (**57.34 px/m**), shifted (−1, −1) px for the best fit: **94.5 %** of
+  the screenshot's dark pixels land on walls / objects of the map → the drawing lines up to ~2 cm.
+* Strokes (room frame, m; `docs/maps/apex_layout_drawn_measured.json`):
+
+  | Colour | Meaning | x | y | centre |
+  |---|---|---|---|---|
+  | cyan | main path | 8.51–18.71 | 1.25–7.09 | – |
+  | blue | Station 1 | 8.12–9.40 | 0.55–0.85 | (8.76, 0.70) |
+  | red | Station 2 | 12.66–14.11 | 6.69–7.02 | (13.37, 6.88) |
+  | magenta | Station 3 | 18.97–19.27 | 6.55–7.34 | (19.11, 6.95) |
+  | green | drop-off | 16.88–17.35 | 3.10–3.50 | (17.11, 3.29) |
+
+* Island blocks in the map: west x 10.08–12.05, middle 12.3–14.38, **east (FlexBase) 14.80–16.80
+  × 3.10–4.25** (with clutter to 17.28 at its north-east end).
+* The blue circle at (19.1, 2.5) is the dock marker: the measured dock pose is (19.03, 2.49, −11.45°)
+  (`Connor_Room101/blueprint/room101_dock.yaml`).
+
+## 2. Team decisions (checkpoint 1, 2026-11-29)
+
+| Question | Answer | Where it went |
+|---|---|---|
+| Which block is the FlexBase? | **The east block, left of the drop-off** | `lab.yaml` `room.flexbase_in_room: [15.80, 3.68, 0]` (centre of the block in the map, [TBD: tape-check]); keepout polygon in `route_graph.yaml` |
+| Drop-off zone | **Loads parts onto the TurtleBot from the gravity chute.** The robot may face any direction as long as it is lined up with the drop zone - **exact line-up to be specified later** | `zones.yaml` `dropoff`: stop pose on the lane beside the mark (17.80, 3.30) until then; zone = mark + lane |
+| Dock | **The circle on the right wall.** Whenever no delivery is in progress, or the battery is low, the robot goes there and **must be charging** | `zones.yaml` `dock`; job machine: idle → dock, `CHARGE_CHECK` after every docking (§4) |
+| Arrival at a station | The robot only has to get **in or partly in** the zone (depending on what stands in it) and **wait a little** - no laptops at the stations yet | zone polygons; `in_zone` arrival; `receipt_mode: auto`, **`receipt_auto_s: 15`** |
+| Left edge (drawn x 9.50, 0.55 m from the block) | **Move to x 9.00** (1.05 m clearance) | `route_graph.yaml` |
+| Wait time at a station | **15 s** | `job_timeouts.yaml` |
+| Damaged parts | **A separate bin spot**, marked later | no `return_bin` zone yet → damaged parts are taken off at the station and the operator confirms the count (`AWAIT_RETURN_CONFIRM` there) |
+| Simulation | Walls may be edited, the **map's dimensions must not change**; sim names should reflect the new map | Gazebo world `apex_room101` built from the map (same size / origin) |
+| Bottom edge | kept at y 2.26 as drawn (0.75 m clearance) | `route_graph.yaml` |
+
+## 3. The layout (files and numbers)
+
+### Files (`ros2_ws/src/apex_bringup/maps/apex_lab/`)
 
 | File | What | Edited by |
 |---|---|---|
-| `docs/maps/apex_layout_drawn.png` | the team's hand drawing on the merged-map figure | team |
-| `docs/maps/apex_layout_drawn_measured.json` | the drawing registered to the map; every colour stroke in room coordinates | generated (`route_layout --drawing`) |
-| `ros2_ws/src/apex_bringup/maps/apex_lab/route_graph.yaml` | **the main path**: nodes, straight edges with ids (`bottom`, `right_n`, `s2_spur`, …), `kind: loop|spur`, robot radius / stop distance / mask settings | by hand, reviewed with the team |
-| `…/maps/apex_lab/zones.yaml` | drop-off, stations 1-3, dock: drawn station area, robot standing polygon, approach pose, stop pose | by hand, reviewed with the team |
-| `…/maps/apex_lab/preferred_path_mask.{pgm,yaml}` | Nav2 costmap filter mask: free along the path, up to 35 % of lethal off it | generated |
-| `…/maps/apex_lab/route_report.json` | clearance per edge and pose | generated |
-| `…/maps/apex_lab/apex_lab_labeled.png` | for people (docs, station GUI) - navigation never reads it | generated |
-| `…/maps/apex_lab/preferred_path_mask_preview.png` | what the mask costs, in colour | generated |
-| `apex_bringup/route_layout.py` | the tool: `ros2 run apex_bringup route_layout [--drawing <png>] [--check]` | code |
-| `ros2_ws/tests/test_route_layout.py` | graph connected, loop is one cycle, every edge and pose on free floor with clearance, stop poses ≥ 20 cm from the station, mask never lethal, generated files fresh, drawing registration | code |
+| `route_graph.yaml` | nodes, straight edges with ids (`kind: loop` / `spur`), robot radius 0.19, stop distance 0.20, mask settings, **FlexBase keepout polygon** | hand, reviewed by the team |
+| `zones.yaml` | drop-off, Station 1-3, dock: drawn station area, standing polygon, approach + stop pose | hand, reviewed by the team |
+| `scenarios.yaml` | test obstacles (room frame) and which are present in each scenario | hand |
+| `preferred_path_mask.{pgm,yaml}` | Nav2 KeepoutFilter mask: 0 on the path → 35 % of lethal off it; FlexBase keepout lethal | `route_layout` |
+| `route_report.json` | clearance per edge / pose | `route_layout` |
+| `apex_lab_labeled.png`, `preferred_path_mask_preview.png` | pictures for people / the station GUI | `route_layout` |
 
-**The existing map is never modified.** Everything is in the frame of the map the robot
-localises on - `apex_mapping/Connor_Room101/maps/room101_merged.yaml` (the 96 %-seen map from
-the dock-anchored run 20261127_1717): the **room frame**, origin at the floor's lower-left corner,
-x along the long wall, metres, 0.05 m/pixel, 413 × 219 pixels, origin (−0.5, −0.5). The route
-graph, zones and mask are separate layers on top.
-
-After editing `route_graph.yaml` or `zones.yaml`:
-
-```bash
-ros2 run apex_bringup route_layout          # or: python3 ros2_ws/src/apex_bringup/apex_bringup/route_layout.py
-python3 -m pytest ros2_ws/tests/test_route_layout.py -q
-```
-
-## 2. How the drawing was read
-
-1. **Registration.** The drawing is a screenshot of the merged-map figure (matplotlib, axes
-   extent = map extent). The plot frame was found at pixels x 74.5-1258.5, y 72.5-700.5
-   (57.34 px per metre, the same in x and y), then shifted by (−1, −1) px for the best fit.
-   **94.5 % of the dark pixels in the screenshot land on walls / objects of the map** - the
-   drawing and the map line up to about 2 cm (one screenshot pixel = 1.7 cm; a map cell is 5 cm).
-   The terminal icon at (5.2, 4.1) is grey, not one of the colours, and is ignored.
-2. **Strokes** (room frame, m - `apex_layout_drawn_measured.json`):
-
-   | Colour | Meaning | x | y | centre |
-   |---|---|---|---|---|
-   | cyan | main path | 8.51-18.71 | 1.25-7.09 | - |
-   | blue | Station 1 | 8.12-9.40 | 0.55-0.85 | (8.76, 0.70) |
-   | red | Station 2 | 12.66-14.11 | 6.69-7.02 | (13.37, 6.88) |
-   | magenta | Station 3 | 18.97-19.27 | 6.55-7.34 | (19.11, 6.95) |
-   | green | drop-off / receive | 16.88-17.35 | 3.10-3.50 | (17.11, 3.29) |
-
-   Cyan centre lines (median of the stroke): bottom edge y 2.26 · left edge x 9.50 · top edge
-   y 5.30 at the west end rising to 5.52 at the east end · right edge x 17.84 (y 2.26-7.09) ·
-   Station 2 spur x 13.34 up to y 6.54 · Station 3 spur y 6.95 out to x 18.71 · Station 1 spur
-   x 8.68 down to y 1.25 (the bottom edge runs on west to x 8.51 to reach it).
-3. **Your reading vs the measurement:** all within 0.1 m, except the **left edge clearance**:
-   the left island block's west face is at x 10.08 (not 10.0), so the drawn left edge (x 9.50)
-   has **0.55 m** to it, not 0.4 m. That is still only 0.16 m more than the 0.39 m the stop rule
-   needs (radius 0.19 + 0.20), so it would run in the slowdown zone - the proposal to move it
-   west stands (§3, Q3).
-4. **Island blocks** (from the map): west block x 10.08-12.05, middle block x 12.3-14.38, east
-   block x 14.62-17.28 (with clutter at its east end), all y ≈ 3.03-4.53.
-5. **The blue circle icon** at (19.1, 2.5) is the dock marker of the merged-map figure: the
-   team's dock pose is room (19.03, 2.49), yaw −11.45° (`Connor_Room101/blueprint/room101_dock.yaml`).
-   So it is the **dock**, not the robot.
-
-## 3. The cleaned layout (draft)
-
-Straightened into axis-parallel segments with square corners. Moves from the drawing:
-
-| Segment | Drawn | Cleaned | Move | Why |
-|---|---|---|---|---|
-| left edge | x 9.50 | **x 9.00** | 0.50 m west | proposed by the team for clearance - **needs your OK (> 0.3 m)** |
-| top edge | y 5.30-5.52 (sloped) | y 5.50 | ≤ 0.20 m | straight; the free space between the island (top 4.53) and the bench row (≈ 6.55) is centred at ≈ 5.54 |
-| right edge | x 17.84 | x 17.80 | 0.04 m | centred between the island's east end (17.28) and the objects on the east wall (18.32) |
-| bottom edge | y 2.26 | y 2.26 | 0 | kept as drawn. The free space below the island is centred at ≈ 1.8 (0.46 m lower) - not moved, it needs your OK and the drawn line already has 0.75 m clearance |
-| spurs | ends at 1.25 / 6.54 / 18.71 | stop poses at 1.30 / 6.25 / 18.55 | ≤ 0.29 m | stop poses keep the robot's body ≥ 0.20 m from the drawn station mark |
-| dock spur | not drawn | DOCK_J (17.80, 2.61) → staging (18.44, 2.61) | - | **proposal** - the robot has to get to its dock |
+Code: `apex_bringup/route_layout.py` (drawing measurement, clearance, mask, pictures),
+`apex_bringup/site.py` (loads graph + zones; zone arrival; pure Python),
+`apex_orchestrator/graph_router.py`, `apex_orchestrator/site_setup.py`,
+`apex_bringup/generate_site.py` (Gazebo worlds), `apex_orchestrator/demo_site.py` (headless scenarios).
 
 ### Route graph (room frame, m)
 
@@ -101,127 +91,174 @@ Straightened into axis-parallel segments with square corners. Moves from the dra
           │ s2_spur                   │ s3_up
 TL (9.00,5.50) ── top_w ── S2_J (13.34,5.50) ── top_e ── TR (17.80,5.50)
   │                                                         │ right_n
-  │ left                                                 DROP_J (17.80,3.30)  ← drop-off stop (90°)
+  │ left                [FlexBase keepout 14.50-16.85 x 2.80-4.55]   DROP_J (17.80,3.30) ← drop-off stop (90°)
   │                                                         │ right_m
-  │                                                       DOCK_J (17.80,2.61) ── dock_spur ── DOCK_A (18.44,2.61) → dock
+  │                                                       DOCK_J (17.80,2.61) ── dock_spur ── DOCK_A (18.44,2.61) → dock (19.03,2.49,−11.45°)
   │                                                         │ right_s
 BL (9.00,2.26) ───────────── bottom ─────────────────── BR (17.80,2.26)
   │ s1_link
 S1_J (8.68,2.26) ── s1_spur ── S1_A (8.68,1.70) → Station 1 stop (8.68,1.30, −90°)
 ```
 
-Loop edges (one cycle round the island): `bottom`, `right_s`, `right_m`, `right_n`, `top_e`,
-`top_w`, `left`. Spurs (dead ends): `s1_link`+`s1_spur`, `s2_spur`, `s3_up`+`s3_spur`, `dock_spur`.
+### Clearance (`route_report.json`)
 
-### Zones
+Need **0.39 m** from the path centre line to anything (robot radius 0.19 + stop distance 0.20),
+0.49 m comfortable. No edge fails.
 
-| Zone | Drawn mark (station area) | Approach | Stop | Facing |
-|---|---|---|---|---|
-| Drop-off (green) | x 16.90-17.35, y 3.10-3.50 - overlaps the east end of the east block | on the loop, (17.80, 3.30) | (17.80, 3.30) | 90° along the lane **[Q2]** |
-| Station 1 (blue) | x 8.10-9.40, y 0.55-0.85 (bottom wall) | (8.68, 1.70) | (8.68, 1.30) | −90° (the station) |
-| Station 2 (red) | x 12.65-14.10, y 6.70-7.00 (bench row) | (13.34, 5.85) | (13.34, 6.25) | 90° (the station) |
-| Station 3 (magenta) | x 18.95-19.25, y 6.55-7.35 (east wall) | (18.15, 6.95) | (18.55, 6.95) | 0° (the station) |
-| Dock | room101_dock.yaml | staging (18.44, 2.61) | (19.03, 2.49) | −11.45° (Create 3 docks itself) |
+| Edge | Length | Clearance | | Edge | Length | Clearance |
+|---|---|---|---|---|---|---|
+| bottom | 8.80 m | 0.75 m | | left (x 9.00) | 3.24 m | 1.05 m |
+| right_s | 0.35 m | 1.08 m | | s1_link / s1_spur | 0.32 / 0.56 m | 1.25 m |
+| right_m | 0.69 m | 0.63 m | | s2_spur | 0.35 m | 1.30 m |
+| **right_n** | 2.20 m | **0.50 m (tightest)** | | s3_up / s3_spur | 1.45 / 0.35 m | 0.78 m |
+| top_e | 4.46 m | 0.94 m | | dock_spur | 0.64 m | 0.81 m |
+| top_w | 4.34 m | 1.25 m | | | | |
 
-Each zone's `polygon` (in `zones.yaml`) is a 0.70 × 0.70 m square round the stop pose - the
-robot (Ø 0.38 m) with 0.16 m margin each side.
+Stop poses: Station 1 / 2 / 3 keep the robot's body ≥ 0.20 m from the drawn station mark (tested);
+the drop-off stop is 0.26 m from the green mark - the final line-up under the chute will be closer
+than 20 cm and needs a docking-style exception there (**⚠ RA**, team decision when the drop zone is
+specified).
 
-## 4. Clearance report
+### Preferred-path mask
 
-Clearance = distance from the path centre line to the nearest occupied map cell. The stop rule
-needs **0.39 m** (Nav2 footprint radius 0.19 m + 0.20 m stop distance) or the robot would stop on
-its own path; **0.49 m** is called comfortable (+0.10 m margin). `route_report.json` has the
-details (point of minimum clearance, nearest obstacle, clearance to unseen floor).
+Nav2 **KeepoutFilter**, same grid as the map: no extra cost within 0.30 m of a path edge, rising
+over 0.60 m to **35 % of lethal** (cost 89 / 254) elsewhere - never lethal, so the planner can leave
+the path for a detour - and the **FlexBase keepout polygon lethal**. Checked against the Nav2 Jazzy
+source: map_server scale mode turns grey p into occupancy 100·(255−p)/255 (`free_thresh 0`,
+`occupied_thresh 1`), `CostmapFilter::getMaskCost` maps occupancy o to cost o·254/100, KeepoutFilter
+writes it where higher than the existing cost.
 
-| Edge | Length | Clearance | Status | Tightest at | Against |
-|---|---|---|---|---|---|
-| bottom | 8.80 m | 0.75 m | ok | (10.65, 2.26) | west block, south face |
-| right_s | 0.35 m | 1.08 m | ok | (17.80, 2.61) | objects on the east wall |
-| right_m | 0.69 m | 0.63 m | ok | (17.80, 3.25) | objects on the east wall (18.38, 3.58) |
-| **right_n** | 2.20 m | **0.50 m** | ok - **tightest edge** | (17.80, 3.88) | objects on the east wall (18.32, 3.88); island east end 0.52 m the other side |
-| top_e | 4.46 m | 0.94 m | ok | (17.80, 5.50) | east-wall objects |
-| top_w | 4.34 m | 1.25 m | ok | (11.69, 5.50) | bench row |
-| left (x 9.00) | 3.24 m | 1.05 m | ok | (9.00, 3.88) | west block (10.08) |
-| *left as drawn (x 9.50)* | *3.15 m* | *0.55 m* | *ok, but in the slowdown zone* | *(9.50, 3.86)* | *west block* |
-| s1_link / s1_spur | 0.32 / 0.56 m | 1.25 m | ok | | |
-| s2_spur | 0.35 m | 1.30 m | ok | | |
-| s3_up / s3_spur | 1.45 / 0.35 m | 0.78 m | ok | (17.80, 6.95) | object at (17.12, 7.33) |
-| dock_spur | 0.64 m | 0.81 m | ok | | |
+## 4. Default routing and the job (Part 2)
 
-| Pose | Clearance | Note |
+* **Router:** `GraphRouter` (A* / Dijkstra over `route_graph.yaml`). The robot joins the graph at the
+  nearest point of the nearest edge; the goal hangs on its zone's approach node; the shortest path over
+  unblocked edges wins (= the **shorter way round the island**); the second candidate is the best path
+  avoiding the first one's loop edges (= the other way round). Waypoints go to Nav2 as
+  `navigateThroughPoses` via TurtleBot4Navigator (`nav2_adapter.py`), then the stop pose.
+* **Nav2 Route Server:** `nav2_route` **is in Jazzy** (1.3.14 in the `jazzy` branch, also in the
+  RoboStack Jazzy packages); it reads GeoJSON graphs. Our own router was chosen for now because it is
+  testable without ROS, shares one code path with the station's built-in simulation, and the job
+  machine needs edge-level blocking + clean faults anyway. Moving to the Route Server later only
+  needs a GeoJSON export of the same `route_graph.yaml`.
+* **Poses come from `zones.yaml`, never from code.** Aliases for the job machine: `transfer` /
+  `transfer_staging` = drop-off stop / approach, `dock` = dock staging (the base docks itself from
+  there), `return_drop` = a `return_bin` zone once the team marks one.
+* **The job** (`job_machine.py`, unchanged steps + two new ones):
+  undock → drop-off (gravity chute loads, PLC handshake mode D) → station (shorter way) → **arrived when
+  the footprint is in / partly in the zone** (also when Nav2 stopped short because of objects in it) →
+  wait **15 s** (`receipt_mode: auto`) → booked as delivered → next job or **dock → `CHARGE_CHECK`**:
+  the battery must report charging within `charge_check` (30 s), else re-dock (`dock_retries` 2), then
+  fault `NOT_CHARGING`. Idle and off the dock for `idle_dock_s` (5 s), or battery below
+  `battery_dock_pct` → back to the dock.
+* **Three stations everywhere:** station HMI destinations Station 1 / 2 / 3 (`station.yaml`), REST
+  `/api/destinations`, orchestrator `site:=room101` (default), `demo_client`, launch files.
+  `site:=lab` keeps the original lab.yaml loop (stations A / B, tilt-tray return) for the RL environment
+  and the old demos.
+
+## 5. Stopping 20 cm from objects (Part 3)
+
+`ros2_ws/src/apex_bringup/config/nav2_room101.yaml` (merged on top of TurtleBot 4's `nav2.yaml` by
+`sim.launch.py` / `robot.launch.py` when `site:=room101`):
+
+| Polygon | Shape | Action | Value |
+|---|---|---|---|
+| `StopZone` | circle | stop | radius **0.39 m** = footprint 0.19 + **0.20** (test: must equal `robot_radius + stop_distance` in `route_graph.yaml`) |
+| `SlowZone` | circle | slowdown | radius 0.60 m, 40 % speed - **[PROPOSED, team to confirm]** |
+| `FootprintApproach` | footprint | approach | TurtleBot 4 default, kept |
+
+Sources: `scan` (RPLIDAR, 0.15–2.0 m height filter) and `depth` (OAK-D point cloud,
+`oakd/rgb/preview/depth/points` in simulation; the real robot's DepthAI topic **[CONFIRM]**), 0.03–0.40 m.
+Inflation 0.35 m (`cost_scaling_factor` 4): the planner still fits the 0.50 m gaps on the right edge.
+
+**Blind spots** (to check on the robot - **⚠ RA**):
+
+| Gap | Why | Covered by |
 |---|---|---|
-| drop-off stop (17.80, 3.30) | 0.63 m to the map; **0.26 m** from the robot's body to the drawn green mark | if the drop-off is a conveyor end the robot must get closer than 20 cm - see Q2 |
-| Station 1 / 2 / 3 stop | 1.00 / 0.86 / 0.72 m to the map | ≥ 0.20 m from the robot's body to the drawn station mark (tested) |
-| dock staging | 0.81 m | |
-| dock | 0.21 m | the robot touches the dock - the Create 3 docks itself; the stop rule must not block docking (Part 3) |
+| Objects lower than the lidar plane (≈ 0.19 m above the floor on the TurtleBot 4 standard - shell 3 cm + lidar 9.9 cm above the Create 3 body, `turtlebot4_description`) | the scan is a single plane | OAK-D depth (forward ~70° only) + Create 3 **bumper** |
+| Objects closer than the RPLIDAR A1M8 minimum range (0.15 m from the lidar ≈ 0 m from the body at the front, the lidar sits near the centre) | min range | the stop zone acts earlier (0.39 m); bumper |
+| Behind and beside the robot below the lidar | camera faces forward | bumper, IR cliff sensors (drops only), slow reverse speed |
+| Glass, black / shiny surfaces | lidar + stereo depth both struggle | CAD walls in the map (glass is solid there), bumper |
+| Table tops / overhangs above the robot | lidar plane under them | depth (up to 0.40 m), map |
 
-**Tightest spots:** the right edge north of the drop-off (0.50 m each side), then the
-drop-off stop itself. With a 0.35 m inflation radius the planner still fits there (it needs
-0.19 m for the footprint); the Part 3 tuning must keep the stop zone from triggering on a
-robot that is centred in this gap.
+Docking: the Create 3 docks itself (action on the base); the stop zone would otherwise block the last
+centimetres - check that the dock action does not go through the Collision Monitor on the real robot.
 
-## 5. Preferred-path mask
+Headless check (`demo_site`): the kinematic robot stops **0.203–0.216 m** from the obstacle in every
+scenario (rule 0.20 m + at most one 0.1 s step at 0.31 m/s).
 
-`preferred_path_mask.yaml` is a Nav2 **KeepoutFilter** mask on the same grid as the map:
-0 extra cost within 0.30 m of a path edge, rising over 0.60 m to **35 % of lethal** (cost 89 of
-254) everywhere else. Never lethal, so the planner can leave the path for a detour but prefers
-it. Checked in the Nav2 Jazzy source: map_server's scale mode turns a grey p into occupancy
-100·(255−p)/255 (with `free_thresh 0`, `occupied_thresh 1`), `CostmapFilter::getMaskCost` turns
-occupancy o into cost o·254/100, and `KeepoutFilter` writes it wherever it is higher than the
-existing cost.
+## 6. Rerouting (Part 5) and what is still open
 
-![mask](../ros2_ws/src/apex_bringup/maps/apex_lab/preferred_path_mask_preview.png)
+* **Blocked edge:** no progress for 20 s (`progress_checker`/kinematic `blocked_timeout_s`) or a Nav2
+  failure → the edge just ahead of the robot is **blocked for `blocked_ttl_s`** (120 s,
+  `job_timeouts.yaml` `router:`) → replan over the remaining edges (the other way round the island). If
+  the robot stands on the blocked edge it leaves it away from the obstacle.
+* **Nothing left** (both sides, or a spur - spurs are dead ends) → clean fault **`NAV_BLOCKED`**, the
+  parts stay on the robot, the GUI shows the fault and the **blocked edges in red** on the Room 101 map;
+  operator Reset → Resume retries.
+* **Expiry:** blocked edges expire after `blocked_ttl_s`.
+* **Log:** every `route`, `direction_blocked` (with the blocked edge ids), `rerouting`,
+  `arrived_in_zone`, `receipt_auto`, `charging`, `redock` event is in the station's job-event log.
+* **Not yet:** the off-path detour through free space with the preferred-path mask (Part 5 step 3),
+  an operator "clear blocked edge" button, the vision-based person / static decision (Part 4: today any
+  obstacle that stays > 20 s blocks the edge; a person who walks on is just waited for). A spur blocked
+  next to its junction is attributed to the loop edge in front of the robot - the result (fault) is the
+  same.
 
-## 6. Questions for the team (checkpoint 1)
+## 7. Simulation results (headless, checkpoint-2 scenarios)
 
-1. **FlexBase:** which island block is the FlexBase cell - west (x 10.1-12.1), middle
-   (12.3-14.4) or east (14.6-17.3)? The FlexBase 6 ft is 1.83 × 1.02 m; the blocks measure about
-   2.0 × 1.5 m in the map (the guarding + clutter). Its keepout zone goes round that block.
-2. **Drop-off (green):** (a) is it where the parts are **loaded onto the robot** as well as where
-   damaged parts are dropped? (b) **Conveyor or gravity chute?** The current design
-   (`TRANSFER_AND_RETURN.md`, decided 2026-11-19) is KUKA → gravity chute → funnel → tray, and
-   damaged parts tilted off into a separate return bin. The drawing has one zone for receiving
-   and damaged parts, and the task says "conveyor". (c) The stop pose: (17.80, 3.30) facing
-   north along the lane (proposed), or facing west toward the island? If the tray has to go
-   under a conveyor end / funnel, the robot's body will be closer than 20 cm to it - the stop
-   rule then needs a precise-docking exception there (an `opennav_docking` final approach with
-   the collision monitor's stop zone reduced only for that pose). That is a safety change, so it
-   is your call **⚠ RA**.
-3. **Left edge:** move it from x 9.50 to **x 9.00** (0.50 m west, clearance 0.55 → 1.05 m)?
-4. **Bottom edge:** keep it at y 2.26 as drawn (0.75 m clearance), or centre it at y ≈ 1.8?
-5. **Dock:** OK to add the dock spur from the right edge (DOCK_J (17.80, 2.61) → staging
-   (18.44, 2.61)) - it is not in the drawing?
-6. **Station stop poses:** stop 0.20 m (+ robot radius) short of the drawn mark, facing it
-   (S1 (8.68, 1.30) facing south, S2 (13.34, 6.25) facing north, S3 (18.55, 6.95) facing east) - or
-   do the stations need the robot side-on (worker reaches the tray from the side)?
-7. **Station names:** "Station 1/2/3" replace "station A/B" everywhere (configs, orchestrator,
-   station HMI, REST API, database)? Is the drop-off also where the operator receives parts at
-   the cell, i.e. "receive" = the old transfer + return combined?
+`python3 -m apex_orchestrator.demo_site --video docs/sim` - real job machine, real PLC client + cell
+simulator (mode D), real route graph + zones, **kinematic robot** (follows the waypoints at 0.31 m/s,
+stops 0.20 m from obstacles, BLOCKED after 20 s). Not Nav2, not Gazebo physics. Results:
+[`sim/results.json`](sim/results.json).
 
-## 7. What changes after approval (plan for Parts 2-5)
+| # | Scenario | Result | Sim time | Notes |
+|---|---|---|---|---|
+| 1 | normal: Station 1, 2, 3 | ✅ 3 delivered, 3 auto receipts, docked + charging | 258 s | routes: drop-off via right; S1 via bottom; S2 via top; S3 via right |
+| 2a | top edge blocked → Station 2 | ✅ rerouted round the bottom; stopped 0.216 m from the barrier | 213 s | blocked `top_e` |
+| 2b | bottom edge blocked → Station 1 | ✅ rerouted round the top; stopped 0.210 m | 214 s | blocked `bottom` |
+| 3 | both blocked → Station 2 | ✅ clean `NAV_BLOCKED` fault, blocked `top_e` + `bottom` shown | 110 s | off-path detour not built yet |
+| 4 | Station 2 spur blocked | ✅ clean `NAV_BLOCKED` fault | 159 s | blocked attributed to `top_e`, `top_w` (§6) |
+| 5 | person crosses the right edge | ✅ stopped 0.215 m, waited, continued, **no reroute** | 86 s | moving box, no vision yet |
+| 6 | wall across the bottom edge | ✅ **stopped 0.203 m** from it, rerouted | 193 s | measured stop distance |
+| 7 | everything blocked | = 3 | | |
 
-* **Three stations + drop-off everywhere:** `zones.yaml` becomes the source of poses for the
-  orchestrator (replacing `lab.yaml` poses `station_a/b`, `transfer`, `return_drop`, `dock`),
-  the station HMI (order destinations, map), the REST API and the docs. `lab.yaml`'s
-  FlexBase island model is re-anchored on the block from Q1 (`room.flexbase_in_room`).
-* **Part 2 - default routing:** Nav2's **Route Server (`nav2_route`) is in Jazzy** - checked in
-  the Nav2 `jazzy` branch (version 1.3.14, Nov 2026): it reads a **GeoJSON** route graph, scores
-  edges with plugins (distance, blocked / penalised edges at run time), can re-route on a
-  blockage and runs operations on nodes / edges. Plan: export `route_graph.yaml` +
-  `zones.yaml` to GeoJSON (generated, never edited by hand), run the Route Server next to Nav2,
-  ask it for the route to a zone's approach node, follow it, then drive to the stop pose. First
-  step on the laptop: `apt-cache policy ros-jazzy-nav2-route` (the binary must be in the apt
-  release, not only in the source branch). Fallback if it is not: A* over the same graph in the
-  orchestrator, sent with `navigateThroughPoses` / TurtleBot4Navigator - the graph file stays
-  the same either way.
-* **Part 3 - 20 cm stop:** Nav2 Collision Monitor (footprint + 0.20 m stop polygon, slowdown
-  polygon, RPLIDAR + OAK-D depth sources), every limit in YAML; blind-spot analysis (RPLIDAR
-  A1M8 minimum range 0.15 m, scan plane height, what the depth camera / bumper / cliff and IR
-  sensors cover).
-* **Part 4 - vision:** person / moving / static classification with an on-camera DepthAI model,
-  fused with lidar tracks, published on a ROS topic; people → stop and wait, never reroute;
-  static objects → wait (10 s) then mark the edge blocked.
-* **Part 5 - rerouting:** blocked edges, graph replan, off-path detours using the mask, clean
-  fault when nothing is left, expiry / operator clearing, reroute log, blocked edges on the GUI map.
-* **Tests:** the seven Gazebo scenarios, with pictures / videos added to this page at
-  checkpoint 2.
+| Normal run | Top edge blocked |
+|---|---|
+| ![normal](sim/normal.gif) | ![blocked top](sim/blocked_top.gif) |
+| **Both sides blocked → fault** | **Person crosses → stop, wait, go** |
+| ![blocked both](sim/blocked_both.gif) | ![person](sim/person.gif) |
+| **Stop 20 cm from a wall** | **Spur blocked → fault** |
+| ![stop distance](sim/stop_distance.gif) | ![spur](sim/blocked_spur.gif) |
+
+Bottom edge blocked: [`sim/blocked_bottom.gif`](sim/blocked_bottom.gif).
+
+## 8. Gazebo + Nav2 (to run on the Ubuntu laptop)
+
+```bash
+cd ros2_ws && colcon build --symlink-install && source install/setup.bash
+ros2 launch apex_bringup sim.launch.py rviz:=true                          # Room 101, robot on the dock
+ros2 launch apex_bringup sim.launch.py scenario:=blocked_top rviz:=true    # + the top-edge barrier
+ros2 launch apex_bringup apex.launch.py receipt_mode:=auto                 # second terminal: APEx stack
+(cd station && python3 -m apex_station.app --link ros)                     # third: order to Station 1/2/3
+ros2 launch apex_bringup demo.launch.py scenario:=full                     # or the scripted demo
+```
+
+* World `worlds/apex_room101[_<scenario>].sdf` (`generate_site.py`): the map's walls (CAD, 2 m) and
+  objects (0.75 m) as boxes in two merged models (117 + ~1 200 boxes), a clean FlexBase box, the
+  chute + funnel (visual) over the drop-off, coloured zone patches, scenario obstacles. Map frame =
+  world frame, so AMCL on `room101_merged.yaml` lines up 1:1. Validated with `gz sdf -k` and loaded in
+  `gz sim -s` (Gazebo Harmonic 8.15) here: real-time factor ≈ 0.9 without the robot.
+* **Not run here:** ROS 2 Jazzy cannot be installed in this cloud sandbox (the ROS apt server is not
+  reachable through the proxy over HTTPS; a conda install from RoboStack was not permitted), so the
+  TurtleBot 4 + Nav2 + Collision Monitor runs, the measured Nav2 stopping distance and screen recordings
+  from Gazebo are the next step on the team's laptop - the scenario names are the same.
+
+## 9. Open items
+
+1. Drop-off line-up under the chute (team will specify) → stop pose + the < 20 cm docking exception **⚠ RA**.
+2. Return-bin spot (team will mark) → `return_bin` zone; until then damaged parts come off at the station.
+3. SlowZone size / ratio (proposed 0.60 m, 40 %).
+4. OAK-D: DepthAI topic names on the real robot; person detector model + frame rate on the camera (Part 4).
+5. Off-path detour with the mask; operator "clear edge" in the GUI (Part 5).
+6. Tape-check the FlexBase centre (15.80, 3.68) and the dock pose.
+7. Run the 7 scenarios in Gazebo + Nav2, record the stop distances → checkpoint 2.

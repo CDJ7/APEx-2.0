@@ -35,7 +35,7 @@ def ros_station(tmp_path):
     (tmp_path / "net.yaml").write_text(yaml.safe_dump(prof))
     bus.clock = cell.sim_time
     ros_fakes.Node.PARAMS = {"apex_plc_bridge": {"network_profile": str(tmp_path / "net.yaml")},
-                             "apex_orchestrator": {"nav_backend": "kinematic"},
+                             "apex_orchestrator": {"nav_backend": "kinematic", "receipt_mode": "station"},
                              "tilt_platform": {"require_odom": False}}
     from apex_orchestrator.orchestrator_node import OrchestratorNode
     from apex_plc_bridge.bridge_node import PlcBridgeNode
@@ -80,7 +80,7 @@ def test_order_end_to_end_over_ros(ros_station):
     assert _spin(core, nodes, lambda: core.link.connected, 30)
     st = core.status()
     assert st["cell"]["backend"] == "sim" and st["cell"]["safety_simulated"] is True
-    o = core.create_order("alice", "Station B", [{"part_number": "NUT-M8", "quantity": 1},
+    o = core.create_order("alice", "Station 2", [{"part_number": "NUT-M8", "quantity": 1},
                                                  {"part_number": "WSH-M8", "quantity": 1}])
     status = lambda: core.orders.get(o["id"])["status"]  # noqa: E731
     assert _spin(core, nodes, lambda: status() == "Delivered")

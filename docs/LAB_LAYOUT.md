@@ -1,4 +1,11 @@
-# APEx 2.0 — Proposed lab layout
+# APEx 2.0 — Proposed lab layout (lab.yaml loop) - superseded for navigation
+
+> **2026-11-29:** the robot now drives the **Room 101 route layout** the team drew on the real map
+> (stations 1-3, drop-off, dock) - see [`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md). This page describes the
+> original proposed loop round the FlexBase (`site:=lab`), which is kept for the RL training
+> environment and the old demos. `lab.yaml` still holds the cell geometry (FlexBase, chute, funnel) and
+> its `room.flexbase_in_room` is now the FlexBase's measured spot in Room 101 (the east island block,
+> centre (15.80, 3.68)) - so `layout_check` shows the old loop round the real FlexBase.
 
 **Stages:** proposed in Audit & Architecture, built into the simulation in
 Simulation Bring-up. **The room is now real, the layout inside it is still a proposal.**

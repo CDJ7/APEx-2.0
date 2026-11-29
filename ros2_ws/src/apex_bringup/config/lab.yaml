@@ -23,10 +23,10 @@ room:                        # the REAL room: Room 101 (ROBOTICS) walls, windows
                              # floor plan (apex_mapping/Connor_Room101/blueprint, see cad_blueprint)
   blueprint: {package: apex_mapping, path: Connor_Room101/blueprint/room101_blueprint.yaml}
   # Where the FlexBase centre stands in the room frame (x, y in m from the room's (0, 0) corner, x along
-  # the long wall; yaw in deg, 0 = FlexBase 72" side parallel to the long wall).  [TBD: MEASURE - M1]
-  # This proposal centres the layout in the room; `layout_check` shows how it fits around the real
-  # furniture in the team's map and `layout_check --search` lists free spots.
-  flexbase_in_room: [9.73, 4.97, 0]
+  # the long wall; yaw in deg, 0 = FlexBase 72" side parallel to the long wall, +x = chute end).
+  # Team, 2026-11-29: the FlexBase is the east island block, left of the drop-off zone. Centre measured
+  # from the team's map (block 14.80-16.80 x 3.10-4.25 m incl. the frame)            [TBD: tape-check]
+  flexbase_in_room: [15.80, 3.68, 0]
   # the team's real map in the room frame (blueprint_merge output) - used by layout_check and to
   # write maps/apex_lab_real.* (the real map already in the lab frame, no align_map needed)
   real_map: {package: apex_mapping, path: Connor_Room101/maps/room101_merged.yaml}

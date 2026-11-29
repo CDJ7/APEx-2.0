@@ -27,7 +27,16 @@ class Barrier:
     ymax: float
 
     def hits(self, x: float, y: float, r: float) -> bool:
-        return self.xmin - r <= x <= self.xmax + r and self.ymin - r <= y <= self.ymax + r
+        """A circle of radius r at (x, y) touches the box."""
+        dx = max(self.xmin - x, 0.0, x - self.xmax)
+        dy = max(self.ymin - y, 0.0, y - self.ymax)
+        return dx * dx + dy * dy <= r * r
+
+    def gap(self, x: float, y: float, r: float) -> float:
+        """Distance from the robot's body (circle r at x, y) to the box."""
+        dx = max(self.xmin - x, 0.0, x - self.xmax)
+        dy = max(self.ymin - y, 0.0, y - self.ymax)
+        return math.hypot(dx, dy) - r
 
 
 @dataclass
@@ -43,7 +52,13 @@ class KinematicNav:
     docked: bool = True
     approach_s: float = 8.0
     dock_s: float = 10.0
+    stop_distance: float = 0.0          # stop when an obstacle is this close to the robot's body (20 cm rule)
+    dock_xy: Point | None = None        # where the robot sits when docked (site); undock backs off to staging
+    staging_xy: Point | None = None
+    charger_ok: bool = True             # False = docked but not charging (tests the charge check)
+    charge_per_s: float = 0.05          # % per second while docked and charging
     barriers: list[Barrier] = field(default_factory=list)
+    stop_gap: float | None = None       # body-to-barrier gap where the robot last stopped (m), for the stop test
     _path: list[Point] = field(default_factory=list)
     _goal_yaw: float = 0.0
     _status: NavStatus = NavStatus.IDLE
@@ -62,6 +77,9 @@ class KinematicNav:
 
     def is_docked(self) -> bool:
         return self.docked
+
+    def is_charging(self) -> bool:
+        return self.docked and self.charger_ok
 
     def start_route(self, waypoints: list[Point], goal: tuple[float, float, float]) -> None:
         self._path = list(waypoints) + [(goal[0], goal[1])]
@@ -98,6 +116,8 @@ class KinematicNav:
     def update(self, now: float) -> None:
         dt = max(0.0, now - self._now)
         self._now = now
+        if self.docked and self.charger_ok:
+            self.battery = min(100.0, self.battery + self.charge_per_s * dt)
         if self._status is not NavStatus.RUNNING:
             return
         if self._timer_kind:
@@ -107,8 +127,12 @@ class KinematicNav:
             if now >= self._timer_end:
                 if self._timer_kind == "undock":
                     self.docked = False
+                    if self.staging_xy:
+                        self.x, self.y = self.staging_xy
                 elif self._timer_kind == "dock":
                     self.docked = True
+                    if self.dock_xy:
+                        self.x, self.y = self.dock_xy
                 self._timer_kind = ""
                 self._status = NavStatus.SUCCEEDED
             return
@@ -120,8 +144,10 @@ class KinematicNav:
             move = min(step, d)
             nx = self.x + (tx - self.x) / d * move if d > 1e-9 else tx
             ny = self.y + (ty - self.y) / d * move if d > 1e-9 else ty
-            if any(b.hits(nx, ny, self.radius) for b in self.barriers):
-                break                                              # stuck in front of a barrier
+            hit = [b for b in self.barriers if b.hits(nx, ny, self.radius + self.stop_distance)]
+            if hit:                                                # stopped in front of a barrier
+                self.stop_gap = min(b.gap(self.x, self.y, self.radius) for b in hit)
+                break
             if d > 1e-9:
                 self.yaw = math.atan2(ty - self.y, tx - self.x)
             self.x, self.y = nx, ny

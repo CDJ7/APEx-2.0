@@ -18,17 +18,24 @@ timeouts:
   tilt_dump: 30.0             # whole tray cycle flat -> ramp -> hold -> flat
   tilt_start: 5.0             # tray must accept the dump within this after parking (robot settling)
   heartbeat: 2.0              # PLC heartbeat stale -> PLC_LINK_LOST
+  charge_check: 30.0          # docked but the battery not charging after this -> re-dock (dock_retries), then fault
 policy:
   battery_min_start_pct: 40.0 # [TBD] measure real consumption per trip
   battery_dock_pct: 30.0
-  # Damaged parts (team decision 2026-11-19): the robot carries them to the return bin next to
-  # the FlexBase and a motor tilts its tray into a ramp so they slide off (docs/TRANSFER_AND_RETURN.md).
+  # Damaged parts: the robot carries them to the return bin and a motor tilts its tray into a ramp so
+  # they slide off (docs/TRANSFER_AND_RETURN.md). Room 101 (team, 2026-11-29): the return bin gets its
+  # own spot, to be marked later - until a return_bin zone exists, damaged parts are taken off at the
+  # station and the operator confirms the count (AWAIT_RETURN_CONFIRM there).
   return_trip_enabled: true
   return_mode: tilt           # tilt = robot's motorised tray slides the damaged parts into the return bin
                               # manual = an operator empties the return bin and confirms the count
   station_heartbeat_s: 0.5
   pulse_hold_s: 0.5
-  idle_dock_s: 5.0            # idle off the dock (after a cancel / resume) -> back to the dock
+  idle_dock_s: 5.0            # idle off the dock (no delivery in progress) -> back to the dock and charge
+  # Receipt (team, 2026-11-29): no laptops at the stations yet - the robot only has to reach the station
+  # zone, waits receipt_auto_s and counts the parts as delivered. "station" = the worker confirms.
+  receipt_mode: auto
+  receipt_auto_s: 15.0
 router:
   blocked_ttl_s: 120.0        # forget a corridor blockage after this long
   block_clearance: 0.35

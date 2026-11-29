@@ -1,15 +1,28 @@
 # apex_orchestrator
 
-Runs APEx jobs: one order = one TurtleBot 4 trip from the FlexBase transfer station to a
-delivery station (and optionally back with damaged parts), then the next job or the dock.
+Runs APEx jobs: one order = one TurtleBot 4 trip from the FlexBase drop-off (gravity chute) to a
+delivery station (and optionally back with damaged parts), then the next job or the dock, where the
+robot must be charging.
+
+**Sites** (`site_setup.py`, ROS parameter / launch argument `site`):
+
+| Site | Map frame | Stations | Router | Used by |
+|---|---|---|---|---|
+| `room101` (**default**) | room frame of `Connor_Room101/maps/room101_merged.yaml` | Station 1, 2, 3 + drop-off + dock (`apex_bringup/maps/apex_lab/zones.yaml`) | `GraphRouter` on `route_graph.yaml` | orchestrator node, station HMI, `demo_site`, Gazebo `apex_room101` |
+| `lab` | lab frame (FlexBase centre) | station A, B + transfer + return bin (`lab.yaml`) | `LoopRouter` | RL environment, old demos (`demo.py`), tilt-tray tests |
+
+Full design, team decisions and results: [`docs/ROUTE_LAYOUT.md`](../../../docs/ROUTE_LAYOUT.md).
 
 ## Modules
 
 | Module | ROS? | Role |
 |---|---|---|
 | `job_machine.py` | no | The state machine in `docs/JOB_STATE_MACHINE.md`. Talks to the world only through `NavPort` and `PlcPort`, so the same code runs on hardware, in Gazebo and headless. |
-| `router.py` | no | Two-direction routing round the loop corridor. Shorter direction first; a blockage is remembered as a **point in the corridor** for `blocked_ttl_s`, so every later route to any goal avoids it. |
-| `sim_nav.py` | no | `KinematicNav`: a headless robot that drives the waypoints at 0.31 m/s and gets stuck at corridor-spanning barriers from `lab.yaml`. |
+| `graph_router.py` | no | **Room 101:** shortest path over the route graph's unblocked edges (= the shorter way round the island); second candidate = the other way round. A stuck robot blocks the **edge** ahead of it for `blocked_ttl_s`; on a blocked edge the robot leaves away from the obstacle; no path left (both sides, or a spur) → `[]` → the job machine faults `NAV_BLOCKED`. |
+| `router.py` | no | `site:=lab`: two-direction routing round the loop corridor. Shorter direction first; a blockage is remembered as a **point in the corridor** for `blocked_ttl_s`, so every later route to any goal avoids it. |
+| `site_setup.py` | no | Builds router, poses (zones + aliases `transfer`, `transfer_staging`, `dock`, `return_drop`), zone-arrival test, dock pose and test obstacles for a site. One code path for the node, the HMI and the demos. |
+| `sim_nav.py` | no | `KinematicNav`: a headless robot that drives the waypoints at 0.31 m/s, **stops `stop_distance` (0.20 m) from an obstacle** (records the gap), reports BLOCKED after 20 s without progress, docks onto the dock pose and charges (`charger_ok` = False simulates a dead charger). |
+| `demo_site.py` | no | **Room 101 scenarios** (normal, blocked top / bottom / both / spur, person crossing, stop distance) - PASS/FAIL table, `--video <dir>` writes an animated GIF per scenario + `results.json` (`docs/sim/`). |
 | `config.py` | no | Loads `job_timeouts.yaml` into `Timeouts` / `Policy` / router settings. |
 | `demo.py` | no | Headless demos (full, reroute, return, shortfall) over the real PLC client + TCP cell simulator. |
 | `nav2_adapter.py` | yes | `NavPort` on TurtleBot4Navigator (Nav2 + Create 3 dock/undock). Uses only the **non-blocking** calls on its own worker thread so the 10 Hz job loop and the PLC heartbeat never stall. |
@@ -20,7 +33,21 @@ delivery station (and optionally back with damaged parts), then the next job or 
 
 `IDLE → WAIT_PLC_ACK → UNDOCKING → NAV_TO_TRANSFER → FINAL_APPROACH → WAIT_IN_POSITION →
 LOADING → NAV_TO_STATION → AWAIT_RECEIPT → (NAV_TO_RETURN → RETURN_DUMP) →
-NAV_TO_DOCK → DOCKING → IDLE`, with `LOAD_SHORTFALL`, `FAULT` and `RESUME_WAIT` on the side.
+NAV_TO_DOCK → DOCKING → CHARGE_CHECK → IDLE`, with `LOAD_SHORTFALL`, `FAULT` and `RESUME_WAIT` on the side.
+
+* **Station arrival (Room 101):** Nav2 succeeded, **or** it stopped short but the robot's footprint is
+  in / partly in the station zone (objects in the zone) → `arrived_in_zone`. Not for the drop-off
+  (must line up under the chute) or the dock.
+* **Receipt:** `receipt_mode: auto` (team, 2026-11-29 - no laptops at the stations yet): after
+  `receipt_auto_s` (15 s) in `AWAIT_RECEIPT` every loaded part counts as delivered OK
+  (`receipt_auto` + `receipt_confirmed {auto: true}`; the station books it). `station` = the worker
+  confirms in the HMI / REST (the old behaviour; ROS parameter `receipt_mode`).
+* **Charging:** after every docking `CHARGE_CHECK` waits for `NavPort.is_charging()` (Nav2 adapter:
+  `BatteryState` charging / full or positive current) up to `charge_check` (30 s) → re-dock up to
+  `dock_retries` → fault `NOT_CHARGING`. Idle off the dock `idle_dock_s` (5 s) or battery below
+  `battery_dock_pct` → back to the dock.
+* **No return-bin zone yet** (Room 101): damaged parts are taken off at the station
+  (`return_at_station`, `AWAIT_RETURN_CONFIRM` there) until the team marks a `return_bin` zone.
 In `RETURN_DUMP` the robot's tray tilts the damaged parts into the return bin
 (`AWAIT_RETURN_CONFIRM` replaces it only with `return_mode: manual`).
 

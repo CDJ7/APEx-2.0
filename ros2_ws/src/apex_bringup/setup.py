@@ -32,5 +32,6 @@ setup(
                                       "cad_blueprint = apex_bringup.blueprint:main_blueprint",
                                       "blueprint_merge = apex_bringup.blueprint:main_merge",
                                       "layout_check = apex_bringup.layout_check:main",
-                                      "route_layout = apex_bringup.route_layout:main"]},
+                                      "route_layout = apex_bringup.route_layout:main",
+                                      "generate_site = apex_bringup.generate_site:main"]},
 )

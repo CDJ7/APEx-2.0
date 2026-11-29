@@ -52,6 +52,8 @@ def _setup(context, *args, **kwargs):
                           "robot_namespace": LaunchConfiguration("namespace").perform(context),
                           "kinematic_obstacles": obstacles or [""],
                           "tilt_backend": tilt_backend,
+                          "site": LaunchConfiguration("site").perform(context),
+                          "receipt_mode": LaunchConfiguration("receipt_mode").perform(context),
                           "use_sim_time": use_sim_time}]),
     ]
 
@@ -59,6 +61,10 @@ def _setup(context, *args, **kwargs):
 def generate_launch_description() -> LaunchDescription:
     return LaunchDescription([
         DeclareLaunchArgument("network", default_value="school", choices=["school", "lab"]),
+        DeclareLaunchArgument("site", default_value="room101", choices=["room101", "lab"],
+                              description="room101 = Room 101 route graph + zones (stations 1-3) | lab = old loop"),
+        DeclareLaunchArgument("receipt_mode", default_value="",
+                              description="'' = job_timeouts.yaml (auto: 15 s in the zone) | station | auto"),
         DeclareLaunchArgument("backend", default_value="", description="'' = profile default | sim | logix"),
         DeclareLaunchArgument("cell_sim", default_value="true", choices=["true", "false"]),
         DeclareLaunchArgument("spawn_parts", default_value="false", choices=["true", "false"]),

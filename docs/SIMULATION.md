@@ -92,11 +92,13 @@ ros2 launch apex_bringup sim.launch.py rviz:=true
 
 Expected, within about 30 s:
 
-* Gazebo opens with the lab inside Room 101 (walls from the building's CAD plan, 2 m high): grey walls, the dark FlexBase block in the middle, the orange
-  chute and funnel on its east end with the grey chute support, the red return bin, two brown
-  station tables.
-* The TurtleBot 4 sits on its dock at the `dock` pose (east of the loop, lower right in the figure).
-* RViz shows the generated map (`maps/apex_lab.yaml`) with the laser scan lining up with the
+* Gazebo opens **Room 101** (default `site:=room101`; world `apex_room101` built from the team's
+  map by `generate_site.py`): grey walls, brown furniture boxes, the dark FlexBase block (east island
+  block) with the orange chute + funnel over the green drop-off patch, coloured station patches.
+  With `site:=lab world:=apex_lab` you get the original lab.yaml loop instead (CAD walls round the
+  FlexBase, station tables, return bin). Room 101 scenarios, routing and results: `docs/ROUTE_LAYOUT.md`.
+* The TurtleBot 4 sits on its dock (Room 101: on the east wall at (19.03, 2.49), `zones.yaml`).
+* RViz shows the localisation map (Room 101: `room101_merged.yaml`; lab: `maps/apex_lab.yaml`) with the laser scan lining up with the
   walls. If the scan is offset, use **2D Pose Estimate** in RViz at the dock.
 * `ros2 action list | grep navigate` lists `/navigate_to_pose` and `/navigate_through_poses`
   (Nav2 is active).

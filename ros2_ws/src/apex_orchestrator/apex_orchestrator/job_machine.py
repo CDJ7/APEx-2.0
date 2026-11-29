@@ -1,8 +1,15 @@
 """APEx job state machine (docs/JOB_STATE_MACHINE.md), independent of ROS.
 
-One job = one order = one TurtleBot trip: pickup at the transfer station (KUKA ->
-conveyor -> gravity chute -> delivery bin), delivery to a station, optional return of
-damaged parts, then the next job or the dock.
+One job = one order = one TurtleBot trip: pickup at the drop-off zone (KUKA -> gravity chute ->
+robot's tray), delivery to a station, optional return of damaged parts, then the next job or the
+dock (where the robot must be charging).
+
+Routing: a :class:`LoopRouter` (the original lab.yaml loop) or a
+:class:`apex_orchestrator.graph_router.GraphRouter` (the Room 101 route graph) - same interface.
+Arrival: with an ``in_zone`` callback (Room 101 site) a station counts as reached when the robot's
+footprint is in or partly in the station's zone, even if Nav2 stopped short of the stop pose
+(objects in the zone). Receipt: ``receipt_mode: auto`` counts the parts as delivered after
+``receipt_auto_s`` at the station (no laptops at the stations yet); ``station`` waits for the worker.
 
 The machine talks to the world through two ports, so the same code runs with the real
 TurtleBot 4 + GuardLogix, with Gazebo + apex_cell_sim, or with the headless stand-ins:
@@ -23,7 +30,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Callable, Protocol
 
-from apex_orchestrator.router import Direction, LoopRouter, Route
+from apex_orchestrator.router import LoopRouter, Route
 
 log = logging.getLogger("apex.orchestrator")
 
@@ -45,6 +52,7 @@ class NavPort(Protocol):
     def pose(self) -> tuple[float, float, float]: ...
     def battery_pct(self) -> float: ...
     def is_docked(self) -> bool: ...
+    # optional: def is_charging(self) -> bool  (True while the dock charges the battery)
     def start_route(self, waypoints: list[Point], goal: tuple[float, float, float]) -> None: ...
     def start_final_approach(self, goal: tuple[float, float, float]) -> None: ...
     def start_undock(self) -> None: ...
@@ -75,6 +83,7 @@ class Step(str, Enum):
     AWAIT_RETURN_CONFIRM = "AWAIT_RETURN_CONFIRM"   # return_mode manual: operator empties the return bin
     NAV_TO_DOCK = "NAV_TO_DOCK"
     DOCKING = "DOCKING"
+    CHARGE_CHECK = "CHARGE_CHECK"         # on the dock, waiting to see the battery charging
     FAULT = "FAULT"
     RESUME_WAIT = "RESUME_WAIT"           # fault reset done, waiting for operator Resume
 
@@ -132,6 +141,7 @@ class Timeouts:
     heartbeat: float = 2.0
     tilt_dump: float = 30.0               # whole tilt cycle (flat -> ramp -> hold -> flat)
     tilt_start: float = 5.0               # tray must accept the dump within this after parking
+    charge_check: float = 30.0            # docked but not charging after this -> re-dock (dock_retries) -> fault
 
 
 @dataclass
@@ -143,6 +153,8 @@ class Policy:
     station_heartbeat_s: float = 0.5
     pulse_hold_s: float = 0.5             # minimum on-time of request bits (many PLC scans)
     idle_dock_s: float = 5.0              # idle and off the dock this long -> return to the dock
+    receipt_mode: str = "station"         # station = worker confirms | auto = delivered after receipt_auto_s
+    receipt_auto_s: float = 15.0          # team, 2026-11-29: wait 15 s in the station zone, then leave
 
 
 # ------------------------------------------------------------------ machine
@@ -150,11 +162,12 @@ class JobMachine:
     def __init__(self, nav: NavPort, plc: PlcPort, router: LoopRouter, poses: dict[str, tuple[float, float, float]],
                  timeouts: Timeouts | None = None, policy: Policy | None = None,
                  on_event: Callable[[str, Job | None, dict[str, Any]], None] | None = None,
-                 tilt: Any = None):
+                 tilt: Any = None, in_zone: Callable[[str, float, float], bool] | None = None):
         self.nav, self.plc, self.router, self.poses = nav, plc, router, poses
         self.t = timeouts or Timeouts()
         self.policy = policy or Policy()
         self.tilt = tilt                      # apex_tilt.port.TiltPort or None
+        self.in_zone = in_zone                # (pose name, x, y) -> robot footprint in / partly in that zone
         if self.policy.return_mode == "tilt" and tilt is None:
             log.warning("return_mode 'tilt' but no tilt tray connected - using the manual return")
             self.policy.return_mode = "manual"
@@ -191,7 +204,7 @@ class JobMachine:
         self.queue.append(job)
         self._emit("job_queued", job, position=len(self.queue))
 
-    def confirm_receipt(self, job_id: int, lines: list[dict[str, int]]) -> None:
+    def confirm_receipt(self, job_id: int, lines: list[dict[str, int]], auto: bool = False) -> None:
         """Worker confirms each line: {"ok": n, "damaged": n, "missing": n}; must sum to the loaded qty."""
         job = self._expect(job_id, Step.AWAIT_RECEIPT)
         loaded = job.loaded_per_line()
@@ -202,9 +215,16 @@ class JobMachine:
             if total != q or min(r.get("ok", 0), r.get("damaged", 0), r.get("missing", 0)) < 0:
                 raise ValueError(f"line {i + 1}: OK + damaged + missing must equal the loaded quantity {q}")
         job.receipt = [dict(r) for r in lines]
-        self._emit("receipt_confirmed", job, lines=job.receipt)
+        self._emit("receipt_confirmed", job, lines=job.receipt, auto=auto)
         if job.damaged and self.policy.return_trip_enabled:
-            self._navigate("return_drop", self._return_step(), Step.NAV_TO_RETURN)
+            if "return_drop" in self.poses:
+                self._navigate("return_drop", self._return_step(), Step.NAV_TO_RETURN)
+            else:
+                # no return-bin spot marked yet (team, 2026-11-29): the damaged parts are taken off here,
+                # at the station, and the operator confirms the count
+                self._write("Return_Request", True)
+                self._emit("return_at_station", job, damaged=job.damaged)
+                self._goto(Step.AWAIT_RETURN_CONFIRM)
         else:
             self._finish_job("delivered")
 
@@ -264,6 +284,8 @@ class JobMachine:
             self._navigate(self.job.destination, Step.AWAIT_RECEIPT, Step.NAV_TO_STATION)
         elif target is Step.NAV_TO_RETURN:
             self._navigate("return_drop", self._return_step(), Step.NAV_TO_RETURN)
+        elif target is Step.NAV_TO_RETURN and "return_drop" not in self.poses:
+            self._goto(Step.AWAIT_RETURN_CONFIRM)
         elif target is Step.NAV_TO_DOCK:
             self._navigate("dock", Step.DOCKING, Step.NAV_TO_DOCK)
         else:
@@ -274,7 +296,7 @@ class JobMachine:
         if self.tilt is None:
             raise RuntimeError("no tilt tray on this robot")
         if self.step not in (Step.IDLE, Step.FAULT, Step.RESUME_WAIT, Step.AWAIT_RECEIPT,
-                             Step.AWAIT_RETURN_CONFIRM):
+                             Step.AWAIT_RETURN_CONFIRM, Step.CHARGE_CHECK):
             raise RuntimeError(f"cannot home the tray during {self.step.value}")
         self.tilt.home()
         self._emit("tray_home", self.job, by=who)
@@ -305,9 +327,10 @@ class JobMachine:
             "job_id": j.job_id if j else 0, "destination": j.destination if j else "",
             "expected": j.units if j else 0, "counted": j.counted if j else 0,
             "queue": [q.job_id for q in self.queue], "fault_code": self.fault_code, "fault_text": self.fault_text,
-            "route": self._routes[0].direction.value if self._routes else "",
+            "route": _label(self._routes[0]) if self._routes else "",
             "route_xy": [list(p) for p in self._routes[0].waypoints] if self._routes else [],
             "blocked_xy": [list(p) for p in self.router.blocked_points(self._now)],
+            "blocked_edges": dict(getattr(self.router, "blocked_edges", lambda _n: {})(self._now)),
             "not_loaded": list(j.not_loaded) if j else [],
             "tilt": self.tilt.state() if self.tilt is not None else "",
         }
@@ -420,6 +443,12 @@ class JobMachine:
 
     def _on_await_receipt(self) -> None:
         el = self._elapsed()
+        if self.policy.receipt_mode == "auto" and el >= self.policy.receipt_auto_s:
+            job = self.job
+            self._emit("receipt_auto", job, after_s=round(el, 1))
+            self.confirm_receipt(job.job_id, [{"ok": q, "damaged": 0, "missing": 0} for q in job.loaded_per_line()],
+                                 auto=True)
+            return
         if el > self.t.receipt_max:
             self._fault("NO_RECEIPT", "receipt not confirmed - robot stays parked with the parts")
         elif el > self.t.receipt_remind and not self._reminded:
@@ -466,7 +495,7 @@ class JobMachine:
         st = self.nav.status()
         if st is NavStatus.SUCCEEDED or self.nav.is_docked():
             self._emit("docked", None)
-            self._goto(Step.IDLE)
+            self._goto(Step.CHARGE_CHECK)
         elif st in (NavStatus.FAILED, NavStatus.BLOCKED) or self._elapsed() > self.t.dock:
             self._retries += 1
             if self._retries > self.t.dock_retries:
@@ -474,6 +503,23 @@ class JobMachine:
             else:
                 self.nav.start_dock()
                 self.step_since = self._now
+
+    def _on_charge_check(self) -> None:
+        """On the dock: make sure the battery is really charging (team, 2026-11-29)."""
+        charging = getattr(self.nav, "is_charging", None)
+        if charging is None or charging():
+            self._emit("charging", None, battery_pct=round(self.nav.battery_pct(), 1))
+            self._retries = 0
+            self._goto(Step.IDLE)
+        elif not self.nav.is_docked() or self._elapsed() > self.t.charge_check:
+            self._retries += 1
+            if self._retries > self.t.dock_retries:
+                self._fault("NOT_CHARGING", "on the dock but the battery is not charging - check the dock and "
+                            "its power")
+            else:
+                self._emit("redock", None, attempt=self._retries, reason="not charging")
+                self.nav.start_dock()
+                self._goto(Step.DOCKING)
 
     def _on_fault(self) -> None:
         if self._reset_pending and not self.tags.get("Job_Fault"):
@@ -509,13 +555,25 @@ class JobMachine:
         self._start_route(self._routes[0])
 
     def _start_route(self, route: Route) -> None:
-        self._emit("route", self.job, target=self._route_target, direction=route.direction.value,
-                   length_m=round(route.length, 2))
+        self._emit("route", self.job, target=self._route_target, direction=_label(route),
+                   length_m=round(route.length, 2), edges=list(getattr(route, "edges", [])))
         self.nav.start_route(route.waypoints, self.poses[self._route_target])
         self.step_since = self._now
 
+    def _arrived_in_zone(self) -> bool:
+        """Nav2 stopped short, but the robot is in / partly in the target zone: that counts (stations,
+        return bin - not the drop-off, where the robot must line up under the chute, nor the dock)."""
+        if self.in_zone is None or self._route_target in ("transfer", "transfer_staging", "dock"):
+            return False
+        x, y, _ = self.nav.pose()
+        return bool(self.in_zone(self._route_target, x, y))
+
     def _drive(self) -> None:
         st = self.nav.status()
+        if st in (NavStatus.FAILED, NavStatus.BLOCKED) and self._arrived_in_zone():
+            self.nav.cancel()
+            self._emit("arrived_in_zone", self.job, target=self._route_target, reason=st.value)
+            st = NavStatus.SUCCEEDED
         if st is NavStatus.SUCCEEDED:
             then = self._after_nav
             self._routes = []
@@ -537,13 +595,15 @@ class JobMachine:
             x, y, yaw = self.nav.pose()
             bp = self.router.mark_blocked_ahead(x, y, yaw, self._now)
             self.nav.cancel()
-            self._emit("direction_blocked", self.job, target=self._route_target, direction=failed.direction.value,
-                       reason=st.value, at=(round(bp[0], 2), round(bp[1], 2)))
+            self._emit("direction_blocked", self.job, target=self._route_target, direction=_label(failed),
+                       reason=st.value, at=(round(bp[0], 2), round(bp[1], 2)),
+                       blocked_edges=sorted(getattr(self.router, "blocked_edges", lambda _n: {})(self._now)))
             goal = self.poses[self._route_target]
+            graph = hasattr(self.router, "blocked_edges")       # the graph router already avoids the blocked edge
             self._routes = [r for r in self.router.candidates((x, y), (goal[0], goal[1]), self._now)
-                            if r.direction is not failed.direction]
+                            if graph or r.direction != failed.direction]
             if self._routes:
-                self._emit("rerouting", self.job, target=self._route_target, direction=self._routes[0].direction.value)
+                self._emit("rerouting", self.job, target=self._route_target, direction=_label(self._routes[0]))
                 self._start_route(self._routes[0])
             else:
                 self._fault("NAV_BLOCKED", f"no clear direction to {self._route_target}")
@@ -603,7 +663,7 @@ class JobMachine:
             return Step.NAV_TO_STATION if self.job.receipt is None else Step.NAV_TO_RETURN
         if prev in (Step.NAV_TO_RETURN, Step.AWAIT_RETURN_CONFIRM, Step.RETURN_DUMP):
             return Step.NAV_TO_RETURN
-        if prev in (Step.NAV_TO_DOCK, Step.DOCKING):
+        if prev in (Step.NAV_TO_DOCK, Step.DOCKING, Step.CHARGE_CHECK):
             return Step.NAV_TO_DOCK
         return Step.WAIT_PLC_ACK               # pickup not finished: start the pickup again
 
@@ -663,3 +723,9 @@ class JobMachine:
     def _emit(self, kind: str, job: Job | None, **data: Any) -> None:
         log.info("%-20s job=%s %s", kind, job.job_id if job else "-", data)
         self.on_event(kind, job, data)
+
+
+def _label(route: Any) -> str:
+    """A route's direction for people / events: LoopRouter's Direction enum or the graph router's label."""
+    d = route.direction
+    return d.value if hasattr(d, "value") else str(d)

@@ -1,8 +1,15 @@
-"""Gazebo Harmonic + TurtleBot 4 + localization + Nav2 in the APEx lab world.
+"""Gazebo Harmonic + TurtleBot 4 + localization + Nav2 in Room 101 (or the original lab layout).
 
-    ros2 launch apex_bringup sim.launch.py                         # empty lab
-    ros2 launch apex_bringup sim.launch.py world:=apex_lab_blocked_north
-    ros2 launch apex_bringup sim.launch.py world:=apex_lab_obstacles rviz:=true
+    ros2 launch apex_bringup sim.launch.py                               # Room 101, no obstacles
+    ros2 launch apex_bringup sim.launch.py scenario:=blocked_top rviz:=true
+    ros2 launch apex_bringup sim.launch.py site:=lab world:=apex_lab_blocked_north     # the old lab.yaml loop
+
+site:=room101 (default): world ``worlds/apex_room101[_<scenario>].sdf`` built from the team's Room 101
+map (generate_site.py), localization on that same map (``room101_merged.yaml``, map frame = room
+frame), the preferred-path mask (+ FlexBase keepout) as the Nav2 keepout filter mask, the 20 cm stop
+zone (``config/nav2_room101.yaml``), robot spawned on the dock (``zones.yaml`` dock stop pose).
+Scenarios: ``maps/apex_lab/scenarios.yaml`` (normal, obstacle, blocked_top, blocked_bottom,
+blocked_both, blocked_spur, stop_distance).
 
 Why not ``turtlebot4_gz_bringup turtlebot4_gz.launch.py world:=...``? Its sim.launch.py
 *overwrites* GZ_SIM_RESOURCE_PATH (so it cannot find our worlds) and the ROS-Gazebo bridge
@@ -29,8 +36,14 @@ from apex_bringup.lab_model import LabModel
 from apex_bringup.nav2_params import merged_params
 
 ARGS = [
-    DeclareLaunchArgument("world", default_value="apex_lab",
-                          description="apex_lab | apex_lab_obstacles | apex_lab_blocked_north | apex_lab_blocked_south"),
+    DeclareLaunchArgument("site", default_value="room101", choices=["room101", "lab"],
+                          description="room101 = Room 101 map + route layout | lab = the original lab.yaml loop"),
+    DeclareLaunchArgument("scenario", default_value="normal",
+                          description="room101 only: normal | obstacle | blocked_top | blocked_bottom | blocked_both | "
+                                      "blocked_spur | stop_distance"),
+    DeclareLaunchArgument("world", default_value="",
+                          description="site lab: apex_lab | apex_lab_obstacles | apex_lab_blocked_north | "
+                                      "apex_lab_blocked_south (room101 picks its world from scenario)"),
     DeclareLaunchArgument("rviz", default_value="false", choices=["true", "false"]),
     DeclareLaunchArgument("nav2", default_value="true", choices=["true", "false"]),
     DeclareLaunchArgument("localization", default_value="true", choices=["true", "false"]),
@@ -39,7 +52,8 @@ ARGS = [
     DeclareLaunchArgument("headless", default_value="false", choices=["true", "false"],
                           description="true = no Gazebo GUI (server only)"),
     DeclareLaunchArgument("keepout", default_value="true", choices=["true", "false"],
-                          description="Nav2 keepout zone around the FlexBase island (maps/apex_lab_keepout.yaml)"),
+                          description="Nav2 keepout filter: room101 = preferred-path mask + FlexBase keepout, "
+                                      "lab = keepout round the FlexBase island"),
 ]
 
 
@@ -55,12 +69,30 @@ def _setup(context, *args, **kwargs):
     ros_gz_sim = get_package_share_directory("ros_gz_sim")
 
     lab = LabModel.load(share / "config" / "lab.yaml")
-    world_file = share / "worlds" / f"{LaunchConfiguration('world').perform(context)}.sdf"
+    site_name = LaunchConfiguration("site").perform(context)
+    if site_name == "room101":
+        from apex_bringup.site import Site
+        site = Site.load()
+        scenario = LaunchConfiguration("scenario").perform(context)
+        world = "apex_room101" if scenario in ("", "normal") else f"apex_room101_{scenario}"
+        world_name = "apex_room101"
+        dx, dy, dyaw = next(z for z in site.zones.values() if z.kind == "dock").stop
+        map_yaml = site.map_path
+        mask_yaml = share / "maps" / "apex_lab" / "preferred_path_mask.yaml"
+        site_overrides = [share / "config" / "nav2_room101.yaml"]
+    else:
+        world = LaunchConfiguration("world").perform(context) or "apex_lab"
+        world_name = lab.world_name
+        d = lab.poses["dock"]
+        dx, dy, dyaw = d.x, d.y, d.yaw
+        map_yaml = share / "maps" / "apex_lab.yaml"
+        mask_yaml = share / "maps" / "apex_lab_keepout.yaml"
+        site_overrides = []
+    world_file = share / "worlds" / f"{world}.sdf"
     if not world_file.exists():
-        raise FileNotFoundError(f"{world_file} - run `ros2 run apex_bringup generate_lab` and rebuild")
+        raise FileNotFoundError(f"{world_file} - run generate_site / generate_lab and rebuild")
     model = LaunchConfiguration("model").perform(context)
     headless = LaunchConfiguration("headless").perform(context) == "true"
-    dock = lab.poses["dock"]
 
     env = [
         SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", ":".join([
@@ -77,24 +109,25 @@ def _setup(context, *args, **kwargs):
 
     spawn = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(tb4_gz, "launch", "turtlebot4_spawn.launch.py")),
-        launch_arguments=[("world", lab.world_name), ("namespace", LaunchConfiguration("namespace")),
+        launch_arguments=[("world", world_name), ("namespace", LaunchConfiguration("namespace")),
                           ("rviz", LaunchConfiguration("rviz")), ("model", model),
-                          ("x", str(dock.x)), ("y", str(dock.y)), ("z", "0.0"),
-                          ("yaw", str(dock.yaw)),
+                          ("x", str(dx)), ("y", str(dy)), ("z", "0.0"),
+                          ("yaw", str(dyaw)),
                           ("localization", "false"), ("slam", "false"), ("nav2", "false")])
 
     localization = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(tb4_nav, "launch", "localization.launch.py")),
         launch_arguments=[("use_sim_time", "true"), ("namespace", LaunchConfiguration("namespace")),
-                          ("map", str(share / "maps" / "apex_lab.yaml"))],
+                          ("map", str(map_yaml))],
         condition=IfCondition(LaunchConfiguration("localization")))
 
     keepout = LaunchConfiguration("keepout").perform(context) == "true"
-    overrides = [share / "config" / "nav2_overrides.yaml"] + ([share / "config" / "nav2_keepout.yaml"] if keepout else [])
+    overrides = ([share / "config" / "nav2_overrides.yaml"] + site_overrides
+                 + ([share / "config" / "nav2_keepout.yaml"] if keepout else []))
     nav2_params = merged_params(os.path.join(tb4_nav, "config", "nav2.yaml"), overrides)
     keepout_servers = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(str(share / "launch" / "keepout.launch.py")),
-        launch_arguments=[("use_sim_time", "true"), ("mask", str(share / "maps" / "apex_lab_keepout.yaml"))],
+        launch_arguments=[("use_sim_time", "true"), ("mask", str(mask_yaml))],
         condition=IfCondition(LaunchConfiguration("keepout")))
     nav2 = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(tb4_nav, "launch", "nav2.launch.py")),

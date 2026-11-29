@@ -1,0 +1,63 @@
+# Room 101 site: Nav2 changes on top of turtlebot4_navigation/config/nav2.yaml + nav2_overrides.yaml
+# (deep-merged at launch by apex_bringup.nav2_params). Team rules, 2026-11-29 (docs/ROUTE_LAYOUT.md):
+#
+#   * STOP when an object is 20 cm from the robot's body: Collision Monitor "StopZone" = the footprint
+#     (radius 0.19 m) + 0.20 m = a 0.39 m circle. Must equal robot_radius + stop_distance in
+#     maps/apex_lab/route_graph.yaml (ros2_ws/tests/test_room101_config.py checks it).
+#   * SLOW DOWN before that: "SlowZone" 0.60 m circle, 40 % speed               [PROPOSED - team to confirm]
+#   * Sources: the RPLIDAR scan and the OAK-D Pro depth point cloud (the camera sees what is above / below
+#     the lidar's scan plane in front of the robot). Every limit is a parameter here.
+#
+# Not safety functions in the PLd sense: the robot's own bump / cliff / wheel-drop safety on the Create 3
+# stays in charge underneath (RA-09, RA-11). Changing any value here is a safety change - ask the team.
+
+collision_monitor:
+  ros__parameters:
+    polygons: ["StopZone", "SlowZone", "FootprintApproach"]
+    StopZone:
+      type: "circle"
+      radius: 0.39                 # robot radius 0.19 + stop distance 0.20
+      action_type: "stop"
+      min_points: 4                # points inside before it acts (filters single noisy returns)
+      visualize: True
+      polygon_pub_topic: "collision_monitor/stop_zone"
+      enabled: True
+    SlowZone:
+      type: "circle"
+      radius: 0.60                 # [PROPOSED] 0.41 m from the body
+      action_type: "slowdown"
+      slowdown_ratio: 0.4          # [PROPOSED] 40 % of the commanded speed inside it
+      min_points: 4
+      visualize: True
+      polygon_pub_topic: "collision_monitor/slow_zone"
+      enabled: True
+    observation_sources: ["scan", "depth"]
+    scan:
+      type: "scan"
+      topic: "scan"
+      min_height: 0.15
+      max_height: 2.0
+      enabled: True
+    depth:
+      type: "pointcloud"
+      topic: "oakd/rgb/preview/depth/points"     # turtlebot4_gz_bringup bridge name; real robot: depthai driver topic [CONFIRM]
+      min_height: 0.03                           # floor removal: ignore points below 3 cm
+      max_height: 0.40                           # robot height 0.35 m + margin
+      enabled: True
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      inflation_layer:
+        # Tightest spot on the main path: 0.50 m from the path centre to an object each side (right edge
+        # north of the drop-off). The footprint needs 0.19 m; inflating 0.35 m keeps the centre line free
+        # (cost falls off from 0.19 to 0.35) and does not contradict the 0.39 m stop zone (that only acts
+        # on real points, the inflation only shapes the plan).
+        inflation_radius: 0.35
+        cost_scaling_factor: 4.0
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      inflation_layer:
+        inflation_radius: 0.35
+        cost_scaling_factor: 4.0

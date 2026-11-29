@@ -11,7 +11,7 @@ def _qty(sim, pn):
 
 def test_full_order_books_inventory_and_closes(sim):
     before = _qty(sim, "NUT-M8")["quantity"]
-    o = sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 2},
+    o = sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 2},
                                                      {"part_number": "BRG-6204-2RS", "quantity": 1}])
     assert o["status"] == "Approved" and _qty(sim, "NUT-M8")["quantity"] == before - 2      # reserved
     assert sim.run_until(lambda: sim.order_status(o["id"]) == "Loading")
@@ -28,7 +28,7 @@ def test_full_order_books_inventory_and_closes(sim):
 
 
 def test_receipt_must_match_loaded_and_order_must_be_delivered(sim):
-    o = sim.core.create_order("alice", "Station B", [{"part_number": "NUT-M8", "quantity": 2}])
+    o = sim.core.create_order("alice", "Station 2", [{"part_number": "NUT-M8", "quantity": 2}])
     line = sim.core.orders.get(o["id"])["lines"][0]
     with pytest.raises(ValidationError):                                   # not delivered yet
         sim.core.receive_order(o["id"], [{"line_id": line["id"], "ok": 2}])
@@ -40,7 +40,8 @@ def test_receipt_must_match_loaded_and_order_must_be_delivered(sim):
     assert len(d) == 1 and d[0]["quantity"] == 1
 
 
-def test_damaged_parts_tilt_into_return_bin_and_go_to_quarantine(sim):
+def test_damaged_parts_tilt_into_return_bin_and_go_to_quarantine(sim_lab):
+    sim = sim_lab
     o = sim.core.create_order("alice", "Station B", [{"part_number": "BLT-M8x25", "quantity": 3}])
     assert sim.run_until(lambda: sim.order_status(o["id"]) == "Delivered")
     line = sim.core.orders.get(o["id"])["lines"][0]
@@ -52,7 +53,8 @@ def test_damaged_parts_tilt_into_return_bin_and_go_to_quarantine(sim):
     assert sim.link.tilt.ctrl.cycles == 1 and sim.core.status()["robot"]["tray"] == "FLAT"
 
 
-def test_tray_jam_needs_home_reset_resume(sim):
+def test_tray_jam_needs_home_reset_resume(sim_lab):
+    sim = sim_lab
     o = sim.core.create_order("alice", "Station B", [{"part_number": "BLT-M8x25", "quantity": 2}])
     assert sim.run_until(lambda: sim.order_status(o["id"]) == "Delivered")
     line = sim.core.orders.get(o["id"])["lines"][0]
@@ -75,7 +77,7 @@ def test_tray_jam_needs_home_reset_resume(sim):
 
 def test_shortfall_send_creates_not_loaded_and_receipt_uses_loaded_qty(sim):
     sim.link.inject_fault("lost_part", 2)
-    o = sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 1},
+    o = sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 1},
                                                      {"part_number": "WSH-M8", "quantity": 1}])
     assert sim.run_until(lambda: sim.job_step() == "LOAD_SHORTFALL")
     lines = sim.core.orders.get(o["id"])["lines"]
@@ -94,7 +96,7 @@ def test_shortfall_send_creates_not_loaded_and_receipt_uses_loaded_qty(sim):
 def test_shortfall_cancel_restocks_counted_parts(sim):
     sim.link.inject_fault("lost_part", 2)
     before = _qty(sim, "NUT-M8")["quantity"]
-    o = sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 2}])
+    o = sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 2}])
     assert sim.run_until(lambda: sim.job_step() == "LOAD_SHORTFALL")
     sim.core.resolve_shortfall(o["id"], "cancel")
     assert sim.order_status(o["id"]) == "Cancelled"
@@ -105,8 +107,8 @@ def test_shortfall_cancel_restocks_counted_parts(sim):
 
 def test_cancel_while_queued_releases_stock_and_cannot_cancel_parts_on_robot(sim):
     before = _qty(sim, "NUT-M8")["quantity"]
-    a = sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 1}])
-    b = sim.core.create_order("alice", "Station B", [{"part_number": "NUT-M8", "quantity": 1}])
+    a = sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 1}])
+    b = sim.core.create_order("alice", "Station 2", [{"part_number": "NUT-M8", "quantity": 1}])
     assert sim.run_until(lambda: sim.order_status(b["id"]) == "Queued")
     sim.core.cancel_order(b["id"], "changed my mind")
     assert sim.order_status(b["id"]) == "Cancelled"
@@ -118,7 +120,7 @@ def test_cancel_while_queued_releases_stock_and_cannot_cancel_parts_on_robot(sim
 
 def test_fault_reset_resume(sim):
     sim.link.inject_fault("pick_fail_part", 1)
-    o = sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 1}])
+    o = sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 1}])
     assert sim.run_until(lambda: sim.job_step() == "FAULT")
     assert any(lvl == "error" for lvl, _ in sim.notes)
     assert "CELL_FAULT_2" in sim.core.orders.get(o["id"])["last_error"]
@@ -135,7 +137,7 @@ def test_fault_reset_resume(sim):
 
 
 def test_operator_stop_halts_and_is_audited(sim):
-    sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 1}])
+    sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 1}])
     assert sim.run_until(lambda: sim.job_step() in ("NAV_TO_TRANSFER", "UNDOCKING"))
     sim.core.operator_command("stop", actor="carol")
     sim.step()
@@ -147,15 +149,15 @@ def test_order_validation(sim):
     with pytest.raises(ValidationError):
         sim.core.create_order("alice", "Station Z", [{"part_number": "NUT-M8", "quantity": 1}])
     with pytest.raises(ValidationError):                                    # no part code -> not in the cell
-        sim.core.create_order("alice", "Station A", [{"part_number": "FLT-AIR-01", "quantity": 1}])
+        sim.core.create_order("alice", "Station 1", [{"part_number": "FLT-AIR-01", "quantity": 1}])
     with pytest.raises(ValidationError):                                    # bin / payload limit
-        sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 21}])
+        sim.core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 21}])
     with pytest.raises(ValidationError):
-        sim.core.create_order("alice", "Station A", [{"part_number": "CBL-M12-1M", "quantity": 8}])  # only 7
+        sim.core.create_order("alice", "Station 1", [{"part_number": "CBL-M12-1M", "quantity": 8}])  # only 7
 
 
 def test_blocked_corridor_reroute_notifies(sim):
-    sim.link.set_obstacles(["barrier_north"])
-    o = sim.core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 1}])
+    sim.link.set_obstacles(["barrier_top"])            # closes the top edge: the short way to Station 2
+    o = sim.core.create_order("alice", "Station 2", [{"part_number": "NUT-M8", "quantity": 1}])
     assert sim.run_until(lambda: sim.order_status(o["id"]) == "Delivered")
     assert any("rerouting" in t for _, t in sim.notes)

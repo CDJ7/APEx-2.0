@@ -22,8 +22,8 @@ from apex_interfaces.msg import JobEvent, JobStatus, LineReceipt, OrderLine
 from apex_interfaces.srv import ConfirmReceipt, ConfirmReturn, SubmitJob
 
 SCENARIOS = {
-    "full": {"destination": "station_a", "lines": [("P-1001", 10, 2), ("P-1002", 11, 1)], "damaged": 0},
-    "reroute": {"destination": "station_a", "lines": [("P-1001", 10, 1)], "damaged": 0},
+    "full": {"destination": "station_1", "lines": [("P-1001", 10, 2), ("P-1002", 11, 1)], "damaged": 0},
+    "reroute": {"destination": "station_2", "lines": [("P-1001", 10, 1)], "damaged": 0},
     "return": {"destination": "station_b", "lines": [("P-1003", 12, 3)], "damaged": 1},
 }
 

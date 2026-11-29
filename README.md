@@ -14,8 +14,10 @@ quarantine and discrepancies are updated at every step
 ([`docs/TRANSFER_AND_RETURN.md`](docs/TRANSFER_AND_RETURN.md)).
 
 **What is left for the TurtleBot:** [`docs/TURTLEBOT_STATUS.md`](docs/TURTLEBOT_STATUS.md).
-**Main path + three stations in Room 101 (in progress):** [`docs/ROUTE_LAYOUT.md`](docs/ROUTE_LAYOUT.md) -
-the team's drawing turned into a route graph, zones and a preferred-path mask (checkpoint 1).
+**Room 101 - main path, three stations, routing, 20 cm stop, rerouting:** [`docs/ROUTE_LAYOUT.md`](docs/ROUTE_LAYOUT.md) -
+the team's drawing turned into a route graph + zones (checkpoint 1 approved); the robot now routes on it to
+**Station 1 / 2 / 3**, waits 15 s in the zone, docks and checks it is charging; seven scenarios pass headless
+(animations in [`docs/sim/`](docs/sim/)); Gazebo world `apex_room101` generated from the real map.
 **Picking the project up again?** Start with [`docs/DEV_NOTES.md`](docs/DEV_NOTES.md) - working
 rules, safety rules, where everything is, how to check a change, current state and open items.
 
@@ -140,22 +142,27 @@ These rules are **non-negotiable** and apply to every stage:
 5. **Faults stop everything.** Every job step has a timeout and a fault state; faults show in the GUI and need an operator reset; reset never restarts motion by itself.
 6. **Risk assessment.** Every hazard found is flagged **⚠ RA** and listed in [`docs/RISK_ASSESSMENT_POINTS.md`](docs/RISK_ASSESSMENT_POINTS.md). As system integrator, **the team is responsible for the risk assessment** (KUKA specification, chapter 5).
 
-## 5. Lab layout
+## 5. Lab layout (Room 101)
 
-![Proposed lab layout](docs/img/lab_layout.png)
+![Room 101 route layout](ros2_ws/src/apex_bringup/maps/apex_lab/apex_lab_labeled.png)
 
-The FlexBase sits in Room 101, surrounded by a 5 ft loop
-corridor. Two delivery stations face each other on opposite sides; the
-chute + funnel (transfer pose), the return bin (return pose) and the charging
-dock are at the east end. Every number comes from one file,
-[`ros2_ws/src/apex_bringup/config/lab.yaml`](ros2_ws/src/apex_bringup/config/lab.yaml),
-which also generates the Gazebo worlds, the Nav2 map and this figure.
-The **room walls are real** (Room 101 from the building's CAD floor plan, `lab.yaml` →
-`room:`); **where the FlexBase stands in the room is still a proposal** -
-`layout_check` compares the layout with the team's real map, and today the furniture is
-in the way ([`docs/LAB_LAYOUT.md` §1a](docs/LAB_LAYOUT.md#1a-the-real-room-room-101-from-cad)).
+APEx runs in **Room 101**. The robot localises on the team's real map
+(`apex_mapping/Connor_Room101/maps/room101_merged.yaml`: CAD walls + what the robot saw inside
+the room) and drives a **main path** the team drew on it: a loop round the island of benches, with
+spurs to **Station 1, 2 and 3**. The **FlexBase** is the east block of the island; its gravity
+chute loads the robot at the **drop-off** (green) east of it, and the **dock** is on the east wall.
+The path and zones are layers on top of the map (`ros2_ws/src/apex_bringup/maps/apex_lab/`:
+`route_graph.yaml`, `zones.yaml`, a preferred-path mask with the FlexBase keepout); the map itself is
+never edited. Everything about it - the drawing, clearances, routing, the 20 cm stop rule,
+rerouting and the simulation results - is in [`docs/ROUTE_LAYOUT.md`](docs/ROUTE_LAYOUT.md).
 
-![Layout in Room 101](docs/img/lab_in_room.png)
+![Top edge blocked: the robot reroutes round the bottom](docs/sim/blocked_top.gif)
+
+The cell geometry (FlexBase 6 ft, chute, funnel, robot) still lives in
+[`lab.yaml`](ros2_ws/src/apex_bringup/config/lab.yaml), now placed at the FlexBase's measured spot in
+the room (`room.flexbase_in_room`). The original proposed loop round the FlexBase (stations A / B,
+[`docs/LAB_LAYOUT.md`](docs/LAB_LAYOUT.md)) is kept as `site:=lab` for the RL training environment and
+the old demos.
 
 ## 6. Networking
 

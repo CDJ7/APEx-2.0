@@ -47,7 +47,8 @@ def make_link(cfg: Config) -> JobLink:
     mode = cfg.get("link.mode", "sim")
     if mode == "sim":
         from apex_station.links.local_link import LocalJobLink
-        return LocalJobLink(time_scale=float(cfg.get("link.sim_time_scale", 4.0)))
+        return LocalJobLink(time_scale=float(cfg.get("link.sim_time_scale", 4.0)),
+                            site=str(cfg.get("link.sim_site", "room101")))
     if mode == "ros":
         from apex_station.links.ros_link import RosJobLink
         return RosJobLink(timeout_s=float(cfg.get("link.ros_timeout_s", 5.0)))
@@ -310,6 +311,18 @@ class StationCore:
             res = self.orders.book_returns(oid, int(data.get("count", 0)), "system", "orchestrator")
             self.bus.notify("success", f"Order #{oid}: tray tilted - {res['booked']} damaged part(s) slid into the "
                             "return bin and are booked into quarantine (count not verified)")
+        elif kind == "receipt_confirmed" and data.get("auto"):
+            # no laptop at the station yet (team, 2026-11-29): the robot waited receipt_auto_s in the zone and
+            # counted every loaded part as delivered OK - book it like a worker's all-OK receipt
+            if order["status"] == OrderStatus.DELIVERED.value:
+                reports = [{"line_id": ln["id"], "ok": ln["qty_ordered"] - ln["qty_not_loaded"], "damaged": 0,
+                            "missing": 0} for ln in order["lines"]]
+                self.orders.receive(oid, reports, "auto receipt: no station laptop yet - robot waited in the zone",
+                                    "system", "orchestrator", return_trip=False)
+                self.bus.notify("success", f"Order #{oid} delivered to {order['destination']} (auto receipt)")
+        elif kind == "return_at_station":
+            self.bus.notify("info", f"Order #{oid}: take the damaged part(s) off the robot at {order['destination']} "
+                            "and confirm the count (no return-bin spot marked yet)")
         elif kind == "receipt_reminder":
             self.bus.notify("warning", f"Order #{oid} is still waiting for its receipt at {order['destination']}")
         elif kind == "job_cancelled":

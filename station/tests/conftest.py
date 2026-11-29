@@ -28,11 +28,13 @@ DT = 0.1
 class SimStation:
     """StationCore + LocalJobLink driven by hand."""
 
-    def __init__(self, seed: bool = True):
+    def __init__(self, seed: bool = True, site: str = "room101", receipt_mode: str = "station"):
         cfg = Config.load(overrides={"station.db_path": ":memory:", "station.seed_demo_data": seed,
                                      "link.mode": "sim"})
-        self.link = LocalJobLink(timing=CellTiming(pick=1.0, convey=0.5))
+        self.link = LocalJobLink(timing=CellTiming(pick=1.0, convey=0.5), site=site, receipt_mode=receipt_mode)
         self.core = StationCore(cfg, Database(":memory:"), self.link)
+        if site == "lab":       # the original lab.yaml loop (stations A / B, return bin + tilt tray)
+            self.core.destinations = {"Station A": "station_a", "Station B": "station_b"}
         if seed:
             self.core.inventory.seed_demo()
         self.link._on_event = self.core._on_job_event       # what link.start() would wire up
@@ -69,4 +71,17 @@ class SimStation:
 
 @pytest.fixture()
 def sim() -> SimStation:
+    """Room 101 site (stations 1-3), the worker confirms the receipt."""
     return SimStation()
+
+
+@pytest.fixture()
+def sim_auto() -> SimStation:
+    """Room 101 site with the team's current receipt mode: wait 15 s in the zone, then delivered."""
+    return SimStation(receipt_mode="auto")
+
+
+@pytest.fixture()
+def sim_lab() -> SimStation:
+    """The original lab.yaml loop: stations A / B, return bin with the tilt tray."""
+    return SimStation(site="lab")

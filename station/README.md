@@ -76,6 +76,19 @@ troubleshooting. The sensor feed is independent of the job link and needs no orc
 
 ---
 
+### Room 101 (default site)
+
+The built-in simulation and the live map use the **Room 101 route layout** (team drawing,
+2026-11-29): destinations **Station 1, 2, 3**, the drop-off (gravity chute) and the dock, on the
+team's real map ([`docs/ROUTE_LAYOUT.md`](../docs/ROUTE_LAYOUT.md)). `link.sim_site: lab` in
+`config/station.yaml` brings back the original lab.yaml loop (stations A / B).
+
+* **Auto receipt:** there are no laptops at the stations yet, so the robot waits 15 s in the station
+  zone and the parts are booked as delivered OK (`receipt_mode: auto` in `job_timeouts.yaml`; the
+  order log says "auto receipt"). The Receiving page still works when the mode is `station`.
+* **Robot & Cell map:** the real map, main path (blocked edges red), zones, FlexBase keepout, robot,
+  route. Simulation panel: test obstacles from `scenarios.yaml` and a "charger broken" switch.
+
 ## 2. Pages
 
 | Page | What it is for |

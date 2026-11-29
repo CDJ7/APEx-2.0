@@ -27,7 +27,7 @@ def test_allow_list(sim):
 
 
 def test_order_flow_over_rest(sim, client):
-    r = client.post("/api/orders", headers=KEY, json={"requester": "laptop-user", "destination": "Station B",
+    r = client.post("/api/orders", headers=KEY, json={"requester": "laptop-user", "destination": "Station 2",
                                                       "lines": [{"part_number": "NUT-M8", "quantity": 2}]})
     assert r.status_code == 201, r.text
     oid = r.json()["id"]

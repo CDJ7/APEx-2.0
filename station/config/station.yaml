@@ -10,10 +10,13 @@ station:
   max_lines_per_order: 10              # = plc_tags.yaml max_lines (PLC array size)
   max_units_per_order: 20              # [TBD] bin size / 9 kg payload budget (Q-S4)
 
-# Delivery destinations shown to users -> pose names in ros2_ws/src/apex_bringup/config/lab.yaml
+# Delivery destinations shown to users -> zone names in ros2_ws/src/apex_bringup/maps/apex_lab/zones.yaml
+# (Room 101 route layout, team drawing 2026-11-29). The drop-off zone is where the chute loads the robot,
+# not a destination.
 destinations:
-  Station A: station_a
-  Station B: station_b
+  Station 1: station_1
+  Station 2: station_2
+  Station 3: station_3
 
 # How the station reaches the orchestrator.
 #   sim  - built-in simulation (job machine + cell simulator + kinematic robot in this process);
@@ -22,6 +25,7 @@ destinations:
 link:
   mode: sim
   sim_time_scale: 4.0                  # built-in simulation speed (1 = real time)
+  sim_site: room101                    # room101 = Room 101 route graph + zones | lab = the old lab.yaml loop
   ros_timeout_s: 5.0                   # service call timeout
 
 # Live sensor data from the real TurtleBot 4 for the Sensors page (read-only; independent of link.mode).

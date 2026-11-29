@@ -37,8 +37,8 @@ from apex_bringup.lab_model import LabModel
 from apex_bringup.paths import config_file
 from apex_orchestrator.config import load_job_config
 from apex_orchestrator.job_machine import Job, JobMachine, OrderLine
-from apex_orchestrator.router import LoopRouter
-from apex_orchestrator.sim_nav import KinematicNav, barriers_from_lab
+from apex_orchestrator.site_setup import load_site
+from apex_orchestrator.sim_nav import KinematicNav
 
 
 class RosPlcPort:
@@ -90,22 +90,30 @@ class OrchestratorNode(Node):
         namespace = self.declare_parameter("robot_namespace", "").value
         obstacles = list(self.declare_parameter("kinematic_obstacles", [""]).value)
         tilt_backend = self.declare_parameter("tilt_backend", "ros").value
+        # room101 = Room 101 route graph + zones (stations 1-3, drop-off, dock; map frame = room frame)
+        # lab     = the original lab.yaml loop round the FlexBase (lab frame)
+        site_name = self.declare_parameter("site", "room101").value
+        receipt_mode = self.declare_parameter("receipt_mode", "").value      # "" = job_timeouts.yaml
 
         self.lab = LabModel.load(lab_file)
         timeouts, policy, router_cfg = load_job_config(job_file)
-        poses = {n: (p.x, p.y, p.yaw) for n, p in self.lab.poses.items()}
-        dock = poses["dock"]
+        if receipt_mode:
+            policy.receipt_mode = receipt_mode
+        self.site = load_site(site_name, router_cfg)
+        poses = dict(self.site.poses)
+        dock = self.site.dock_pose
         if nav_backend == "nav2":
             from apex_orchestrator.nav2_adapter import Nav2Adapter   # needs the TurtleBot 4 stack
             self.nav = Nav2Adapter(namespace, initial_pose=dock, logger=self.get_logger())
         elif nav_backend == "kinematic":
-            self.nav = KinematicNav(*dock, barriers=barriers_from_lab(
-                self.lab, [o for o in obstacles if o], self.lab.raw["corridor_width"]))
+            self.nav = KinematicNav(*dock, dock_xy=dock[:2], staging_xy=self.site.staging,
+                                    barriers=self.site.barriers([o for o in obstacles if o]),
+                                    stop_distance=0.20 if site_name == "room101" else 0.0)
         else:
             raise ValueError(f"nav_backend must be nav2 or kinematic, not {nav_backend!r}")
         self.nav_backend = nav_backend
         self.plc = RosPlcPort(self)
-        router = LoopRouter(list(self.lab.corners.values()), **router_cfg)
+        router = self.site.router
         self.tilt = None
         if tilt_backend == "ros":
             from apex_tilt.ros_port import RosTiltPort
@@ -116,7 +124,7 @@ class OrchestratorNode(Node):
         elif tilt_backend != "none":
             raise ValueError(f"tilt_backend must be ros, inprocess or none, not {tilt_backend!r}")
         self.machine = JobMachine(self.nav, self.plc, router, poses, timeouts, policy, on_event=self._on_event,
-                                  tilt=self.tilt)
+                                  tilt=self.tilt, in_zone=self.site.in_zone)
         self._next_id = 0
         self._started = False
 
@@ -129,7 +137,8 @@ class OrchestratorNode(Node):
         self.create_service(Operator, "/apex/operator", self._srv_operator)
         self.create_timer(0.1, self._tick)
         self.create_timer(0.5, self._publish_status)
-        self.get_logger().info(f"orchestrator up: nav_backend={nav_backend}, poses={sorted(poses)}")
+        self.get_logger().info(f"orchestrator up: site={site_name}, nav_backend={nav_backend}, "
+                               f"receipt={policy.receipt_mode}, poses={sorted(poses)}")
 
     # ------------------------------------------------------------------ loop
     def _now(self) -> float:

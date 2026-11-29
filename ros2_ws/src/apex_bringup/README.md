@@ -129,6 +129,32 @@ Writes `layout_check.png` (real map, layout on top, objects in the lane red) and
 (objects with size and position in the room and lab frames, poses that land on something).
 Result for Room 101 as mapped on 2026-11-27: [`docs/LAB_LAYOUT.md` §1a](../../../docs/LAB_LAYOUT.md).
 
+## Room 101 simulation worlds (`generate_site.py`)
+
+`worlds/apex_room101.sdf` and one world per scenario in `maps/apex_lab/scenarios.yaml`
+(`apex_room101_obstacle`, `_blocked_top`, `_blocked_bottom`, `_blocked_both`, `_blocked_spur`,
+`_stop_distance`), generated from the team's Room 101 map **in its own frame** (same size and origin -
+AMCL on `room101_merged.yaml` lines up 1:1):
+
+| Model | From |
+|---|---|
+| `room101_walls` (117 boxes, 2.0 m) | map cells that are walls / windows / doors in the CAD blueprint |
+| `room101_furniture` (~1 200 boxes, 0.75 m) | every other occupied map cell, specks < 3 cells dropped |
+| `flexbase` (1.83 x 1.02 x 2.29 m) | `lab.yaml` `room.flexbase_in_room` (map cells inside the FlexBase keepout replaced) |
+| `chute`, `funnel` (visual) | from the FlexBase to above the drop-off mark |
+| `zone_*` (visual floor patches) | `zones.yaml` |
+| scenario obstacles (red) | `scenarios.yaml` - the barriers span the free floor wall-to-island, measured on the map |
+
+```bash
+python3 ros2_ws/src/apex_bringup/apex_bringup/generate_site.py      # or ros2 run apex_bringup generate_site
+ros2 launch apex_bringup sim.launch.py scenario:=blocked_top rviz:=true
+```
+
+`sim.launch.py site:=room101` (default) also picks the localisation map (`room101_merged.yaml`), the
+keepout mask (`maps/apex_lab/preferred_path_mask.yaml`), the 20 cm stop zone
+(`config/nav2_room101.yaml`) and spawns the robot on the dock. `site:=lab world:=apex_lab...` is the
+original lab.yaml loop. Tests: `ros2_ws/tests/test_room101_config.py`.
+
 ## Main path and zones in Room 101 (`maps/apex_lab/`)
 
 The team drew the robot's path and the stations on the Room 101 map; `route_layout` measures the
@@ -139,6 +165,8 @@ open questions: [`docs/ROUTE_LAYOUT.md`](../../../docs/ROUTE_LAYOUT.md).
 |---|---|
 | `maps/apex_lab/route_graph.yaml` | main path: nodes + straight edges with ids (`kind: loop|spur`), robot radius 0.19, stop distance 0.20, mask settings - **hand-edited** |
 | `maps/apex_lab/zones.yaml` | drop-off, Station 1-3, dock: drawn station area, standing polygon, approach + stop pose - **hand-edited** |
+| `maps/apex_lab/scenarios.yaml` | test obstacles + which are present per scenario (Gazebo worlds, headless demos) - **hand-edited** |
+| `config/nav2_room101.yaml` | Collision Monitor StopZone (footprint + 0.20 m), SlowZone, lidar + OAK-D depth sources, inflation |
 | `maps/apex_lab/preferred_path_mask.{pgm,yaml}` | Nav2 KeepoutFilter mask, scale mode: 0 on the path → 35 % of lethal off it (never lethal) - generated |
 | `maps/apex_lab/route_report.json` | clearance per edge / pose - generated |
 | `maps/apex_lab/apex_lab_labeled.png`, `preferred_path_mask_preview.png` | pictures for people - generated |

@@ -52,27 +52,29 @@ def build_scenario(core: StationCore, link: LocalJobLink) -> None:
         raise RuntimeError("scenario did not reach its state")
 
     st = lambda oid: core.orders.get(oid)["status"]  # noqa: E731
-    a = core.create_order("alice", "Station A", [{"part_number": "NUT-M8", "quantity": 2},
+    a = core.create_order("alice", "Station 1", [{"part_number": "NUT-M8", "quantity": 2},
                                                  {"part_number": "BRG-6204-2RS", "quantity": 1}], "line 3 rebuild")
     run(lambda: st(a["id"]) == "Delivered")
     ln = core.orders.get(a["id"])["lines"]
     core.receive_order(a["id"], [{"line_id": ln[0]["id"], "ok": 2}, {"line_id": ln[1]["id"], "ok": 0, "damaged": 1,
                                                                     "notes": "seal torn"}], actor="bob")
-    run(lambda: core.inventory.get_by_number("BRG-6204-2RS")["damaged_qty"] == 1)   # tray tilted into the bin
-    b = core.create_order("dana", "Station B", [{"part_number": "SNS-PROX-M12", "quantity": 2}])
+    run(lambda: core.job_status()["step"] == "AWAIT_RETURN_CONFIRM")    # no return-bin spot yet: taken off here
+    core.confirm_return(a["id"], 1, actor="bob")
+    run(lambda: core.inventory.get_by_number("BRG-6204-2RS")["damaged_qty"] == 1)
+    b = core.create_order("dana", "Station 2", [{"part_number": "SNS-PROX-M12", "quantity": 2}])
     run(lambda: st(b["id"]) == "InTransit")
     link.inject_fault("lost_part", 2)
-    c = core.create_order("erin", "Station A", [{"part_number": "WSH-M8", "quantity": 1},
+    c = core.create_order("erin", "Station 3", [{"part_number": "WSH-M8", "quantity": 1},
                                                 {"part_number": "RLY-24VDC", "quantity": 1}])
     run(lambda: st(b["id"]) == "Delivered")
     lb = core.orders.get(b["id"])["lines"][0]
     core.receive_order(b["id"], [{"line_id": lb["id"], "ok": 1, "missing": 1}], actor="dana")
-    link.set_obstacles(["barrier_north"])
+    link.set_obstacles(["barrier_top"])
     run(lambda: core.job_status()["step"] == "LOAD_SHORTFALL")
     core.resolve_shortfall(c["id"], "send")
     link.clear_faults()
     run(lambda: st(c["id"]) == "Delivered")
-    core.create_order("frank", "Station B", [{"part_number": "BLT-M8x25", "quantity": 4}])
+    core.create_order("frank", "Station 2", [{"part_number": "BLT-M8x25", "quantity": 4}])
 
 
 def sample_sensors() -> StaticSensorFeed:
@@ -113,7 +115,8 @@ def main() -> int:
     app = QApplication(sys.argv)
     apply_theme(app)
     cfg = Config.load(overrides={"station.db_path": ":memory:", "link.mode": "sim"})
-    link = LocalJobLink(timing=CellTiming(pick=1.0, convey=0.5))
+    # Room 101 site; worker receipts so the Receiving page has something to show
+    link = LocalJobLink(timing=CellTiming(pick=1.0, convey=0.5), receipt_mode="station")
     core = StationCore(cfg, Database(":memory:"), link)
     core.inventory.seed_demo()
     bridge = QtBridge(core.bus)

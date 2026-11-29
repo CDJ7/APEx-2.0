@@ -192,10 +192,33 @@ def clearance_report(g: Graph, zones: dict[str, dict], m: OccMap) -> dict:
     return {"need_m": round(need, 3), "comfortable_m": round(want, 3), "edges": edges, "poses": poses}
 
 
+def polygon_mask(m: OccMap, poly: list) -> np.ndarray:
+    """Cells of ``m`` whose centre lies inside the polygon (any simple polygon, even-odd rule)."""
+    cols, rows = np.meshgrid(np.arange(m.w), np.arange(m.h))
+    xy = m.pixel_to_world(cols, rows)
+    x, y = xy[..., 0], xy[..., 1]
+    inside = np.zeros(x.shape, dtype=bool)
+    pts = [tuple(map(float, p)) for p in poly]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        crosses = ((y1 > y) != (y2 > y)) & (x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-12) + x1)
+        inside ^= crosses
+    return inside
+
+
+def point_in_polygon(x: float, y: float, poly: list) -> bool:
+    inside = False
+    pts = [tuple(map(float, p)) for p in poly]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-12) + x1:
+            inside = not inside
+    return inside
+
+
 # ---------------------------------------------------------------------- preferred-path mask
 def preferred_path_mask(g: Graph, m: OccMap) -> OccMap:
     """KeepoutFilter mask (map_server ``mode: scale``): 0 % along the path corridor, rising to
-    ``off_path_cost_pct`` away from it. Never lethal - leaving the path is allowed, just dearer.
+    ``off_path_cost_pct`` away from it. Never lethal - leaving the path is allowed, just dearer - except the
+    ``keepout`` polygons (the FlexBase guarding + clearance), which are lethal.
 
     Nav2 (jazzy): map_server scale mode turns a grey p (with free_thresh 0, occupied_thresh 1) into
     occupancy 100·(255-p)/255; CostmapFilter::getMaskCost turns occupancy o into cost o·254/100;
@@ -214,6 +237,8 @@ def preferred_path_mask(g: Graph, m: OccMap) -> OccMap:
     pix = np.round(255.0 - occ_pct / 100.0 * 255.0).astype(np.uint8)
     pix = np.minimum(pix, 254)                                                 # 254 = 0 %
     data = pix.reshape(m.h, m.w)
+    for k in g.params.get("keepout", []):                                      # FlexBase etc.: lethal
+        data[polygon_mask(m, k["polygon"])] = 0
     # (no "unknown" cells: map_server's scale mode only knows unknown from a transparent pixel, and
     #  outside the room the localisation map's walls already stop the planner)
     return OccMap(data, m.resolution, m.origin,
@@ -271,6 +296,9 @@ def draw_labeled(g: Graph, zones: dict[str, dict], m: OccMap, png: Path, title: 
         lx, ly = z.get("label_at", z["stop"][:2])
         ax.annotate(z["label"], (lx, ly), fontsize=8, fontweight="bold", color=col, ha="center", va="center",
                     zorder=8, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=col, alpha=0.9))
+    for k in g.params.get("keepout", []):
+        ax.add_patch(Polygon(k["polygon"], closed=True, fill=False, ec="#f39c12", lw=1.6, ls="--", hatch="//",
+                             zorder=2))
     for lab in g.params.get("labels", []):
         ax.annotate(lab["text"], lab["at"], fontsize=7.5, ha="center", va="center", color="#333",
                     zorder=8, bbox=dict(boxstyle="round,pad=0.2", fc="#fff8dc", ec="#999", alpha=0.9))

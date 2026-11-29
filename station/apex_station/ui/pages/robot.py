@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
 from apex_station.ui import theme
 from apex_station.ui.actions import ActionPanel
 from apex_station.ui.bridge import run_in_background
-from apex_station.ui.map_view import LabMapView
+from apex_station.ui.room_map_view import make_map_view
 from apex_station.ui.pages.base import AppContext, Page
 from apex_station.ui.widgets import Card, Chip, StatusLed, button, error, hbox, muted, vbox
 
@@ -57,11 +57,13 @@ class RobotCellPage(Page):
         self.root.addLayout(grid, 1)
 
         # ---- map
-        mcard = Card("Lab map")
-        self.map = LabMapView()
+        mcard = Card("Room 101 map")
+        self.map = make_map_view(self.ctx.core.link)
         mcard.body.addWidget(self.map, 1)
-        mcard.body.addWidget(muted("Map from lab.yaml (same file as the Gazebo world).  ● robot (number = parts in "
-                                   "the bin)   - - route   ✕ remembered blockage"))
+        cap = muted("The map the robot localises on, with the main path and zones it routes on.  "
+                    "● robot (number = parts on board)   - - route   red edge / ✕ blocked")
+        cap.setWordWrap(True)
+        mcard.body.addWidget(cap)
         grid.addWidget(mcard, 0, 0)
         side = QWidget()
         side.setStyleSheet("background: transparent;")
@@ -188,11 +190,18 @@ class RobotCellPage(Page):
         self.f_unit.setPrefix("unit ")
         c.body.addLayout(hbox(muted("Cell fault"), self.f_kind, self.f_unit))
         c.body.addLayout(hbox(None, button("Inject", slot=self._inject), button("Clear faults", slot=self._clear_faults)))
-        self.ob_n = QCheckBox("barrier north")
-        self.ob_s = QCheckBox("barrier south")
-        for cb in (self.ob_n, self.ob_s):
+        names = getattr(self.ctx.core.link, "obstacle_names", lambda: [])()
+        shown = [n for n in ("barrier_top", "barrier_bottom", "barrier_s2", "box_top", "barrier_north",
+                             "barrier_south") if n in names]
+        self.ob_boxes: dict[str, QCheckBox] = {}
+        for n in shown:
+            cb = QCheckBox(n.replace("_", " "))
             cb.toggled.connect(self._obstacles)
-        c.body.addLayout(hbox(muted("Block corridor"), self.ob_n, self.ob_s, None))
+            self.ob_boxes[n] = cb
+        c.body.addLayout(hbox(muted("Obstacles"), *self.ob_boxes.values(), None))
+        self.charger = QCheckBox("charger broken")
+        self.charger.toggled.connect(lambda on: getattr(self.ctx.core.link, "set_charger", lambda _ok: None)(not on))
+        c.body.addLayout(hbox(muted("Dock"), self.charger, None))
         return c
 
     def _inject(self) -> None:
@@ -206,8 +215,7 @@ class RobotCellPage(Page):
         self.ctx.toast("info", "SIM: cell and tray faults cleared")
 
     def _obstacles(self) -> None:
-        names = [n for n, cb in (("barrier_north", self.ob_n), ("barrier_south", self.ob_s)) if cb.isChecked()]
-        self.ctx.core.link.set_obstacles(names)
+        self.ctx.core.link.set_obstacles([n for n, cb in self.ob_boxes.items() if cb.isChecked()])
 
     # ------------------------------------------------------------------ operator
     def stop(self) -> None:

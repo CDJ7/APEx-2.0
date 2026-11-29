@@ -89,8 +89,11 @@ def test_mask_prefers_the_path_but_is_never_lethal(layout):
     on = np.array([g.nodes[n] for n in g.nodes])
     c, r, _ = mask.world_to_pixel(on)
     assert (mask.data[r, c] >= 254).all()           # on the path: no extra cost
-    assert pct.max() <= g.params["preferred_path"]["off_path_cost_pct"] + 0.5
-    assert pct.max() < 99                           # never lethal
+    keep = np.zeros(mask.data.shape, dtype=bool)
+    for k in g.params.get("keepout", []):
+        keep |= rl.polygon_mask(m, k["polygon"])
+    assert pct[~keep].max() <= g.params["preferred_path"]["off_path_cost_pct"] + 0.5
+    assert pct[~keep].max() < 99                    # never lethal outside the keepout
 
 
 def test_generated_files_are_fresh(layout):
@@ -109,3 +112,19 @@ def test_drawing_registration(layout):
     s = rl.stroke_summary(meas["strokes"])
     assert s["green"]["centre"] == pytest.approx([17.11, 3.29], abs=0.05)
     assert s["magenta"]["centre"] == pytest.approx([19.11, 6.95], abs=0.05)
+
+
+def test_keepout_is_lethal_and_no_edge_or_pose_enters_it(layout):
+    g, zones, m = layout
+    mask = rl.preferred_path_mask(g, m)
+    for k in g.params["keepout"]:
+        inside = rl.polygon_mask(m, k["polygon"])
+        assert inside.any() and (mask.data[inside] == 0).all()
+        for eid in g.edges:
+            a, b = g.seg(eid)
+            for p in a + (b - a) * np.linspace(0, 1, 50)[:, None]:
+                # the robot's body (radius) never touches the keepout
+                for dx, dy in ((0, 0), (0.19, 0), (-0.19, 0), (0, 0.19), (0, -0.19)):
+                    assert not rl.point_in_polygon(p[0] + dx, p[1] + dy, k["polygon"]), (eid, p)
+        for z in zones.values():
+            assert not rl.point_in_polygon(*z["stop"][:2], k["polygon"])

@@ -1,0 +1,155 @@
+[
+  {
+    "scenario": "normal",
+    "sim_time_s": 257.7,
+    "final_step": "IDLE",
+    "fault": "",
+    "delivered": 3,
+    "reroutes": 0,
+    "blocked": [],
+    "auto_receipts": 3,
+    "charging_checked": true,
+    "stop_gaps_m": [],
+    "routes": [
+      "via right",
+      "via right-bottom",
+      "via bottom-right",
+      "via right-top",
+      "via top-right",
+      "via right",
+      "via right"
+    ],
+    "pass": true
+  },
+  {
+    "scenario": "blocked_top",
+    "sim_time_s": 213.4,
+    "final_step": "IDLE",
+    "fault": "",
+    "delivered": 1,
+    "reroutes": 1,
+    "blocked": [],
+    "auto_receipts": 1,
+    "charging_checked": true,
+    "stop_gaps_m": [
+      0.216
+    ],
+    "routes": [
+      "via right",
+      "via right-top",
+      "via top-right-bottom-left",
+      "via top-left-bottom-right"
+    ],
+    "pass": true
+  },
+  {
+    "scenario": "blocked_bottom",
+    "sim_time_s": 213.9,
+    "final_step": "IDLE",
+    "fault": "",
+    "delivered": 1,
+    "reroutes": 1,
+    "blocked": [],
+    "auto_receipts": 1,
+    "charging_checked": true,
+    "stop_gaps_m": [
+      0.21
+    ],
+    "routes": [
+      "via right",
+      "via right-bottom",
+      "via bottom-right-top-left",
+      "via left-top-right"
+    ],
+    "pass": true
+  },
+  {
+    "scenario": "blocked_both",
+    "sim_time_s": 110.2,
+    "final_step": "FAULT",
+    "fault": "NAV_BLOCKED",
+    "delivered": 0,
+    "reroutes": 1,
+    "blocked": [
+      "bottom",
+      "top_e"
+    ],
+    "auto_receipts": 0,
+    "charging_checked": false,
+    "stop_gaps_m": [
+      0.216,
+      0.21
+    ],
+    "routes": [
+      "via right",
+      "via right-top",
+      "via top-right-bottom-left"
+    ],
+    "pass": true
+  },
+  {
+    "scenario": "blocked_spur",
+    "sim_time_s": 159.3,
+    "final_step": "FAULT",
+    "fault": "NAV_BLOCKED",
+    "delivered": 0,
+    "reroutes": 1,
+    "blocked": [
+      "top_e",
+      "top_w"
+    ],
+    "auto_receipts": 0,
+    "charging_checked": false,
+    "stop_gaps_m": [
+      0.21,
+      0.212
+    ],
+    "routes": [
+      "via right",
+      "via right-top",
+      "via top-right-bottom-left"
+    ],
+    "pass": true
+  },
+  {
+    "scenario": "person",
+    "sim_time_s": 85.7,
+    "final_step": "IDLE",
+    "fault": "",
+    "delivered": 1,
+    "reroutes": 0,
+    "blocked": [],
+    "auto_receipts": 1,
+    "charging_checked": true,
+    "stop_gaps_m": [
+      0.215
+    ],
+    "routes": [
+      "via right",
+      "via right",
+      "via right"
+    ],
+    "pass": true
+  },
+  {
+    "scenario": "stop_distance",
+    "sim_time_s": 193.3,
+    "final_step": "IDLE",
+    "fault": "",
+    "delivered": 1,
+    "reroutes": 1,
+    "blocked": [],
+    "auto_receipts": 1,
+    "charging_checked": true,
+    "stop_gaps_m": [
+      0.203
+    ],
+    "routes": [
+      "via right",
+      "via right-bottom",
+      "via bottom-right-top-left",
+      "via left-top-right"
+    ],
+    "pass": true
+  }
+]

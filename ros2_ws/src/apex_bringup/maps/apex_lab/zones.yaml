@@ -1,4 +1,4 @@
-# APEx zones in Room 101 - DRAFT for checkpoint 1 (2026-11-29), awaiting the team's approval.
+# APEx zones in Room 101 - checkpoint 1 approved by the team (2026-11-29).
 # Frame: map = room frame of room101_merged.yaml (m, yaw in degrees, 0 = +x, 90 = +y).
 #
 #   color          the colour in the hand drawing
@@ -9,17 +9,26 @@
 #
 # Stop poses keep the robot's body >= 0.20 m from the drawn station area (the 20 cm stop rule),
 # except the dock, where the Create 3 docks itself.
+#
+# Arrival (team, 2026-11-29): the robot only has to get INTO or PARTLY INTO a zone - how far depends on
+# what stands in it. The orchestrator drives to the stop pose; if the robot is stopped short (objects in the
+# zone) but its footprint overlaps the zone polygon, that counts as arrived.
+# At a station the robot waits receipt_auto_s (15 s, job_timeouts.yaml) and then counts the parts as
+# delivered - there are no laptops at the stations yet.
+# Damaged parts go to a separate return-bin spot the team will mark later (no return_bin zone yet).
 
 zones:
   dropoff:
-    label: "Drop-off / receive (green)"
+    label: "Drop-off (green)"
     color: green
-    kind: dropoff
-    station_area: [[16.90, 3.10], [17.35, 3.10], [17.35, 3.50], [16.90, 3.50]]   # drawn mark: overlaps the east end of island block E
-    polygon: [[17.45, 2.95], [18.15, 2.95], [18.15, 3.65], [17.45, 3.65]]
+    kind: dropoff                    # parts are LOADED onto the robot here from the FlexBase's gravity chute
+    station_area: [[16.90, 3.10], [17.35, 3.10], [17.35, 3.50], [16.90, 3.50]]   # drawn mark, east of the FlexBase
+    # robot may face any direction as long as it is lined up with the drop zone - the team specifies the
+    # exact line-up later; until then the robot stops on the lane beside the mark (zone = mark + lane)
+    polygon: [[16.90, 2.95], [18.15, 2.95], [18.15, 3.65], [16.90, 3.65]]
     approach_node: DROP_J
     approach: [17.80, 3.30, 90]        # the drop-off is ON the loop (right edge): approach = stop
-    stop: [17.80, 3.30, 90]          # on the right edge, beside the mark, facing along the lane [CONFIRM pose + yaw; conveyor?]
+    stop: [17.80, 3.30, 90]          # on the right edge beside the mark; final line-up under the chute: TBD (team)
     label_at: [16.95, 2.75]
   station_1:
     label: "Station 1 (blue)"
@@ -56,6 +65,7 @@ zones:
     color: grey
     kind: dock
     polygon: [[18.24, 2.16], [19.30, 2.16], [19.30, 2.86], [18.24, 2.86]]
+    # idle (no delivery in progress) or battery low -> the robot drives here, docks and must be charging
     approach_node: DOCK_A
     approach: [18.44, 2.61, -11.45]  # dock staging: 0.6 m in front, facing the dock
     stop: [19.03, 2.49, -11.45]      # on the dock (apex_mapping/Connor_Room101/blueprint/room101_dock.yaml)

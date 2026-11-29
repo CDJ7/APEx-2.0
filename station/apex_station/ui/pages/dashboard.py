@@ -10,7 +10,7 @@ from PySide6.QtGui import QColor
 
 from apex_station.ui import theme
 from apex_station.ui.actions import ActionPanel
-from apex_station.ui.map_view import LabMapView
+from apex_station.ui.room_map_view import make_map_view
 from apex_station.ui.pages.base import AppContext, Page
 from apex_station.ui.pages.robot import STEP_TEXT
 from apex_station.ui.widgets import Card, DictTableModel, KpiCard, hbox, make_table
@@ -43,7 +43,7 @@ class DashboardPage(Page):
         grid.setSpacing(16)
         self.root.addLayout(grid, 1)
         mcard = Card("Live lab")
-        self.map = LabMapView()
+        self.map = make_map_view(self.ctx.core.link)
         mcard.body.addWidget(self.map, 1)
         grid.addWidget(mcard, 0, 0, 2, 1)
         self.actions = ActionPanel(ctx, open_receiving)

@@ -1,4 +1,4 @@
-# APEx main path in Room 101 - DRAFT for checkpoint 1 (2026-11-29), awaiting the team's approval.
+# APEx main path in Room 101 - approved by the team at checkpoint 1 (2026-11-29).
 #
 # Source: the team's hand drawing docs/maps/apex_layout_drawn.png (cyan = main path), measured with
 # `route_layout --drawing` (docs/maps/apex_layout_drawn_measured.json) and straightened into
@@ -10,7 +10,8 @@
 # Nodes: corners, junctions, approach poses (stop poses are in zones.yaml). Edges: straight segments
 # with ids, so the router can mark one blocked. kind: loop (round the island) | spur (dead end).
 # "drawn" = where the hand drawing put it, when the straightened value differs.
-# [CONFIRM] = waiting for an answer from the team (docs/ROUTE_LAYOUT.md, checkpoint 1).
+# Team answers (2026-11-29): left edge moved to x 9.00; the FlexBase is the east island block (left of the
+# drop-off); the dock is the circle on the east wall; robots only need to reach (or partly enter) a zone.
 
 frame: map                     # = room frame of room101_merged.yaml
 map: {package: apex_mapping, path: Connor_Room101/maps/room101_merged.yaml}
@@ -23,20 +24,24 @@ params:
     corridor_half_width: 0.30  # no extra cost within 0.30 m of a path edge
     ramp: 0.60                 # cost rises over the next 0.60 m ...
     off_path_cost_pct: 35      # ... to 35 % of lethal away from the path (planner may still leave it)
+  keepout:                     # Nav2 keepout (lethal in the path mask): the FlexBase guarding + clearance
+    - name: flexbase
+      # block in the map: x 14.80-16.80, y 3.10-4.25; +0.30 m on the west / north / south (doors, service),
+      # +0.05 m on the east (chute) side so the drop-off zone (from x 16.90) stays reachable
+      polygon: [[14.50, 2.80], [16.85, 2.80], [16.85, 4.55], [14.50, 4.55]]
   labels:                      # extra labels on the picture
     - {text: "island block W", at: [11.10, 3.75]}
     - {text: "island block M", at: [13.35, 3.75]}
-    - {text: "island block E", at: [15.90, 3.85]}
-    - {text: "FlexBase = which block? [CONFIRM]", at: [13.40, 2.75]}
+    - {text: "FlexBase (KUKA cell)", at: [15.80, 3.68]}
 
 nodes:
   S1_J:   {xy: [8.68, 2.26], note: "junction for the Station 1 spur (drawn: bottom edge runs on to x 8.51)"}
-  BL:     {xy: [9.00, 2.26], note: "bottom-left corner; drawn x 9.50 - moved 0.50 m west as proposed [CONFIRM]"}
+  BL:     {xy: [9.00, 2.26], note: "bottom-left corner; drawn x 9.50 - moved 0.50 m west (team OK 2026-11-29)"}
   TL:     {xy: [9.00, 5.50], note: "top-left corner; drawn x 9.50, y 5.30"}
   S2_J:   {xy: [13.34, 5.50], note: "junction for the Station 2 spur (drawn x 13.34)"}
   TR:     {xy: [17.80, 5.50], note: "top-right corner; drawn x 17.84, y 5.52"}
   S3_J:   {xy: [17.80, 6.95], note: "top of the right edge, turn to Station 3 (drawn y 6.95)"}
-  DROP_J: {xy: [17.80, 3.30], note: "on the right edge beside the drop-off (green) [CONFIRM]"}
+  DROP_J: {xy: [17.80, 3.30], note: "on the right edge beside the drop-off (green); exact line-up under the chute TBD by the team"}
   DOCK_J: {xy: [17.80, 2.61], note: "on the right edge, in line with the dock staging pose"}
   BR:     {xy: [17.80, 2.26], note: "bottom-right corner (drawn x 17.84)"}
   S1_A:   {xy: [8.68, 1.70], note: "Station 1 approach"}
@@ -51,10 +56,10 @@ edges:
   right_n:    {from: DROP_J, to: TR,     kind: loop, note: "tightest loop edge: island east end vs objects on the east wall"}
   top_e:      {from: TR,     to: S2_J,   kind: loop}
   top_w:      {from: S2_J,   to: TL,     kind: loop, note: "y 5.50 (drawn 5.30 west end, 5.52 east end)"}
-  left:       {from: TL,     to: BL,     kind: loop, note: "x 9.00 proposed (drawn 9.50) [CONFIRM]"}
+  left:       {from: TL,     to: BL,     kind: loop, note: "x 9.00 (drawn 9.50; moved for clearance, team OK)"}
   s1_link:    {from: BL,     to: S1_J,   kind: spur}
   s1_spur:    {from: S1_J,   to: S1_A,   kind: spur}
   s2_spur:    {from: S2_J,   to: S2_A,   kind: spur}
   s3_up:      {from: TR,     to: S3_J,   kind: spur, note: "the right edge above the loop corner (drawn up to y 7.0)"}
   s3_spur:    {from: S3_J,   to: S3_A,   kind: spur}
-  dock_spur:  {from: DOCK_J, to: DOCK_A, kind: spur, note: "not in the drawing - proposed [CONFIRM]"}
+  dock_spur:  {from: DOCK_J, to: DOCK_A, kind: spur, note: "to the dock on the east wall (the circle in the drawing)"}
