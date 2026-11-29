@@ -21,5 +21,5 @@ setup(
     description="APEx 2.0 job orchestrator: job state machine, two-direction loop routing, Nav2/TurtleBot 4 adapter.",
     license="MIT",
     tests_require=["pytest"],
-    entry_points={"console_scripts": ["orchestrator = apex_orchestrator.orchestrator_node:main", "demo_client = apex_orchestrator.demo_client:main", "headless_demo = apex_orchestrator.demo:main", "room101_scenarios = apex_orchestrator.demo_site:main"]},
+    entry_points={"console_scripts": ["orchestrator = apex_orchestrator.orchestrator_node:main", "demo_client = apex_orchestrator.demo_client:main", "headless_demo = apex_orchestrator.demo:main", "room101_scenarios = apex_orchestrator.demo_site:main", "gazebo_scenario = apex_orchestrator.gazebo_scenario:main"]},
 )
