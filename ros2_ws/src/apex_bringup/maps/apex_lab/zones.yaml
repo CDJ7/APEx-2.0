@@ -1,0 +1,62 @@
+# APEx zones in Room 101 - DRAFT for checkpoint 1 (2026-11-29), awaiting the team's approval.
+# Frame: map = room frame of room101_merged.yaml (m, yaw in degrees, 0 = +x, 90 = +y).
+#
+#   color          the colour in the hand drawing
+#   station_area   the drawn mark, cleaned into a rectangle (what is served: table / bench / conveyor end)
+#   polygon        where the robot stands when stopped (robot 0.38 m + margin)
+#   approach       where the spur meets the zone (a node of route_graph.yaml)
+#   stop           the pose the robot drives to from the approach, facing the station unless noted
+#
+# Stop poses keep the robot's body >= 0.20 m from the drawn station area (the 20 cm stop rule),
+# except the dock, where the Create 3 docks itself.
+
+zones:
+  dropoff:
+    label: "Drop-off / receive (green)"
+    color: green
+    kind: dropoff
+    station_area: [[16.90, 3.10], [17.35, 3.10], [17.35, 3.50], [16.90, 3.50]]   # drawn mark: overlaps the east end of island block E
+    polygon: [[17.45, 2.95], [18.15, 2.95], [18.15, 3.65], [17.45, 3.65]]
+    approach_node: DROP_J
+    approach: [17.80, 3.30, 90]        # the drop-off is ON the loop (right edge): approach = stop
+    stop: [17.80, 3.30, 90]          # on the right edge, beside the mark, facing along the lane [CONFIRM pose + yaw; conveyor?]
+    label_at: [16.95, 2.75]
+  station_1:
+    label: "Station 1 (blue)"
+    color: blue
+    kind: station
+    station_area: [[8.10, 0.55], [9.40, 0.55], [9.40, 0.85], [8.10, 0.85]]
+    polygon: [[8.33, 0.95], [9.03, 0.95], [9.03, 1.65], [8.33, 1.65]]
+    approach_node: S1_A
+    approach: [8.68, 1.70, -90]
+    stop: [8.68, 1.30, -90]          # facing the station (south); drawn spur end y 1.25
+    label_at: [8.75, 0.25]
+  station_2:
+    label: "Station 2 (red)"
+    color: red
+    kind: station
+    station_area: [[12.65, 6.70], [14.10, 6.70], [14.10, 7.00], [12.65, 7.00]]
+    polygon: [[12.99, 5.90], [13.69, 5.90], [13.69, 6.60], [12.99, 6.60]]
+    approach_node: S2_A
+    approach: [13.34, 5.85, 90]
+    stop: [13.34, 6.25, 90]          # facing the station (north); drawn spur end y 6.54
+    label_at: [13.40, 7.35]
+  station_3:
+    label: "Station 3 (magenta)"
+    color: magenta
+    kind: station
+    station_area: [[18.95, 6.55], [19.25, 6.55], [19.25, 7.35], [18.95, 7.35]]
+    polygon: [[18.20, 6.60], [18.90, 6.60], [18.90, 7.30], [18.20, 7.30]]
+    approach_node: S3_A
+    approach: [18.15, 6.95, 0]
+    stop: [18.55, 6.95, 0]           # facing the station (east wall); drawn spur end x 18.71
+    label_at: [18.55, 7.75]
+  dock:
+    label: "Dock"
+    color: grey
+    kind: dock
+    polygon: [[18.24, 2.16], [19.30, 2.16], [19.30, 2.86], [18.24, 2.86]]
+    approach_node: DOCK_A
+    approach: [18.44, 2.61, -11.45]  # dock staging: 0.6 m in front, facing the dock
+    stop: [19.03, 2.49, -11.45]      # on the dock (apex_mapping/Connor_Room101/blueprint/room101_dock.yaml)
+    label_at: [18.75, 1.75]

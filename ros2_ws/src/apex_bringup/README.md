@@ -129,6 +129,32 @@ Writes `layout_check.png` (real map, layout on top, objects in the lane red) and
 (objects with size and position in the room and lab frames, poses that land on something).
 Result for Room 101 as mapped on 2026-11-27: [`docs/LAB_LAYOUT.md` §1a](../../../docs/LAB_LAYOUT.md).
 
+## Main path and zones in Room 101 (`maps/apex_lab/`)
+
+The team drew the robot's path and the stations on the Room 101 map; `route_layout` measures the
+drawing and checks / generates the layers that navigation uses. Full story, clearance report and
+open questions: [`docs/ROUTE_LAYOUT.md`](../../../docs/ROUTE_LAYOUT.md).
+
+| File | |
+|---|---|
+| `maps/apex_lab/route_graph.yaml` | main path: nodes + straight edges with ids (`kind: loop|spur`), robot radius 0.19, stop distance 0.20, mask settings - **hand-edited** |
+| `maps/apex_lab/zones.yaml` | drop-off, Station 1-3, dock: drawn station area, standing polygon, approach + stop pose - **hand-edited** |
+| `maps/apex_lab/preferred_path_mask.{pgm,yaml}` | Nav2 KeepoutFilter mask, scale mode: 0 on the path → 35 % of lethal off it (never lethal) - generated |
+| `maps/apex_lab/route_report.json` | clearance per edge / pose - generated |
+| `maps/apex_lab/apex_lab_labeled.png`, `preferred_path_mask_preview.png` | pictures for people - generated |
+
+All in the **map frame of `room101_merged.yaml`** (= the Room 101 room frame) - the map the robot
+localises on, never modified.
+
+```bash
+ros2 run apex_bringup route_layout                       # check clearance, regenerate mask / report / pictures
+ros2 run apex_bringup route_layout --check               # exit 1 if stale (tests do this too)
+ros2 run apex_bringup route_layout --drawing docs/maps/apex_layout_drawn.png    # measure a hand drawing
+```
+
+Clearance rule: robot radius 0.19 m + stop distance 0.20 m = 0.39 m needed from the path centre
+line to anything, 0.49 m comfortable. Tests: `ros2_ws/tests/test_route_layout.py`.
+
 ## Aligning a real SLAM map with lab.yaml (task M3)
 
 With `room:` set and `flexbase_in_room` measured, a map merged into the room blueprint

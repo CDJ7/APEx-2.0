@@ -1,6 +1,7 @@
 """ament_python setup for apex_bringup."""
 
 from glob import glob
+from pathlib import Path
 
 from setuptools import find_packages, setup
 
@@ -15,7 +16,8 @@ setup(
         ("share/" + PACKAGE, ["package.xml"]),
         ("share/" + PACKAGE + "/config", glob("config/*.yaml")),
         ("share/" + PACKAGE + "/worlds", glob("worlds/*.sdf")),
-        ("share/" + PACKAGE + "/maps", glob("maps/*")),
+        ("share/" + PACKAGE + "/maps", [f for f in glob("maps/*") if Path(f).is_file()]),
+        ("share/" + PACKAGE + "/maps/apex_lab", glob("maps/apex_lab/*")),   # route graph, zones, path mask
         ("share/" + PACKAGE + "/launch", glob("launch/*.launch.py")),
     ],
     install_requires=["setuptools", "PyYAML"],
@@ -29,5 +31,6 @@ setup(
                                       "align_map = apex_bringup.align_map:main",
                                       "cad_blueprint = apex_bringup.blueprint:main_blueprint",
                                       "blueprint_merge = apex_bringup.blueprint:main_merge",
-                                      "layout_check = apex_bringup.layout_check:main"]},
+                                      "layout_check = apex_bringup.layout_check:main",
+                                      "route_layout = apex_bringup.route_layout:main"]},
 )

@@ -5,7 +5,7 @@ assistant (Claude Code loads it through [`CLAUDE.md`](../CLAUDE.md)). It collect
 rules, the decisions that are easy to forget, how to check a change, and the open items.
 Details live in the linked documents; keep this page short and current.
 
-*Last updated: 2026-11-27 (after "lab.yaml + Gazebo world use Room 101's CAD walls").*
+*Last updated: 2026-11-29 (route layout checkpoint 1: main path, three stations + drop-off from the team's drawing).*
 
 ---
 
@@ -60,6 +60,7 @@ hardware still being built → `tilt:=none` by default on the real robot). Desig
 | Mapping on the robot | `apex_mapping` (adapted from TourBot with permission, `NOTICE.md`), `docs/MAPPING_ON_ROBOT.md`, CAD tools `cad_blueprint` / `blueprint_merge` in `apex_bringup/blueprint.py` |
 | Map alignment | `align_map` (pairs + ICP) - not needed for maps merged into the blueprint once `flexbase_in_room` is measured (`maps/apex_lab_real.yaml`) |
 | Layout vs furniture | `layout_check [--search] [--at X Y YAW]` → png + json |
+| **Main path + zones (current work)** | team drawing `docs/maps/apex_layout_drawn.png` → `apex_bringup/maps/apex_lab/route_graph.yaml` (nodes, edge ids, loop/spur) + `zones.yaml` (drop-off, stations 1-3, dock: approach + stop poses) + generated `preferred_path_mask` (Nav2 KeepoutFilter, non-lethal) + labeled png; tool `route_layout`; **map frame = room frame of `room101_merged`** (the robot localises on that map, which is never modified). Plan + questions: [`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) |
 | Keepout | `keepout.launch.py` + `nav2_keepout.yaml`; on in `sim.launch.py`, `keepout:=true` on `robot.launch.py` |
 | Launch | `sim.launch.py` (Gazebo + Nav2 + stack), `apex.launch.py` (stack; `tilt:=sim|robot|none`), `demo.launch.py scenario:=full|reroute|return`, `robot.launch.py` (real robot; `tilt:=none`, `keepout:=false` default) |
 | RL | `apex_rl` (Gymnasium `ApexNavEnv`, baseline, evaluate, PPO train); [`RL_NAVIGATION.md`](RL_NAVIGATION.md) |
@@ -71,8 +72,9 @@ hardware still being built → `tilt:=none` by default on the real robot). Desig
 
 ```bash
 python3 -m pip install -r station/requirements.txt -r ros2_ws/requirements.txt   # + ros2_ws/src/apex_rl/requirements.txt for RL
-QT_QPA_PLATFORM=offscreen python3 -m pytest ros2_ws station/tests -q              # 152 pass, 1 skip (2026-11-27)
+QT_QPA_PLATFORM=offscreen python3 -m pytest ros2_ws station/tests -q              # 163 pass, 1 skip (2026-11-29)
 python3 ros2_ws/src/apex_bringup/apex_bringup/generate_lab.py --check            # generated files match lab.yaml
+python3 ros2_ws/src/apex_bringup/apex_bringup/route_layout.py --check            # mask / report match route_graph + zones
 gz sdf -k ros2_ws/src/apex_bringup/worlds/apex_lab.sdf                           # if Gazebo is installed
 ```
 
@@ -89,7 +91,22 @@ everywhere - anchor edits on exact text; `lab.yaml` keys can appear twice (`map:
 blocked in the cloud sandbox (read Nav2 source on GitHub instead); the TourBot repo's level-1
 map is a Git LFS pointer.
 
-## 5. State on 2026-11-27
+## 5. State on 2026-11-29
+
+**Route layout task (team brief, 2026-11-29)** - five parts with checkpoints, the team approves
+each before the next starts: (1) map cleanup + annotation → **checkpoint 1: DRAFT delivered,
+waiting for answers** ([`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) §6); (2) default routing on the main
+path (Nav2 Route Server is in Jazzy 1.3.14, GeoJSON graph; fallback A*); (3) 20 cm stop policy
+with the Collision Monitor (lidar + OAK-D depth), blind-spot analysis; (4) OAK-D vision:
+person / moving / static, people → stop + wait, static → wait 10 s then block the edge;
+(5) rerouting: blocked edges, replan, off-path detour with the mask, clean fault, expiry,
+log, GUI. Then 7 Gazebo scenarios → **checkpoint 2** with measured stop distances, pictures /
+videos in the READMEs. Rules from the brief: ask before choosing between interpretations,
+placing an unclear stop pose, moving a segment > 0.3 m from the drawing, changing any safety
+value (stop distance, speeds, timeouts), or touching the existing map files. **Three stations**
++ drop-off replace stations A/B everywhere once approved (configs, GUI, REST, docs).
+
+### Earlier state (2026-11-27)
 
 **Built and tested in software:** lab model + Gazebo worlds with Room 101's CAD walls; job
 state machine with mode D, return tray, interlocks, faults; PLC bridge + cell simulator;
@@ -104,6 +121,12 @@ the station's ROS link against a real graph, `SerialTiltBackend`.
 map (`room101_merged`, 92 % of the floor seen).
 
 ## 6. Open items to raise with the team
+
+0. **Checkpoint 1 questions** ([`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) §6): which island block is
+   the FlexBase; drop-off = loading too? conveyor or gravity chute (the 2026-11-19 design is
+   chute + funnel + separate return bin); drop-off stop pose / yaw and the < 20 cm exception for
+   loading ⚠ RA; left edge x 9.50 → 9.00; bottom edge keep y 2.26; dock spur; station stop
+   poses facing the station; "Station 1/2/3" naming everywhere.
 
 1. **FlexBase position in Room 101** (`room.flexbase_in_room`, M1). Current `[9.73, 4.97, 0]`
    is a proposal. `layout_check --search`: **no 5.63 × 4.66 m area is free** in the first map -

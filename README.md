@@ -14,6 +14,8 @@ quarantine and discrepancies are updated at every step
 ([`docs/TRANSFER_AND_RETURN.md`](docs/TRANSFER_AND_RETURN.md)).
 
 **What is left for the TurtleBot:** [`docs/TURTLEBOT_STATUS.md`](docs/TURTLEBOT_STATUS.md).
+**Main path + three stations in Room 101 (in progress):** [`docs/ROUTE_LAYOUT.md`](docs/ROUTE_LAYOUT.md) -
+the team's drawing turned into a route graph, zones and a preferred-path mask (checkpoint 1).
 **Picking the project up again?** Start with [`docs/DEV_NOTES.md`](docs/DEV_NOTES.md) - working
 rules, safety rules, where everything is, how to check a change, current state and open items.
 
@@ -172,6 +174,8 @@ apex-2.0/
 ├── CLAUDE.md                    pointer for Claude Code sessions → docs/DEV_NOTES.md
 ├── docs/
 │   ├── DEV_NOTES.md             START HERE when picking the project up: rules, state, open items
+│   ├── ROUTE_LAYOUT.md          main path + zones in Room 101 (team drawing → route graph), checkpoints
+│   ├── maps/                    the team's drawing + its measurement and overlays
 │   ├── TURTLEBOT_STATUS.md      what is done / still to do for the TurtleBot (task ids)
 │   ├── TRANSFER_AND_RETURN.md   chute + funnel loading, tilting return tray
 │   ├── RL_NAVIGATION.md         Learning-Based Navigation: environment, results, how to train
@@ -357,6 +361,7 @@ python3 tools/draw_lab_layout.py    # needs matplotlib; regenerates docs/img/lab
 | [AUDIT](docs/AUDIT.md) | Every old module classified Keep / Adapt / Retire, with reasons |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Block diagram; GUI, orchestrator, PLC bridge, KUKA path (AUT EXT, CIP Safety vs X11, SPOC), TurtleBot, chute + tilting tray; ROS packages; data ownership; network; safety rules |
 | [JOB_STATE_MACHINE](docs/JOB_STATE_MACHINE.md) | Pickup → delivery → return → finish; timeout and fault for every step; loop routing; inventory booking |
+| [ROUTE_LAYOUT](docs/ROUTE_LAYOUT.md) | **Main path, zones (drop-off, stations 1-3, dock) and stop poses in Room 101** from the team's drawing: registration, clearance report, preferred-path mask, open questions, plan for routing / 20 cm stop / vision / rerouting |
 | [LAB_LAYOUT](docs/LAB_LAYOUT.md) | Map frame, FlexBase footprint, corridors, **the real room (Room 101 from CAD) and `layout_check`**, named poses, routing waypoints, obstacle demo positions, the Gazebo model of the lab |
 | [MAPPING_ON_ROBOT](docs/MAPPING_ON_ROBOT.md) | Recording a map of the room with the real TurtleBot |
 | [OPEN_QUESTIONS](docs/OPEN_QUESTIONS.md) | What we still need from the team, with current assumptions |

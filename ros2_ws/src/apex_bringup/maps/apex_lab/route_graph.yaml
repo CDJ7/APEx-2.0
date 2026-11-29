@@ -1,0 +1,60 @@
+# APEx main path in Room 101 - DRAFT for checkpoint 1 (2026-11-29), awaiting the team's approval.
+#
+# Source: the team's hand drawing docs/maps/apex_layout_drawn.png (cyan = main path), measured with
+# `route_layout --drawing` (docs/maps/apex_layout_drawn_measured.json) and straightened into
+# axis-parallel segments. Every coordinate is in the frame of the map the robot localises on
+# (room101_merged, room frame: origin at the floor's lower-left corner, x along the long wall, m).
+# The map itself is never modified. Regenerate the mask / labeled image / report after editing:
+#     ros2 run apex_bringup route_layout          (or python3 .../apex_bringup/route_layout.py)
+#
+# Nodes: corners, junctions, approach poses (stop poses are in zones.yaml). Edges: straight segments
+# with ids, so the router can mark one blocked. kind: loop (round the island) | spur (dead end).
+# "drawn" = where the hand drawing put it, when the straightened value differs.
+# [CONFIRM] = waiting for an answer from the team (docs/ROUTE_LAYOUT.md, checkpoint 1).
+
+frame: map                     # = room frame of room101_merged.yaml
+map: {package: apex_mapping, path: Connor_Room101/maps/room101_merged.yaml}
+
+params:
+  robot_radius: 0.19           # TurtleBot 4 Nav2 footprint (0.189 m polygon)
+  stop_distance: 0.20          # stop when an object is 20 cm from the robot's body (team rule)
+  clearance_margin: 0.10       # "comfortable" = radius + stop distance + this
+  preferred_path:              # Nav2 KeepoutFilter mask (non-lethal)
+    corridor_half_width: 0.30  # no extra cost within 0.30 m of a path edge
+    ramp: 0.60                 # cost rises over the next 0.60 m ...
+    off_path_cost_pct: 35      # ... to 35 % of lethal away from the path (planner may still leave it)
+  labels:                      # extra labels on the picture
+    - {text: "island block W", at: [11.10, 3.75]}
+    - {text: "island block M", at: [13.35, 3.75]}
+    - {text: "island block E", at: [15.90, 3.85]}
+    - {text: "FlexBase = which block? [CONFIRM]", at: [13.40, 2.75]}
+
+nodes:
+  S1_J:   {xy: [8.68, 2.26], note: "junction for the Station 1 spur (drawn: bottom edge runs on to x 8.51)"}
+  BL:     {xy: [9.00, 2.26], note: "bottom-left corner; drawn x 9.50 - moved 0.50 m west as proposed [CONFIRM]"}
+  TL:     {xy: [9.00, 5.50], note: "top-left corner; drawn x 9.50, y 5.30"}
+  S2_J:   {xy: [13.34, 5.50], note: "junction for the Station 2 spur (drawn x 13.34)"}
+  TR:     {xy: [17.80, 5.50], note: "top-right corner; drawn x 17.84, y 5.52"}
+  S3_J:   {xy: [17.80, 6.95], note: "top of the right edge, turn to Station 3 (drawn y 6.95)"}
+  DROP_J: {xy: [17.80, 3.30], note: "on the right edge beside the drop-off (green) [CONFIRM]"}
+  DOCK_J: {xy: [17.80, 2.61], note: "on the right edge, in line with the dock staging pose"}
+  BR:     {xy: [17.80, 2.26], note: "bottom-right corner (drawn x 17.84)"}
+  S1_A:   {xy: [8.68, 1.70], note: "Station 1 approach"}
+  S2_A:   {xy: [13.34, 5.85], note: "Station 2 approach"}
+  S3_A:   {xy: [18.15, 6.95], note: "Station 3 approach"}
+  DOCK_A: {xy: [18.44, 2.61], note: "dock staging, 0.6 m in front of the dock (room101_dock.yaml)"}
+
+edges:
+  bottom:     {from: BL,     to: BR,     kind: loop, note: "y 2.26 as drawn (centre of the free space would be y ~1.8)"}
+  right_s:    {from: BR,     to: DOCK_J, kind: loop}
+  right_m:    {from: DOCK_J, to: DROP_J, kind: loop}
+  right_n:    {from: DROP_J, to: TR,     kind: loop, note: "tightest loop edge: island east end vs objects on the east wall"}
+  top_e:      {from: TR,     to: S2_J,   kind: loop}
+  top_w:      {from: S2_J,   to: TL,     kind: loop, note: "y 5.50 (drawn 5.30 west end, 5.52 east end)"}
+  left:       {from: TL,     to: BL,     kind: loop, note: "x 9.00 proposed (drawn 9.50) [CONFIRM]"}
+  s1_link:    {from: BL,     to: S1_J,   kind: spur}
+  s1_spur:    {from: S1_J,   to: S1_A,   kind: spur}
+  s2_spur:    {from: S2_J,   to: S2_A,   kind: spur}
+  s3_up:      {from: TR,     to: S3_J,   kind: spur, note: "the right edge above the loop corner (drawn up to y 7.0)"}
+  s3_spur:    {from: S3_J,   to: S3_A,   kind: spur}
+  dock_spur:  {from: DOCK_J, to: DOCK_A, kind: spur, note: "not in the drawing - proposed [CONFIRM]"}
