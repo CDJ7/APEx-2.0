@@ -17,7 +17,8 @@ quarantine and discrepancies are updated at every step
 **Room 101 - main path, three stations, routing, 20 cm stop, rerouting:** [`docs/ROUTE_LAYOUT.md`](docs/ROUTE_LAYOUT.md) -
 the team's drawing turned into a route graph + zones (checkpoint 1 approved); the robot now routes on it to
 **Station 1 / 2 / 3**, waits 15 s in the zone, docks and checks it is charging; seven scenarios pass headless
-(animations in [`docs/sim/`](docs/sim/)); Gazebo world `apex_room101` generated from the real map.
+(animations in [`docs/sim/`](docs/sim/)) and **in Gazebo + Nav2** (2026-11-30, [`docs/sim/gazebo/`](docs/sim/gazebo/)).
+**Next: first real-robot test in Room 101 - [`docs/ROBOT_TEST_PLAN.md`](docs/ROBOT_TEST_PLAN.md).**
 **Picking the project up again?** Start with [`docs/DEV_NOTES.md`](docs/DEV_NOTES.md) - working
 rules, safety rules, where everything is, how to check a change, current state and open items.
 

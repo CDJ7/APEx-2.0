@@ -3,7 +3,7 @@
 **Stage:** Learning-Based Navigation / real-room navigation (team brief of 2026-11-29: "Annotated lab
 map, main path, and obstacle / rerouting policies").
 
-**Status (2026-11-29)**
+**Status (2026-11-30)**
 
 | Part | What | Status |
 |---|---|---|
@@ -12,7 +12,7 @@ map, main path, and obstacle / rerouting policies").
 | 3 | 20 cm stop policy (Collision Monitor, lidar + OAK-D depth), slowdown zone, inflation | ⚙️ **configured** (`nav2_room101.yaml`), checked by tests and in the headless sim; **not run with Nav2 yet** |
 | 4 | Vision: person / moving / static classification on the OAK-D | ⏳ not started (needs DepthAI on the robot); headless "person crosses" scenario only checks stop-and-wait |
 | 5 | Rerouting: blocked edges, replan, clean fault, expiry, log, GUI | ✅ graph replan / fault / expiry / log / GUI built. ⏳ off-path detour with the mask, operator "clear edge" button |
-| — | 7 Gazebo scenarios (checkpoint 2) | ⚙️ worlds generated + validated, **7/7 pass headless**; Gazebo + Nav2 runs blocked here (ROS 2 cannot be installed in the cloud sandbox) - run them on the Ubuntu laptop (§8) |
+| — | 7 Gazebo scenarios (checkpoint 2) | ✅ **7/7 pass headless**; **Gazebo + Nav2 + Collision Monitor runs pass** for normal, blocked top / bottom / both / spur, person, stop distance (2026-11-30, §8) - real robot next ([`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md)) |
 
 Everything below is in the frame of the map the robot localises on - the team's merged Room 101
 map `apex_mapping/Connor_Room101/maps/room101_merged.yaml` (**room frame**: origin at the floor's
@@ -243,26 +243,54 @@ stops 0.20 m from obstacles, BLOCKED after 20 s). Not Nav2, not Gazebo physics. 
 
 Bottom edge blocked: [`sim/blocked_bottom.gif`](sim/blocked_bottom.gif).
 
-## 8. Gazebo + Nav2 (to run on the Ubuntu laptop)
+## 8. Gazebo + Nav2 results (2026-11-30)
+
+Run in the cloud sandbox with a RoboStack ROS 2 Jazzy install (Gazebo Harmonic, TurtleBot 4 sim,
+Nav2 1.3.13 with `nav2_room101.yaml`, AMCL on `room101_merged`, the APEx stack with the cell
+simulator, `receipt_mode:=auto`) by `tools/run_gazebo_scenarios.py`; pictures by
+`tools/render_gazebo_run.py`. The sandbox runs the simulation at ≈ 0.45 × real time, so the
+sensor-rate checks were relaxed for the sim only (`tools/sim_sensor_rates.sh`) - **not** on the robot.
+Pictures: [`sim/gazebo/`](sim/gazebo/) (robot = AMCL pose; stop labels = gap body → obstacle).
+
+| Scenario | Result | Sim time | What happened |
+|---|---|---|---|
+| normal | ✅ 3 delivered, 3 auto receipts, docked, **charging confirmed** | 1050 s | the bottom edge was called "no progress" twice where the corridor is tight (expired, job went on) - watch for hesitation there on the real robot |
+| blocked_top | ✅ delivered to Station 2 the other way round | 1011 s | blocked `top_e`, 20 m detour, leg limit 15 s/m |
+| blocked_bottom | see below | | |
+| blocked_both | ✅ clean `NAV_BLOCKED` | 287 s | `top_e` + `right_n` blocked → no route → fault, robot stopped |
+| blocked_spur | ✅ clean `NAV_BLOCKED` | 662 s | `s2_spur` blocked after trying both ways round |
+| person | ✅ delivered, **no reroute** | 270 s | slowed / stopped for the person (closest 0.53 m), continued after it left |
+| stop_distance | ✅ delivered after rerouting | 959 s | head-on approach: closest **0.23 m**; then Nav2 tried to slip past the box's end and came **0.165 m side-on** - outside the forward stop box, the RA-23 trade-off (§5) |
+
+Fixes made because of these runs (all with tests): direction-aware StopZone (the circle latched in
+`right_n`); leg timeout 15 s per metre of route (a 20 m detour was called blocked while driving);
+reroute leaves a blocked edge the way the robot came in (it went back through the wall); a leg that
+ends inside the station zone counts as arrived (timeout while Nav2 fine-tuned the pose); the initial
+pose is re-sent every 2 s instead of flooding AMCL; a goal rejected during a cancel is re-sent.
+
+Known sim limits: the blocking logic is conservative - an extra edge is sometimes marked for 60 s
+(e.g. `s2_spur` during blocked_top); the job still finishes. Wall-clock times are ≈ 2.2 × the sim times.
+
+| Normal | Top edge blocked | Stop distance |
+|---|---|---|
+| ![normal](sim/gazebo/normal.png) | ![blocked top](sim/gazebo/blocked_top.png) | ![stop distance](sim/gazebo/stop_distance.png) |
+| **Person** | **Both blocked** | **Spur blocked** |
+| ![person](sim/gazebo/person.png) | ![both](sim/gazebo/blocked_both.png) | ![spur](sim/gazebo/blocked_spur.png) |
+
+Run them yourself (Ubuntu 24.04 + Jazzy):
 
 ```bash
 cd ros2_ws && colcon build --symlink-install && source install/setup.bash
-ros2 launch apex_bringup sim.launch.py rviz:=true                          # Room 101, robot on the dock
-ros2 launch apex_bringup sim.launch.py scenario:=blocked_top rviz:=true    # + the top-edge barrier
+python3 ../tools/run_gazebo_scenarios.py normal blocked_top person --out /tmp/gz --timeout 2400   # headless runs + json
+python3 ../tools/render_gazebo_run.py /tmp/gz/normal.json                                        # -> gif + png
+ros2 launch apex_bringup sim.launch.py scenario:=blocked_top rviz:=true    # or by hand, with RViz
 ros2 launch apex_bringup apex.launch.py receipt_mode:=auto                 # second terminal: APEx stack
-(cd station && python3 -m apex_station.app --link ros)                     # third: order to Station 1/2/3
-ros2 launch apex_bringup demo.launch.py scenario:=full                     # or the scripted demo
+(cd station && python3 -m apex_station.app --link ros)                     # third: orders to Station 1/2/3
 ```
 
-* World `worlds/apex_room101[_<scenario>].sdf` (`generate_site.py`): the map's walls (CAD, 2 m) and
-  objects (0.75 m) as boxes in two merged models (117 + ~1 200 boxes), a clean FlexBase box, the
-  chute + funnel (visual) over the drop-off, coloured zone patches, scenario obstacles. Map frame =
-  world frame, so AMCL on `room101_merged.yaml` lines up 1:1. Validated with `gz sdf -k` and loaded in
-  `gz sim -s` (Gazebo Harmonic 8.15) here: real-time factor ≈ 0.9 without the robot.
-* **Not run here:** ROS 2 Jazzy cannot be installed in this cloud sandbox (the ROS apt server is not
-  reachable through the proxy over HTTPS; a conda install from RoboStack was not permitted), so the
-  TurtleBot 4 + Nav2 + Collision Monitor runs, the measured Nav2 stopping distance and screen recordings
-  from Gazebo are the next step on the team's laptop - the scenario names are the same.
+World `worlds/apex_room101[_<scenario>].sdf` (`generate_site.py`): the map's walls and objects as
+boxes, a FlexBase box, the chute + funnel (visual), zone patches, scenario obstacles; map frame =
+world frame, so AMCL on `room101_merged.yaml` lines up 1:1.
 
 ## 9. Open items
 
@@ -272,4 +300,5 @@ ros2 launch apex_bringup demo.launch.py scenario:=full                     # or 
 4. OAK-D: DepthAI topic names on the real robot; person detector model + frame rate on the camera (Part 4).
 5. Off-path detour with the mask; operator "clear edge" in the GUI (Part 5).
 6. Tape-check the FlexBase centre (15.80, 3.68) and the dock pose.
-7. Run the 7 scenarios in Gazebo + Nav2, record the stop distances → checkpoint 2.
+7. ~~Run the scenarios in Gazebo + Nav2~~ done (§8) → **real-robot test** ([`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md)), measured stop gaps go into §5.
+8. ⚠ RA-23: side clearance while passing an obstacle's end was 0.165 m in Gazebo - decide on the real robot whether the stop box needs to be wider than 0.25 m half-width.

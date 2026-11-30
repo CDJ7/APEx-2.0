@@ -19,6 +19,11 @@ There are three ways to run it, from lightest to complete:
 > headless iterations without errors). **Level 3 has not been run yet**: the build
 > environment could not install ROS 2 (its package server was blocked). It needs to be run once
 > on the team's Ubuntu machine; what to check is listed in section 6.
+>
+> **Update 2026-11-30:** level 3 has now run - in the cloud sandbox with a RoboStack Jazzy install,
+> on the **Room 101** world: Gazebo + TurtleBot 4 + Nav2 + Collision Monitor + the APEx stack pass
+> the normal round, blocked top / bottom / both / spur, person and stop-distance scenarios. Results,
+> pictures and the fixes they led to: section 7 and [`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) §8.
 
 ---
 
@@ -255,3 +260,25 @@ These parts were written against the TurtleBot 4 Jazzy sources but have not run 
 6. Timing: the full demo should take roughly 3-5 minutes in real time.
 
 Report anything that fails with the launch output; fixes go into the next commit of this stage.
+
+## 7. Gazebo + Nav2 results (Room 101, 2026-11-30)
+
+`tools/run_gazebo_scenarios.py <scenarios> --out <dir>` starts, for each scenario, `sim.launch.py
+scenario:=<s>` (Gazebo, TurtleBot 4, Nav2 with `nav2_room101.yaml`, AMCL on `room101_merged`), the
+APEx stack (`apex.launch.py`, cell simulator, `receipt_mode:=auto`) and a driver that places the
+orders, moves the person, measures the gaps to the scenario obstacles and writes `<s>.json`;
+`tools/render_gazebo_run.py <s>.json` draws it ([`sim/gazebo/`](sim/gazebo/)).
+
+| Scenario | Result |
+|---|---|
+| normal (Station 1, 2, 3) | ✅ 3 delivered, docked, charging confirmed |
+| blocked_top | ✅ rerouted round the island, delivered |
+| blocked_bottom | see [`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) §8 |
+| blocked_both / blocked_spur | ✅ clean `NAV_BLOCKED` fault |
+| person | ✅ slowed / stopped, continued, no reroute |
+| stop_distance | ✅ head-on closest 0.23 m; 0.165 m side-on while passing the box's end (⚠ RA-23) |
+
+**Sim-only setting:** the sandbox runs Gazebo at ≈ 0.45 × real time, so `tools/sim_sensor_rates.sh`
+relaxes the Collision Monitor's source / `cmd_vel` timeouts for these runs. It is **not** used on the
+real robot. The real-robot test is in [`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md).
+

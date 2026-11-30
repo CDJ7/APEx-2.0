@@ -1,6 +1,6 @@
 # APEx 2.0 — TurtleBot 4: what is done and what still needs to be done
 
-Status on **2026-11-19**, from the repository (code, tests, docs) and the team's lab bring-up
+Status on **2026-11-30** (S rows; the rest 2026-11-19), from the repository (code, tests, docs) and the team's lab bring-up
 ([`TURTLEBOT_NETWORK.md`](TURTLEBOT_NETWORK.md)).
 
 **Goal for the TurtleBot:** on its own, the robot leaves the dock and parks with its tray under
@@ -38,10 +38,10 @@ Ordered roughly by when the work can start. Each row says what blocks it and whe
 
 | # | Task | Done when | Notes |
 |---|---|---|---|
-| S1 | `colcon build` the workspace on the laptop (now 6 packages incl. `apex_tilt`) | build passes | `docs/SIMULATION.md` §2.1 |
-| S2 | `ros2 launch apex_bringup sim.launch.py rviz:=true` (Room 101 by default; `scenario:=blocked_top` etc.) | robot spawns on the dock, AMCL aligned on `room101_merged`, Nav2 active | never run yet - first real test of the launch files; then the 7 Room 101 scenarios (`ROUTE_LAYOUT.md` §8) = checkpoint 2 |
+| S1 | `colcon build` the workspace on the laptop (now 6 packages incl. `apex_tilt`) | build passes | ✅ builds in the cloud sandbox (RoboStack Jazzy, 2026-11-30); still to do on the laptop - `docs/SIMULATION.md` §2.1 |
+| S2 | `ros2 launch apex_bringup sim.launch.py rviz:=true` (Room 101 by default; `scenario:=blocked_top` etc.) | robot spawns on the dock, AMCL aligned on `room101_merged`, Nav2 active | ✅ **run in the sandbox 2026-11-30**: normal, blocked top / bottom / both / spur, person, stop distance all pass in Gazebo + Nav2 (`ROUTE_LAYOUT.md` §8) |
 | S3 | Demos (a) full, (b) reroute, (c) return | each prints `PASS` | `demo.launch.py scenario:=...`; (c) now uses the tilt tray (simulated) |
-| S4 | Station GUI on top: `python -m apex_station.app --link ros` | an order placed in the GUI is delivered in Gazebo | first real test of the station's ROS link |
+| S4 | Station GUI on top: `python -m apex_station.app --link ros` | an order placed in the GUI is delivered in Gazebo | ✅ ROS link tested against the running stack (order → … → auto receipt → `job_done`, 2026-11-30); in Gazebo with the GUI on screen: on the laptop |
 | S5 | Fix whatever breaks | - | report the launch output; fixes go into this repo |
 
 ### 2.2 Map the real lab
@@ -57,7 +57,7 @@ Ordered roughly by when the work can start. Each row says what blocks it and whe
 
 | # | Task | Done when | Notes |
 |---|---|---|---|
-| N1 | `robot.launch.py map:=<real map>`; set the initial pose on the dock | AMCL stable around the whole loop | |
+| N1 | `robot.launch.py map:=<real map>`; set the initial pose on the dock | AMCL stable around the whole loop | dry run without a robot is clean (2026-11-30); first real run: [`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md) covers N1-N5 on Room 101 |
 | N2 | Nav2 goals to every named pose; tune `nav2_overrides.yaml` | reaches every pose; no wall contact | 5 ft corridors; inflation 0.35 m; speed ≤ 0.31 m/s |
 | N3 | Orchestrator on the real robot: undock → route → dock via `Nav2Adapter` | full empty trip (no cell) loops 10 times | `apex.launch.py` with the cell simulator stands in for the PLC |
 | N4 | Blocked corridor on the real floor (a barrier across the north corridor) | robot reroutes the other way | progress checker 0.3 m / 15 s |
@@ -108,7 +108,7 @@ The earlier Gantt item "lightweight arm on the TurtleBot" is **replaced** by the
 
 ## 3. Suggested order for the next weeks
 
-1. **S1-S5** (simulation on the laptop) and **M1** (measure the room) - both can start now.
+1. **First real-robot run in Room 101: [`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md)** (S1-S4 ran in the cloud sandbox; repeat S1-S2 on the laptop as a check) and **M1** (tape-check the FlexBase + dock).
 2. **M2-M3** (real map) → **N1-N3** (real navigation with the cell simulator standing in).
 3. In parallel: **P1-P4** (tray mock-up, motor, firmware) and **C1** (chute + funnel prototype).
 4. **N6** parking accuracy once the funnel exists; **P5** tray on the robot.

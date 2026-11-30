@@ -8,7 +8,7 @@ standing in for the PLC). Nothing here touches the KUKA, the FlexBase PLC or any
 Work top to bottom. Each block has a **pass** line; if a block fails, note what happened (and save
 the bag, §0.3), then go on with the next block that does not depend on it. Times are rough.
 
-**State before tonight** (see [`SIMULATION.md`](SIMULATION.md) §8 and [`DEV_NOTES.md`](DEV_NOTES.md) §5):
+**State before tonight** (see [`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) §8, [`SIMULATION.md`](SIMULATION.md) §7 and [`DEV_NOTES.md`](DEV_NOTES.md) §5):
 all logic tests pass, the 7 Room 101 scenarios pass headless, Gazebo + Nav2 runs work end to end
 (normal delivery round with dock + charge check, a person in the corridor), and
 `robot.launch.py` starts cleanly without a robot (dry run). It has **never run with the real
@@ -107,6 +107,7 @@ Use a cardboard box (≥ 30 cm tall so the lidar sees it) on the bottom edge.
 | 3.4 | Robot parked ≈ 0.3 m from a wall, side-on; goal that needs a turn | it turns on the spot (octagon 0.25 m) |
 | 3.5 | Person steps in front at ≈ 1 m while it drives | slows, stops ≥ 0.20 m, continues after the person leaves |
 | 3.6 | Person walks **alongside** (≈ 0.3 m to the side) | slows (SlowZone); does not stop - **expected** with RA-23; note how it feels |
+| 3.7 | Box at the corridor edge so Nav2 squeezes **past its end** (Gazebo: 0.165 m side gap) | measure the closest side gap; < 0.15 m → tell the team (stop box may need to be wider, ⚠ RA-23) |
 
 Record the measured gaps here; they go into `ROUTE_LAYOUT.md` §5 afterwards.
 

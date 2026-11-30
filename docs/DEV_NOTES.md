@@ -5,7 +5,7 @@ assistant (Claude Code loads it through [`CLAUDE.md`](../CLAUDE.md)). It collect
 rules, the decisions that are easy to forget, how to check a change, and the open items.
 Details live in the linked documents; keep this page short and current.
 
-*Last updated: 2026-11-29 (Room 101: checkpoint 1 approved; routing, stations 1-3, auto receipt, charge check, 20 cm stop config, Gazebo world, headless scenarios).*
+*Last updated: 2026-11-30 (Gazebo + Nav2 runs pass on Room 101; direction-aware stop zone RA-23; job/adapter fixes from the runs; real-robot test plan `ROBOT_TEST_PLAN.md`).*
 
 ---
 
@@ -75,7 +75,7 @@ hardware still being built → `tilt:=none` by default on the real robot). Desig
 
 ```bash
 python3 -m pip install -r station/requirements.txt -r ros2_ws/requirements.txt   # + ros2_ws/src/apex_rl/requirements.txt for RL
-QT_QPA_PLATFORM=offscreen python3 -m pytest ros2_ws station/tests -q              # 190 pass, 1 skip (2026-11-29)
+QT_QPA_PLATFORM=offscreen python3 -m pytest ros2_ws station/tests -q              # 197 pass, 1 skip (2026-11-30)
 python3 ros2_ws/src/apex_bringup/apex_bringup/generate_lab.py --check            # generated files match lab.yaml
 python3 ros2_ws/src/apex_bringup/apex_bringup/route_layout.py --check            # mask / report match route_graph + zones
 python3 ros2_ws/src/apex_bringup/apex_bringup/generate_site.py --check           # Room 101 Gazebo worlds fresh
@@ -96,7 +96,7 @@ everywhere - anchor edits on exact text; `lab.yaml` keys can appear twice (`map:
 blocked in the cloud sandbox (read Nav2 source on GitHub instead); the TourBot repo's level-1
 map is a Git LFS pointer.
 
-## 5. State on 2026-11-29
+## 5. State on 2026-11-30
 
 **Room 101 route layout (team brief 2026-11-29)** - five parts, the team approves each checkpoint:
 
@@ -118,9 +118,19 @@ map is a Git LFS pointer.
   blocked edges red on the GUI map - done; off-path detour + operator "clear edge" - not yet.
 * **Simulation:** `generate_site.py` → `worlds/apex_room101[_scenario].sdf` (map frame, valid, loads in
   gz sim 8.15); `demo_site.py` runs the 7 scenarios headless - **7/7 PASS**, stop gaps 0.203-0.216 m,
-  GIFs in `docs/sim/`. **ROS 2 is NOT installable in this cloud sandbox** (ROS apt server fails through
-  the proxy; a RoboStack/micromamba install was refused by the permission system) → Gazebo + Nav2 runs
-  are for the team's laptop (checkpoint 2).
+  GIFs in `docs/sim/`.
+* **Gazebo + Nav2 (2026-11-30, checkpoint 2):** run in the cloud sandbox through a RoboStack (micromamba)
+  ROS 2 Jazzy install (the ROS apt server is blocked; Cyclone DDS on loopback; sim ≈ 0.45 × real time, so
+  `tools/sim_sensor_rates.sh` relaxes timeouts - **sim only**). `tools/run_gazebo_scenarios.py` +
+  `render_gazebo_run.py`: normal (3 delivered, docked, charging confirmed), blocked_top (rerouted),
+  blocked_both / blocked_spur (clean `NAV_BLOCKED`), person (no reroute), stop_distance (head-on ≥ 0.23 m;
+  **0.165 m side-on** passing the box's end - RA-23) all pass; results `ROUTE_LAYOUT.md` §8, pictures
+  `docs/sim/gazebo/`. Fixes from the runs: direction-aware StopZone, `nav_leg_per_m` 15 s/m, reroute
+  leaves a blocked edge by the end it came in, zone = arrived also on timeout/stall, initial pose
+  every 2 s, goal re-sent when rejected during a cancel.
+* **Real robot:** `robot.launch.py` dry run (no robot) is clean; the station HMI's ROS link was run end
+  to end against the stack. **Never run on the real robot yet** → [`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md).
+  W A S D teleop bypasses the collision monitor.
 
 ### Earlier state (2026-11-27)
 
@@ -138,13 +148,16 @@ map (`room101_merged`, 92 % of the floor seen).
 
 ## 6. Open items to raise with the team
 
+0. **Real-robot test results** (`ROBOT_TEST_PLAN.md` §5): stop gaps → `ROUTE_LAYOUT.md` §5; the
+   0.165 m side gap seen in Gazebo (RA-23 - is a 0.25 m half-width stop box enough?); places where the
+   robot hesitates (Gazebo: bottom edge, `right_n`); battery drain for `battery_dock_pct`. TD7 RL training
+   still needs the GPU laptop.
 0. **Room 101 open items** ([`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) §9): drop-off line-up under the
    chute + the < 20 cm exception there ⚠ RA; return-bin spot; SlowZone size; OAK-D topics + person
-   detector (part 4); off-path detour + "clear edge" button (part 5); tape-check FlexBase + dock; run
-   the 7 scenarios in Gazebo + Nav2 (checkpoint 2).
+   detector (part 4); off-path detour + "clear edge" button (part 5); tape-check FlexBase + dock.
 
-1. **FlexBase position in Room 101** (`room.flexbase_in_room`, M1). Current `[9.73, 4.97, 0]`
-   is a proposal. `layout_check --search`: **no 5.63 × 4.66 m area is free** in the first map -
+1. ~~**FlexBase position in Room 101**~~ - settled at checkpoint 1: east island block,
+   `[15.80, 3.68, 0]` (tape-check it). Older note: `[9.73, 4.97, 0]` was a proposal. `layout_check --search`: **no 5.63 × 4.66 m area is free** in the first map -
    furniture must move or corridors shrink. An object cluster at room (10.3-12.5, 4.4-6.0) may be
    the FlexBase - if so, measure its centre. Doors / escape routes, KUKA envelope, dock outlet
    decide the final spot (⚠ RA).
