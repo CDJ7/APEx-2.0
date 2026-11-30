@@ -194,3 +194,19 @@ def test_long_reroute_that_is_still_driving_gets_a_longer_leg_timeout(router, si
     m._start_route(short)
     assert m._leg_limit == 180.0
     router.clear()
+
+
+def test_reroute_from_the_blocked_edge_leaves_the_way_the_robot_came_in(router, site):
+    """Gazebo 2026-11-30 (stop_distance): Nav2 moved the robot sideways next to the wall on the bottom edge,
+    level with the obstacle point; comparing positions then sent it back through the wall ("via bottom")."""
+    goal = site.poses()["station_1"]
+    failed = ["right_m", "right_s", "bottom", "s1_link", "s1_spur"]          # came from the east
+    assert router.block_at((15.93, 1.85), 0.0, edges=failed) == "bottom"
+    for robot in ((16.23, 1.95), (15.90, 1.60), (15.70, 1.70)):           # incl. level with / past the obstacle
+        best = router.candidates(robot, (goal[0], goal[1]), 1.0)[0]
+        assert "right_s" in best.edges and "left" in best.edges, (robot, best.direction)
+    router.clear()
+    failed_w = ["left", "top_w", "top_e", "right_n"]                       # came along top_e from the west
+    assert router.block_at((15.0, 5.5), 0.0, edges=failed_w) == "top_e"
+    assert router._side["top_e"] == "S2_J"
+    router.clear()

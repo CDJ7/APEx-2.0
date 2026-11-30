@@ -98,6 +98,11 @@ Then the orchestrator:
    top edge; "0.4 m ahead" blamed the corner edge `right_n`, and the router sent it along the
    blocked top edge again and again (fixed 2026-11-30, test
    `test_stalled_robot_blocks_the_edge_with_the_barrier_and_reroutes`).
+   `block_at` also remembers which end of that edge the robot **drove in from**; a reroute that
+   starts on the blocked edge leaves through that end. *Why:* Nav2 moves the robot sideways next to
+   a barrier while it tries to get round it; in Gazebo (`stop_distance`) the robot ended up level
+   with the obstacle point, and comparing positions sent it back through the wall (fixed 2026-11-30,
+   test `test_reroute_from_the_blocked_edge_leaves_the_way_the_robot_came_in`).
 2. cancels the goal,
 3. asks the router for the remaining routes (the blocked edge is avoided for `blocked_ttl_s`),
 4. drives the other way round the FlexBase, or faults `NAV_BLOCKED` if no route is left.

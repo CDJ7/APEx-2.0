@@ -58,6 +58,7 @@ class GraphRouter:
     blocked_ttl_s: float = 120.0
     block_clearance: float = 0.35                                    # unused (kept for LoopRouter parity)
     _blocked: dict[str, tuple[float, str, Point | None]] = field(default_factory=dict)  # edge -> (expires, reason, where)
+    _side: dict[str, str] = field(default_factory=dict)            # blocked edge -> end node the robot came in from
 
     @classmethod
     def from_site(cls, site, **kw) -> "GraphRouter":
@@ -73,15 +74,19 @@ class GraphRouter:
         if eid not in self.edges:
             raise KeyError(eid)
         self._blocked[eid] = (now + (self.blocked_ttl_s if ttl is None else ttl), reason, at)
+        self._side.pop(eid, None)
 
     def clear_edge(self, eid: str) -> None:
         self._blocked.pop(eid, None)
+        self._side.pop(eid, None)
 
     def clear(self) -> None:
         self._blocked.clear()
+        self._side.clear()
 
     def blocked_edges(self, now: float) -> dict[str, str]:
         self._blocked = {e: v for e, v in self._blocked.items() if v[0] > now}
+        self._side = {e: n for e, n in self._side.items() if e in self._blocked}
         return {e: v[1] for e, v in self._blocked.items()}
 
     def blocked_points(self, now: float) -> list[Point]:
@@ -108,7 +113,30 @@ class GraphRouter:
         pool = [e for e in (edges or []) if e in self.edges] or list(self.edges)
         eid = min(pool, key=lambda e: _project(p, *(self.nodes[n] for n in self.edges[e]))[1])
         self.block_edge(eid, now, reason, at=p)
+        side = self._entry_node(eid, [e for e in (edges or []) if e in self.edges])
+        if side:
+            self._side[eid] = side
         return eid
+
+    def _entry_node(self, eid: str, route_edges: list[str]) -> str | None:
+        """The end of ``eid`` the robot drove in from on a route over ``route_edges`` (in order): the node it
+        shares with the edge before it, else the end it does NOT share with the edge after it. The robot is
+        on that side of the obstacle - safer than comparing positions, because Nav2 moves the robot
+        sideways next to a barrier while it tries to get round (Gazebo 2026-11-30: the reroute then went
+        back through the barrier)."""
+        if eid not in route_edges:
+            return None
+        i = route_edges.index(eid)
+        ends = set(self.edges[eid])
+        if i > 0:
+            common = ends & set(self.edges[route_edges[i - 1]])
+            if len(common) == 1:
+                return common.pop()
+        if i + 1 < len(route_edges):
+            common = ends & set(self.edges[route_edges[i + 1]])
+            if len(common) == 1:
+                return (ends - common).pop()
+        return None
 
     def mark_blocked_ahead(self, x: float, y: float, yaw: float, now: float, ahead: float = 0.4) -> Point:
         """Block the edge just ahead of where the robot got stuck."""
@@ -163,8 +191,11 @@ class GraphRouter:
         eid, q, _ = self.nearest_edge(start)
         a, b = self.edges[eid]
         starts = {a: _dist(start, q) + _dist(q, self.nodes[a]), b: _dist(start, q) + _dist(q, self.nodes[b])}
-        if eid in exclude and eid in self._blocked and self._blocked[eid][2] is not None:
-            # standing on the blocked edge: leave it only away from the obstacle
+        if eid in exclude and eid in self._side:
+            # standing on the blocked edge: leave it the way the robot came in (away from the obstacle)
+            starts = {self._side[eid]: starts[self._side[eid]]}
+        elif eid in exclude and eid in self._blocked and self._blocked[eid][2] is not None:
+            # same, from positions when the entry side is unknown (operator / mark_blocked_ahead)
             _, _, t_q = _project(start, self.nodes[a], self.nodes[b])
             _, _, t_bp = _project(self._blocked[eid][2], self.nodes[a], self.nodes[b])
             starts.pop(b if t_bp >= t_q else a)
