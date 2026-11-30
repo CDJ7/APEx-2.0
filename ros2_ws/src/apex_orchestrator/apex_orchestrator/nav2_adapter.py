@@ -15,6 +15,7 @@ from __future__ import annotations
 import math
 import queue
 import threading
+import time
 from typing import Any
 
 import rclpy
@@ -171,9 +172,10 @@ class Nav2Adapter:
         return poses
 
     def _run(self) -> None:
-        if self._initial_pose is not None:
-            self._nav.setInitialPose(self._stamped(*self._initial_pose))
-        self._nav.waitUntilNav2Active()
+        self._wait_for_localization()
+        if self._stop.is_set():
+            return
+        self._nav._waitForNodeToActivate("bt_navigator")
         self._ready = True
         while not self._stop.is_set() and rclpy.ok():
             try:
@@ -182,6 +184,23 @@ class Nav2Adapter:
             except queue.Empty:
                 pass
             self._poll()
+
+    def _wait_for_localization(self, republish_s: float = 2.0) -> None:
+        """AMCL active, then the initial pose (the dock) until AMCL answers with amcl_pose.
+
+        Replaces ``waitUntilNav2Active()``: its initial-pose wait re-publishes every time ``spin_once``
+        returns, which was ~500 times a second while AMCL had no odom / scan yet (dry run of
+        robot.launch.py without a robot, 2026-11-30: 25 000 initial poses in 50 s). Here it is every
+        ``republish_s`` seconds."""
+        self._nav._waitForNodeToActivate("amcl")
+        last = -math.inf
+        while not self._nav.initial_pose_received and not self._stop.is_set() and rclpy.ok():
+            now = time.monotonic()
+            if self._initial_pose is not None and now - last >= republish_s:
+                self._nav.setInitialPose(self._stamped(*self._initial_pose))
+                last = now
+            rclpy.spin_once(self._nav, timeout_sec=0.2)
+            time.sleep(0.05)
 
     def _execute(self, kind: str, arg: Any) -> None:
         nav = self._nav
