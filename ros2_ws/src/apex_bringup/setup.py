@@ -16,6 +16,7 @@ setup(
         ("share/" + PACKAGE, ["package.xml"]),
         ("share/" + PACKAGE + "/config", glob("config/*.yaml")),
         ("share/" + PACKAGE + "/worlds", glob("worlds/*.sdf")),
+        ("share/" + PACKAGE + "/worlds/meshes", glob("worlds/meshes/*.obj")),
         ("share/" + PACKAGE + "/maps", [f for f in glob("maps/*") if Path(f).is_file()]),
         ("share/" + PACKAGE + "/maps/apex_lab", glob("maps/apex_lab/*")),   # route graph, zones, path mask
         ("share/" + PACKAGE + "/launch", glob("launch/*.launch.py")),

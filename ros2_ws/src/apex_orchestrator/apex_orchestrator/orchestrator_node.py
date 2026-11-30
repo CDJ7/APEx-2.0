@@ -240,8 +240,14 @@ class OrchestratorNode(Node):
 def main(args: list[str] | None = None) -> None:
     rclpy.init(args=args)
     node = OrchestratorNode()
+    # Own executor: with nav_backend nav2 the TurtleBot4Navigator runs on the adapter's worker thread and uses
+    # rclpy's GLOBAL executor (spin_until_future_complete / spin_once) - spinning this node on the global
+    # executor too fails with "Executor is already spinning" (found in the first Gazebo run).
+    from rclpy.executors import SingleThreadedExecutor    # here, not at import time (tests use an rclpy stand-in)
+    executor = SingleThreadedExecutor()
+    executor.add_node(node)
     try:
-        rclpy.spin(node)
+        executor.spin()
     except KeyboardInterrupt:
         pass
     finally:

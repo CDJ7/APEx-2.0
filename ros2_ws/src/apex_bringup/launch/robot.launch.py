@@ -26,7 +26,7 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 
-from apex_bringup.nav2_params import merged_params
+from apex_bringup.nav2_params import localization_params, merged_params
 
 
 def _setup(context, *args, **kwargs):
@@ -36,6 +36,14 @@ def _setup(context, *args, **kwargs):
     cell = LaunchConfiguration("cell").perform(context)
     keepout = LaunchConfiguration("keepout").perform(context) == "true"
     site = LaunchConfiguration("site").perform(context)
+    # the robot starts on its dock: AMCL's initial pose (Room 101: zones.yaml dock; lab: lab.yaml dock)
+    if site == "room101":
+        from apex_bringup.site import Site
+        dock = next(z for z in Site.load().zones.values() if z.kind == "dock").stop
+    else:
+        from apex_bringup.lab_model import LabModel
+        d = LabModel.load().poses["dock"]
+        dock = (d.x, d.y, d.yaw)
     overrides = [os.path.join(share, "config", "nav2_overrides.yaml")]
     if site == "room101":                 # 20 cm stop zone + slowdown zone, lidar + OAK-D depth
         overrides.append(os.path.join(share, "config", "nav2_room101.yaml"))
@@ -48,7 +56,9 @@ def _setup(context, *args, **kwargs):
         condition=IfCondition(LaunchConfiguration("keepout")))
     localization = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(tb4_nav, "launch", "localization.launch.py")),
-        launch_arguments=[("use_sim_time", "false"), ("namespace", ns), ("map", LaunchConfiguration("map"))])
+        launch_arguments=[("use_sim_time", "false"), ("namespace", ns), ("map", LaunchConfiguration("map")),
+                          ("params", str(localization_params(os.path.join(tb4_nav, "config", "localization.yaml"),
+                                                             dock)))])
     nav2 = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(tb4_nav, "launch", "nav2.launch.py")),
         launch_arguments=[("use_sim_time", "false"), ("namespace", ns), ("params_file", str(nav2_params))])

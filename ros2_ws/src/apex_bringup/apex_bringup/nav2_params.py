@@ -42,3 +42,20 @@ def merged_params(base_file: str | Path, overrides_file: str | Path | list[str |
         fd.close()
     Path(out_file).write_text(yaml.safe_dump(merged, sort_keys=False))
     return Path(out_file)
+
+
+def localization_params(base_file: str | Path, initial_pose: tuple[float, float, float],
+                        out_file: str | Path | None = None) -> Path:
+    """TurtleBot 4 localization params with AMCL's initial pose set (x, y, yaw rad): the ``map`` frame then
+    exists as soon as AMCL is active. Without it Nav2's planner times out waiting for ``map`` and the
+    lifecycle manager aborts the whole bringup before anyone can publish /initialpose (first Gazebo run)."""
+    base = yaml.safe_load(Path(base_file).read_text()) or {}
+    x, y, yaw = (float(v) for v in initial_pose)
+    over = {"amcl": {"ros__parameters": {"set_initial_pose": True,
+                                         "initial_pose": {"x": x, "y": y, "z": 0.0, "yaw": yaw}}}}
+    if out_file is None:
+        fd = tempfile.NamedTemporaryFile("w", prefix="apex_localization_", suffix=".yaml", delete=False)
+        out_file = fd.name
+        fd.close()
+    Path(out_file).write_text(yaml.safe_dump(deep_merge(base, over), sort_keys=False))
+    return Path(out_file)

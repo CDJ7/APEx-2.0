@@ -32,3 +32,10 @@ planner_server:
     GridBased:
       tolerance: 0.10               # do not accept a goal 0.5 m away from the requested pose
       allow_unknown: false
+
+bt_navigator:
+  ros__parameters:
+    # Wait up to 10 s (default 1 s) for the action servers when the behaviour tree loads. On a slow / busy
+    # machine the controller server comes up later and bt_navigator would fail its activation - Nav2's
+    # lifecycle manager then aborts the whole bringup (seen in the first Gazebo run on a CPU-only VM).
+    wait_for_service_timeout: 10000

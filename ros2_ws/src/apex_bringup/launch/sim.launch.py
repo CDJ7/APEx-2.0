@@ -31,9 +31,10 @@ from launch.actions import (DeclareLaunchArgument, GroupAction, IncludeLaunchDes
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
 
 from apex_bringup.lab_model import LabModel
-from apex_bringup.nav2_params import merged_params
+from apex_bringup.nav2_params import localization_params, merged_params
 
 ARGS = [
     DeclareLaunchArgument("site", default_value="room101", choices=["room101", "lab"],
@@ -118,7 +119,9 @@ def _setup(context, *args, **kwargs):
     localization = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(tb4_nav, "launch", "localization.launch.py")),
         launch_arguments=[("use_sim_time", "true"), ("namespace", LaunchConfiguration("namespace")),
-                          ("map", str(map_yaml))],
+                          ("map", str(map_yaml)),
+                          ("params", str(localization_params(os.path.join(tb4_nav, "config", "localization.yaml"),
+                                                             (dx, dy, dyaw))))],
         condition=IfCondition(LaunchConfiguration("localization")))
 
     keepout = LaunchConfiguration("keepout").perform(context) == "true"
@@ -136,7 +139,15 @@ def _setup(context, *args, **kwargs):
         condition=IfCondition(LaunchConfiguration("nav2")))
 
     # localization + Nav2 after the robot exists (same idea as turtlebot4_spawn's own delays)
-    return env + [gazebo, spawn, TimerAction(period=8.0, actions=[GroupAction([localization])]),
+    # The spawn include gets localization:=false nav2:=false (it must not start its own). Launch arguments of
+    # an include leak into the parent context unless scoped - without this GroupAction our own
+    # localization / nav2 includes below would see "false" and silently never start.
+    spawn = GroupAction([spawn], scoped=True)
+    # /clock from Gazebo (turtlebot4_gz_bringup's sim.launch.py starts this; we replace that file, so we must
+    # too) - without it every use_sim_time node (controllers, odometry TF, AMCL, Nav2) waits forever
+    clock_bridge = Node(package="ros_gz_bridge", executable="parameter_bridge", name="clock_bridge", output="screen",
+                        arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"])
+    return env + [gazebo, clock_bridge, spawn, TimerAction(period=8.0, actions=[GroupAction([localization])]),
                   TimerAction(period=10.0, actions=[GroupAction([keepout_servers])]),
                   TimerAction(period=12.0, actions=[GroupAction([nav2])])]
 
