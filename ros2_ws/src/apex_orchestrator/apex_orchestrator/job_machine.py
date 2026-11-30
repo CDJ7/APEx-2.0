@@ -25,6 +25,7 @@ reset never restarts motion by itself (an operator must press Resume).
 from __future__ import annotations
 
 import logging
+import math
 from collections import deque
 from dataclasses import dataclass, field
 from enum import Enum
@@ -53,6 +54,8 @@ class NavPort(Protocol):
     def battery_pct(self) -> float: ...
     def is_docked(self) -> bool: ...
     # optional: def is_charging(self) -> bool  (True while the dock charges the battery)
+    # optional: def obstacle_on_route(self, points: list[Point]) -> Point | None
+    #     first point along the polyline that the navigation stack sees as blocked (costmap), or None
     def start_route(self, waypoints: list[Point], goal: tuple[float, float, float]) -> None: ...
     def start_final_approach(self, goal: tuple[float, float, float]) -> None: ...
     def start_undock(self) -> None: ...
@@ -128,6 +131,7 @@ class Timeouts:
     plc_ack: float = 10.0
     undock: float = 30.0
     nav_leg: float = 180.0
+    nav_stall: float = 30.0               # robot moved < 0.3 m for this long AND an obstacle is on the route -> blocked
     final_approach: float = 45.0
     final_approach_retries: int = 3
     in_position: float = 15.0
@@ -191,6 +195,7 @@ class JobMachine:
         self._plc_hb_seen = 0.0
         self._pulses: list[tuple[str, float]] = []      # (tag, time to clear)
         self._routes: list[Route] = []
+        self._progress: tuple[float, float, float] = (0.0, 0.0, 0.0)   # last place the robot moved 0.3 m from, and when
         self._route_target = ""
         self._after_nav: Step = Step.IDLE
         self._retries = 0
@@ -565,6 +570,47 @@ class JobMachine:
                    length_m=round(route.length, 2), edges=list(getattr(route, "edges", [])))
         self.nav.start_route(route.waypoints, self.poses[self._route_target])
         self.step_since = self._now
+        x, y, _ = self.nav.pose()
+        self._progress = (x, y, self._now)
+
+    def _remaining(self, route: Route) -> list[Point]:
+        """The rest of ``route`` from the robot's position: robot, its projection, later points, goal."""
+        x, y, _ = self.nav.pose()
+        goal = self.poses[self._route_target]
+        pts = list(route.waypoints) + [(goal[0], goal[1])]
+        best, cut = None, 0
+        for i in range(len(pts) - 1):
+            (ax, ay), (bx, by) = pts[i], pts[i + 1]
+            dx, dy = bx - ax, by - ay
+            t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / ((dx * dx + dy * dy) or 1e-12)))
+            q = (ax + t * dx, ay + t * dy)
+            d = math.hypot(x - q[0], y - q[1])
+            if best is None or d < best[0]:
+                best, cut = (d, q), i + 1
+        return [(x, y)] + ([best[1]] if best else []) + pts[cut:]
+
+    def _obstacle_ahead(self, route: Route) -> Point | None:
+        find = getattr(self.nav, "obstacle_on_route", None)
+        return find(self._remaining(route)) if find else None
+
+    def _stalled_at_obstacle(self, route: Route) -> bool:
+        """No progress for ``nav_stall`` s while the navigation stack sees an obstacle on the route: Nav2's
+        own recoveries would keep trying until ``nav_leg``; a barrier across the corridor never goes."""
+        x, y, _ = self.nav.pose()
+        px, py, pt = self._progress
+        if math.hypot(x - px, y - py) > 0.3:
+            self._progress = (x, y, self._now)
+            return False
+        return self._now - pt > self.t.nav_stall and self._obstacle_ahead(route) is not None
+
+    def _mark_blocked(self, route: Route, x: float, y: float, yaw: float) -> Point:
+        """Block the edge with the obstacle on it (costmap), else the edge just ahead of the robot."""
+        block_at = getattr(self.router, "block_at", None)
+        p = self._obstacle_ahead(route) if block_at else None
+        if p is not None:
+            block_at(p, self._now, edges=list(getattr(route, "edges", [])) or None)
+            return p
+        return self.router.mark_blocked_ahead(x, y, yaw, self._now)
 
     def _arrived_in_zone(self) -> bool:
         """Nav2 stopped short, but the robot is in / partly in the target zone: that counts (stations,
@@ -596,13 +642,15 @@ class JobMachine:
                 self._dump_started = False
             self._emit("arrived", self.job, target=self._route_target)
             self._goto(then)
-        elif st in (NavStatus.FAILED, NavStatus.BLOCKED) or self._elapsed() > self.t.nav_leg:
+        elif (st in (NavStatus.FAILED, NavStatus.BLOCKED) or self._elapsed() > self.t.nav_leg
+              or (self._routes and self._stalled_at_obstacle(self._routes[0]))):
+            reason = st.value if st is not NavStatus.RUNNING or self._elapsed() > self.t.nav_leg else "stalled"
             failed = self._routes.pop(0)
             x, y, yaw = self.nav.pose()
-            bp = self.router.mark_blocked_ahead(x, y, yaw, self._now)
+            bp = self._mark_blocked(failed, x, y, yaw)
             self.nav.cancel()
             self._emit("direction_blocked", self.job, target=self._route_target, direction=_label(failed),
-                       reason=st.value, at=(round(bp[0], 2), round(bp[1], 2)),
+                       reason=reason, at=(round(bp[0], 2), round(bp[1], 2)),
                        blocked_edges=sorted(getattr(self.router, "blocked_edges", lambda _n: {})(self._now)))
             goal = self.poses[self._route_target]
             graph = hasattr(self.router, "blocked_edges")       # the graph router already avoids the blocked edge

@@ -18,14 +18,14 @@ Full design, team decisions and results: [`docs/ROUTE_LAYOUT.md`](../../../docs/
 | Module | ROS? | Role |
 |---|---|---|
 | `job_machine.py` | no | The state machine in `docs/JOB_STATE_MACHINE.md`. Talks to the world only through `NavPort` and `PlcPort`, so the same code runs on hardware, in Gazebo and headless. |
-| `graph_router.py` | no | **Room 101:** shortest path over the route graph's unblocked edges (= the shorter way round the island); second candidate = the other way round. A stuck robot blocks the **edge** ahead of it for `blocked_ttl_s`; on a blocked edge the robot leaves away from the obstacle; no path left (both sides, or a spur) → `[]` → the job machine faults `NAV_BLOCKED`. |
+| `graph_router.py` | no | **Room 101:** shortest path over the route graph's unblocked edges (= the shorter way round the island); second candidate = the other way round. A failed leg blocks the **edge that holds the obstacle** (`block_at`, from the costmap) - or, without that, the edge ahead of the robot - for `blocked_ttl_s`; on a blocked edge the robot leaves away from the obstacle; no path left (both sides, or a spur) → `[]` → the job machine faults `NAV_BLOCKED`. |
 | `router.py` | no | `site:=lab`: two-direction routing round the loop corridor. Shorter direction first; a blockage is remembered as a **point in the corridor** for `blocked_ttl_s`, so every later route to any goal avoids it. |
 | `site_setup.py` | no | Builds router, poses (zones + aliases `transfer`, `transfer_staging`, `dock`, `return_drop`), zone-arrival test, dock pose and test obstacles for a site. One code path for the node, the HMI and the demos. |
 | `sim_nav.py` | no | `KinematicNav`: a headless robot that drives the waypoints at 0.31 m/s, **stops `stop_distance` (0.20 m) from an obstacle** (records the gap), reports BLOCKED after 20 s without progress, docks onto the dock pose and charges (`charger_ok` = False simulates a dead charger). |
 | `demo_site.py` | no | **Room 101 scenarios** (normal, blocked top / bottom / both / spur, person crossing, stop distance) - PASS/FAIL table, `--video <dir>` writes an animated GIF per scenario + `results.json` (`docs/sim/`). |
 | `config.py` | no | Loads `job_timeouts.yaml` into `Timeouts` / `Policy` / router settings. |
 | `demo.py` | no | Headless demos (full, reroute, return, shortfall) over the real PLC client + TCP cell simulator. |
-| `nav2_adapter.py` | yes | `NavPort` on TurtleBot4Navigator (Nav2 + Create 3 dock/undock). Uses only the **non-blocking** calls on its own worker thread so the 10 Hz job loop and the PLC heartbeat never stall. |
+| `nav2_adapter.py` | yes | `NavPort` on TurtleBot4Navigator (Nav2 + Create 3 dock/undock). Uses only the **non-blocking** calls on its own worker thread so the 10 Hz job loop and the PLC heartbeat never stall. `obstacle_on_route()` looks up the latest global costmap (lethal / inscribed cells) along the rest of a route. |
 | `orchestrator_node.py` | yes | ROS node: services, `/apex/job_status`, `/apex/job_events`; PLC access only via apex_plc_bridge. |
 | `demo_client.py` | yes | Plays the station worker for the Gazebo demos. |
 
@@ -74,13 +74,30 @@ In `RETURN_DUMP` the robot's tray tilts the damaged parts into the return bin
 
 ## Rerouting
 
-Nav2 handles local avoidance inside a corridor. When a leg fails (Nav2 aborts because the
-progress checker sees no movement, or `nav_leg` expires), the orchestrator:
+Nav2 handles local avoidance inside a corridor. A leg counts as blocked when
 
-1. marks a blocked point 0.4 m ahead of the robot,
+* Nav2 aborts the goal (`FAILED` / `BLOCKED`), or
+* `nav_leg` (180 s) expires, or
+* the robot has moved less than 0.3 m for `nav_stall` (30 s) **and** the navigation port sees an
+  obstacle on the rest of the route (`reason: "stalled"`). Nav2's own recoveries (clear costmap,
+  spin, wait, retry) would otherwise keep a goal running in front of a barrier until `nav_leg` -
+  the Gazebo runs on 2026-11-30 showed 3-minute waits per attempt. `nav_leg` stays as the last limit.
+
+Then the orchestrator:
+
+1. finds **where** the obstacle is: `NavPort.obstacle_on_route(points)` (optional) returns the first
+   point along the rest of the route that is blocked - the Nav2 adapter reads the global costmap
+   (`global_costmap/costmap`, lethal or inscribed cell), the kinematic simulator its barriers - and
+   the router blocks the route edge that holds that point (`GraphRouter.block_at`). Without that
+   information it falls back to the edge 0.4 m ahead of the robot (`mark_blocked_ahead`).
+   *Why:* Nav2 sees a barrier in its costmap metres before the robot gets there and stops planning
+   where it is. In Gazebo the robot stopped at the top-right corner with the barrier 2 m along the
+   top edge; "0.4 m ahead" blamed the corner edge `right_n`, and the router sent it along the
+   blocked top edge again and again (fixed 2026-11-30, test
+   `test_stalled_robot_blocks_the_edge_with_the_barrier_and_reroutes`).
 2. cancels the goal,
-3. asks the router for the remaining directions, excluding routes that pass the blocked point,
-4. drives the other way round the FlexBase, or faults `NAV_BLOCKED` if both are blocked.
+3. asks the router for the remaining routes (the blocked edge is avoided for `blocked_ttl_s`),
+4. drives the other way round the FlexBase, or faults `NAV_BLOCKED` if no route is left.
 
 ## Run (ROS)
 

@@ -87,3 +87,68 @@ def test_standing_on_a_blocked_edge_leaves_away_from_the_obstacle(router):
     r = router.candidates((15.9, 5.50), router.nodes["S2_A"], 1.0)[0]
     assert r.waypoints[1] == router.nodes["TR"]                      # back to the east corner, round the bottom
     assert "bottom" in r.edges
+
+
+def test_block_at_picks_the_route_edge_that_holds_the_obstacle(router):
+    # the robot is at the top-right corner (nearest edge: right_n), the barrier is 2 m along the top edge
+    assert router.block_at((15.60, 5.50), 0.0, edges=["right_n", "top_e", "s2_spur"]) == "top_e"
+    assert set(router.blocked_edges(1.0)) == {"top_e"}
+
+
+class _StuckNav:
+    """Nav2 as seen in Gazebo (2026-11-30): it stops planning where the barrier enters its costmap,
+    metres before the barrier, and keeps the goal RUNNING (recoveries) instead of failing."""
+
+    def __init__(self, barrier):
+        from apex_orchestrator.sim_nav import KinematicNav
+        self.k = KinematicNav(17.68, 5.15, yaw=math.pi, barriers=[barrier], radius=0.19)
+        self.started = []
+
+    def pose(self):
+        return self.k.pose()
+
+    def battery_pct(self):
+        return 90.0
+
+    def is_docked(self):
+        return False
+
+    def start_route(self, waypoints, goal):
+        self.started.append(list(waypoints))
+
+    def status(self):
+        from apex_orchestrator.job_machine import NavStatus
+        return NavStatus.RUNNING
+
+    def cancel(self):
+        pass
+
+    def obstacle_on_route(self, points):
+        return self.k.obstacle_on_route(points)
+
+
+def test_stalled_robot_blocks_the_edge_with_the_barrier_and_reroutes(router, site):
+    from apex_orchestrator.job_machine import JobMachine, Step, Timeouts
+    from apex_orchestrator.site_setup import load_site
+
+    barrier = load_site("room101").obstacles["barrier_top"]
+    nav = _StuckNav(barrier)
+    events = []
+    m = JobMachine(nav, type("Plc", (), {"read_all": lambda s: {}, "write": lambda s, n, v: None})(), router,
+                   dict(site.poses()), Timeouts(nav_leg=180.0, nav_stall=30.0),
+                   on_event=lambda k, j, d: events.append((k, d)))
+    m.step, m._route_target, m._after_nav = Step.NAV_TO_STATION, "station_2", Step.AWAIT_RECEIPT
+    goal = site.poses()["station_2"]
+    m._routes = router.candidates((17.68, 5.15), (goal[0], goal[1]), 0.0)
+    assert "top_e" in m._routes[0].edges
+    m._start_route(m._routes[0])
+    for t in (10.0, 20.0, 29.0):                     # not moving, but not yet nav_stall
+        m._now = t
+        m._drive()
+    assert not [e for e in events if e[0] == "direction_blocked"]
+    m._now = 31.0                                    # stalled 31 s with the barrier on the route: blocked
+    m._drive()
+    blocked = [d for k, d in events if k == "direction_blocked"]
+    assert blocked and blocked[0]["blocked_edges"] == ["top_e"] and blocked[0]["reason"] == "stalled"
+    assert abs(blocked[0]["at"][0] - barrier.xmax) < 0.3       # the barrier, not the corner the robot stands at
+    assert "top_e" not in m._routes[0].edges and len(nav.started) == 2

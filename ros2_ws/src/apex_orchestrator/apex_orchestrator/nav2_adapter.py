@@ -20,8 +20,9 @@ from typing import Any
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseWithCovarianceStamped
+from nav_msgs.msg import OccupancyGrid
 from nav2_simple_commander.robot_navigator import TaskResult
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import BatteryState
 from turtlebot4_navigation.turtlebot4_navigator import TurtleBot4Navigator
 
@@ -38,6 +39,9 @@ class Nav2Adapter:
         self._nav = TurtleBot4Navigator(namespace=namespace)
         self._nav.create_subscription(PoseWithCovarianceStamped, "amcl_pose", self._on_pose, 10)
         self._nav.create_subscription(BatteryState, "battery_state", self._on_battery, qos_profile_sensor_data)
+        latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self._nav.create_subscription(OccupancyGrid, "global_costmap/costmap", self._on_costmap, latched)
+        self._costmap: OccupancyGrid | None = None
         self._lock = threading.Lock()
         self._pose: Pose = initial_pose or (0.0, 0.0, 0.0)
         self._battery = 100.0
@@ -121,6 +125,38 @@ class Nav2Adapter:
         """True while the dock is charging the battery (checked after every docking)."""
         with self._lock:
             return bool(self._charging) and self.is_docked()
+
+    def _on_costmap(self, msg: OccupancyGrid) -> None:
+        with self._lock:
+            self._costmap = msg
+
+    def obstacle_on_route(self, points: list[tuple[float, float]], skip_m: float = 0.30,
+                          step_m: float = 0.05) -> tuple[float, float] | None:
+        """First point along the polyline (from the robot) where the global costmap says the robot's
+        centre cannot be: lethal or inscribed (OccupancyGrid 99 / 100). The first ``skip_m`` are skipped
+        (the robot's own surroundings). None = the route looks free, or no costmap yet."""
+        with self._lock:
+            cm = self._costmap
+        if cm is None or len(points) < 2:
+            return None
+        info = cm.info
+        res, w, h = info.resolution, info.width, info.height
+        ox, oy = info.origin.position.x, info.origin.position.y
+        data = cm.data
+        walked = 0.0
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            seg = math.hypot(bx - ax, by - ay)
+            n = max(1, int(seg / step_m))
+            for i in range(n + 1):
+                d = walked + seg * i / n
+                if d < skip_m:
+                    continue
+                x, y = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
+                cx, cy = int((x - ox) / res), int((y - oy) / res)
+                if 0 <= cx < w and 0 <= cy < h and data[cy * w + cx] >= 99:
+                    return (x, y)
+            walked += seg
+        return None
 
     def _stamped(self, x: float, y: float, yaw: float):
         return self._nav.getPoseStamped([x, y], math.degrees(yaw))

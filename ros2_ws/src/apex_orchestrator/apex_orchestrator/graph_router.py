@@ -9,7 +9,8 @@ which one it gets:
   candidate, when there is one, is the best path that avoids the first one's loop edges (= the
   other way round the island).
 * :meth:`mark_blocked_ahead(x, y, yaw, now)` - the edge the robot was driving on / into when it got
-  stuck is blocked for ``blocked_ttl_s`` (the obstacle may go away), for every later route.
+  stuck is blocked for ``blocked_ttl_s`` (the obstacle may go away), for every later route. Fallback
+  only: when the navigation port can say where the obstacle is (:meth:`block_at`, costmap), that wins.
 * :meth:`block_edge`, :meth:`clear_edge`, :meth:`clear` - operator / vision / tests.
 
 A spur (station dead end) that is blocked leaves no graph route to its station: ``candidates``
@@ -98,6 +99,16 @@ class GraphRouter:
             if best is None or d < best[2]:
                 best = (e, q, d, t)
         return best[0], best[1], best[3]
+
+    def block_at(self, p: Point, now: float, edges: list[str] | None = None, reason: str = "obstacle on route") -> str:
+        """Block the edge that holds the obstacle at ``p`` - the nearest of ``edges`` (the failed route's
+        edges) when given. Nav2 sees a barrier in its costmap metres before the robot reaches it and stops
+        planning there, so the edge in front of the robot is often NOT the blocked one (Gazebo run
+        2026-11-30: stuck at the top-right corner, barrier 2 m along the top edge)."""
+        pool = [e for e in (edges or []) if e in self.edges] or list(self.edges)
+        eid = min(pool, key=lambda e: _project(p, *(self.nodes[n] for n in self.edges[e]))[1])
+        self.block_edge(eid, now, reason, at=p)
+        return eid
 
     def mark_blocked_ahead(self, x: float, y: float, yaw: float, now: float, ahead: float = 0.4) -> Point:
         """Block the edge just ahead of where the robot got stuck."""

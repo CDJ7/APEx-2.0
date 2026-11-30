@@ -100,6 +100,17 @@ class KinematicNav:
     def status(self) -> NavStatus:
         return self._status
 
+    def obstacle_on_route(self, points: list[Point], step_m: float = 0.05) -> Point | None:
+        """First point along the polyline where the robot would touch a barrier (the Nav2 adapter answers
+        the same question from the global costmap)."""
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            n = max(1, int(math.hypot(bx - ax, by - ay) / step_m))
+            for i in range(n + 1):
+                x, y = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
+                if any(b.hits(x, y, self.radius) for b in self.barriers):
+                    return (x, y)
+        return None
+
     def cancel(self) -> None:
         if self._status is NavStatus.RUNNING:
             self._status = NavStatus.IDLE

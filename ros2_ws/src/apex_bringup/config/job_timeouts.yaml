@@ -5,6 +5,7 @@ timeouts:
   plc_ack: 10.0               # Job_Request -> Job_Ack
   undock: 30.0
   nav_leg: 180.0              # one route leg (any destination); exceeded = treat direction as blocked
+  nav_stall: 30.0             # moved < 0.3 m this long AND an obstacle on the route (costmap) = blocked, before nav_leg
   final_approach: 45.0        # staging pose -> parked under the chute
   final_approach_retries: 3
   in_position: 15.0           # AGV_AtTransfer -> AGV_InPosition_Confirmed
