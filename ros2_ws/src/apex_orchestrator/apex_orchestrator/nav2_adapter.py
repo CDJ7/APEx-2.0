@@ -216,10 +216,12 @@ class Nav2Adapter:
         ok = True
         if kind == "route":
             waypoints, goal = arg
-            ok = nav.goThroughPoses(self._route_poses(waypoints, goal))
+            poses = self._route_poses(waypoints, goal)
+            ok = self._send_with_retry(lambda: nav.goThroughPoses(poses))
             self._task = "nav"
         elif kind == "pose":
-            ok = nav.goToPose(self._stamped(*arg))
+            pose = self._stamped(*arg)
+            ok = self._send_with_retry(lambda: nav.goToPose(pose))
             self._task = "nav"
         elif kind == "undock":
             nav.undock_result_future = None
@@ -234,6 +236,23 @@ class Nav2Adapter:
         if not ok:
             self._task = ""
             self._set(NavStatus.FAILED)
+
+    def _send_with_retry(self, send: Any, tries: int = 4, wait_s: float = 0.5) -> bool:
+        """Send a Nav2 goal; a rejected goal is re-sent a few times. bt_navigator can reject a goal that
+        arrives while the cancel of the previous one is still being processed - a reroute cancels and
+        re-sends at once. Without the retry that rejection looked like a failed (blocked) route (Gazebo
+        2026-11-30: "failed" 0.1 s after every reroute)."""
+        for i in range(tries):
+            if send():
+                return True
+            if i + 1 < tries:
+                self._log_warn(f"Nav2 rejected the goal, re-sending ({i + 1}/{tries - 1})")
+                time.sleep(wait_s)
+        return False
+
+    def _log_warn(self, msg: str) -> None:
+        if self._log is not None:
+            self._log.warning(msg)
 
     def _poll(self) -> None:
         nav = self._nav
