@@ -1,9 +1,17 @@
 # Room 101 site: Nav2 changes on top of turtlebot4_navigation/config/nav2.yaml + nav2_overrides.yaml
 # (deep-merged at launch by apex_bringup.nav2_params). Team rules, 2026-11-29 (docs/ROUTE_LAYOUT.md):
 #
-#   * STOP when an object is 20 cm from the robot's body: Collision Monitor "StopZone" = the footprint
-#     (radius 0.19 m) + 0.20 m = a 0.39 m circle. Must equal robot_radius + stop_distance in
-#     maps/apex_lab/route_graph.yaml (ros2_ws/tests/test_room101_config.py checks it).
+#   * STOP when an object is 20 cm from the robot's body IN THE DIRECTION OF TRAVEL (team decision
+#     2026-11-30, ⚠ RA-23): Collision Monitor "StopZone" is a velocity polygon - the shape follows the
+#     commanded velocity:
+#       forward  (vx > +0.02): box 0.39 m ahead (= footprint 0.19 + 0.20), 0.25 m each side
+#       backward (vx < -0.02): the same box behind
+#       turning in place (|vx| <= 0.02): circle-ish octagon 0.25 m (body + 6 cm) - a round robot
+#         turning on the spot sweeps no new floor
+#     Why: the old 0.39 m circle also stopped turning and backing up, so in the 1.10 m wide right_n
+#     corridor (0.42 m from the island) Nav2's recoveries were stopped too and the robot latched (Gazebo,
+#     2026-11-30). 0.39 = robot_radius + stop_distance in maps/apex_lab/route_graph.yaml
+#     (ros2_ws/tests/test_room101_config.py checks it).
 #   * SLOW DOWN before that: "SlowZone" 0.60 m circle, 40 % speed               [PROPOSED - team to confirm]
 #   * Sources: the RPLIDAR scan and the OAK-D Pro depth point cloud (the camera sees what is above / below
 #     the lidar's scan plane in front of the robot). Every limit is a parameter here.
@@ -15,9 +23,31 @@ collision_monitor:
   ros__parameters:
     polygons: ["StopZone", "SlowZone", "FootprintApproach"]
     StopZone:
-      type: "circle"
-      radius: 0.39                 # robot radius 0.19 + stop distance 0.20
+      type: "velocity_polygon"     # sub-polygon picked by the commanded velocity (Nav2 Jazzy VelocityPolygon)
       action_type: "stop"
+      holonomic: False
+      # The ranges cover every velocity the robot can be sent (TurtleBot 4 max 0.46 m/s, 1.9 rad/s, with
+      # margin): Nav2 KEEPS THE LAST SHAPE when a velocity matches no sub-polygon, so no gaps allowed.
+      # The first match wins: "turn" (|vx| <= 0.02) is listed first.
+      velocity_polygons: ["turn", "forward", "backward"]
+      turn:
+        points: "[[0.25, 0.0], [0.177, 0.177], [0.0, 0.25], [-0.177, 0.177], [-0.25, 0.0], [-0.177, -0.177], [0.0, -0.25], [0.177, -0.177]]"
+        linear_min: -0.02
+        linear_max: 0.02
+        theta_min: -5.0
+        theta_max: 5.0
+      forward:
+        points: "[[0.39, 0.25], [0.39, -0.25], [-0.10, -0.25], [-0.10, 0.25]]"    # 0.39 = 0.19 + 0.20 ahead
+        linear_min: 0.0
+        linear_max: 2.0
+        theta_min: -5.0
+        theta_max: 5.0
+      backward:
+        points: "[[0.10, 0.25], [0.10, -0.25], [-0.39, -0.25], [-0.39, 0.25]]"    # 0.39 behind
+        linear_min: -2.0
+        linear_max: 0.0
+        theta_min: -5.0
+        theta_max: 5.0
       min_points: 4                # points inside before it acts (filters single noisy returns)
       visualize: True
       polygon_pub_topic: "collision_monitor/stop_zone"
@@ -51,7 +81,7 @@ local_costmap:
       inflation_layer:
         # Tightest spot on the main path: 0.50 m from the path centre to an object each side (right edge
         # north of the drop-off). The footprint needs 0.19 m; inflating 0.35 m keeps the centre line free
-        # (cost falls off from 0.19 to 0.35) and does not contradict the 0.39 m stop zone (that only acts
+        # (cost falls off from 0.19 to 0.35) and does not contradict the stop zone (0.39 m ahead; it only acts
         # on real points, the inflation only shapes the plan).
         inflation_radius: 0.35
         cost_scaling_factor: 4.0

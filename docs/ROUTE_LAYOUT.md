@@ -162,13 +162,24 @@ writes it where higher than the existing cost.
 
 | Polygon | Shape | Action | Value |
 |---|---|---|---|
-| `StopZone` | circle | stop | radius **0.39 m** = footprint 0.19 + **0.20** (test: must equal `robot_radius + stop_distance` in `route_graph.yaml`) |
+| `StopZone` | velocity polygon (shape follows the commanded velocity) | stop | **forward**: box **0.39 m ahead** = footprint 0.19 + **0.20**, 0.25 m each side; **backward**: the same box behind; **turning in place** (\|vx\| ≤ 0.02 m/s): octagon 0.25 m (body + 6 cm). Tests: 0.39 = `robot_radius + stop_distance` in `route_graph.yaml`, and every velocity matches exactly one shape (Nav2 keeps the last shape on a gap). **⚠ RA-23** |
 | `SlowZone` | circle | slowdown | radius 0.60 m, 40 % speed - **[PROPOSED, team to confirm]** |
 | `FootprintApproach` | footprint | approach | TurtleBot 4 default, kept |
 
 Sources: `scan` (RPLIDAR, 0.15–2.0 m height filter) and `depth` (OAK-D point cloud,
 `oakd/rgb/preview/depth/points` in simulation; the real robot's DepthAI topic **[CONFIRM]**), 0.03–0.40 m.
 Inflation 0.35 m (`cost_scaling_factor` 4): the planner still fits the 0.50 m gaps on the right edge.
+
+**Why direction-aware (team decision 2026-11-30).** The first version was a 0.39 m circle. In Gazebo the
+robot drives the 1.10 m wide `right_n` corridor about 0.42 m from the island; once anything (the island
+itself after a small drift, a person beside it) came inside the circle, the stop also blocked turning and
+backing up, so Nav2's recoveries could not free it and the robot stood there until the job timed out
+(`blocked_top`, `person`). Inflation 0.55 m to keep it centred was tried and made other legs fail
+(dock spur unplannable, `top_w` / `left` timeouts) and was reverted. With the velocity polygon the robot
+still stops 20 cm short of anything **in its direction of travel**, but may turn on the spot and back
+away. What it gives up: an object that comes within 0.20 m **beside** a robot driving straight no
+longer stops it (side box edge 0.06 m from the body) - the Create 3 bumper is what stays underneath
+(⚠ RA-23).
 
 **Blind spots** (to check on the robot - **⚠ RA**):
 

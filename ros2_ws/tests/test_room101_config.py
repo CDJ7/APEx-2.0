@@ -21,13 +21,43 @@ def site():
     return Site.load()
 
 
-def test_stop_zone_is_footprint_plus_20_cm(site):
+def _stop_zone():
     cm = yaml.safe_load(config_file("nav2_room101.yaml").read_text())["collision_monitor"]["ros__parameters"]
-    assert cm["StopZone"]["action_type"] == "stop"
-    assert cm["StopZone"]["radius"] == pytest.approx(site.params["robot_radius"] + site.params["stop_distance"])
+    sz = cm["StopZone"]
+    return cm, sz, {n: dict(sz[n], pts=np.array(yaml.safe_load(sz[n]["points"]), float))
+                    for n in sz["velocity_polygons"]}
+
+
+def test_stop_zone_is_footprint_plus_20_cm_in_the_direction_of_travel(site):
+    cm, sz, sub = _stop_zone()
+    need = site.params["robot_radius"] + site.params["stop_distance"]
+    assert sz["action_type"] == "stop" and sz["type"] == "velocity_polygon" and sz["holonomic"] is False
     assert site.params["stop_distance"] == pytest.approx(0.20)
-    assert cm["SlowZone"]["radius"] > cm["StopZone"]["radius"]
+    assert sub["forward"]["pts"][:, 0].max() == pytest.approx(need)        # 20 cm ahead of the body
+    assert sub["backward"]["pts"][:, 0].min() == pytest.approx(-need)      # 20 cm behind when backing up
+    for s in sub.values():                                                 # every shape is as wide as the body
+        assert s["pts"][:, 0].max() > 0.09 and s["pts"][:, 0].min() < -0.09
+        assert np.abs(s["pts"][:, 1]).max() > site.params["robot_radius"]
+        # ... but stays clear of the walls of the tightest corridor (right_n: 0.42 m from the island),
+        # so the robot can still turn and back out there (the circle latched, Gazebo 2026-11-30)
+        assert np.abs(s["pts"][:, 1]).max() < 0.40
+    turn = sub["turn"]["pts"]
+    assert np.hypot(turn[:, 0], turn[:, 1]).max() < 0.40
+    assert cm["SlowZone"]["radius"] > need
     assert set(cm["observation_sources"]) == {"scan", "depth"}
+
+
+def test_stop_zone_velocity_ranges_have_no_gaps():
+    """Nav2 keeps the previous shape when a velocity matches no sub-polygon - every command must match one,
+    and the first match (Nav2 takes the first) must be the right one."""
+    _, sz, sub = _stop_zone()
+    order = sz["velocity_polygons"]
+    for vx in np.linspace(-0.6, 0.6, 241):
+        for wz in np.linspace(-2.5, 2.5, 51):
+            hit = next((n for n in order if sub[n]["linear_min"] <= vx <= sub[n]["linear_max"]
+                        and sub[n]["theta_min"] <= wz <= sub[n]["theta_max"]), None)
+            want = "turn" if abs(vx) <= 0.02 else ("forward" if vx > 0 else "backward")
+            assert hit == want, (vx, wz, hit)
 
 
 def test_room101_overrides_merge_into_turtlebot4_nav2(tmp_path):
