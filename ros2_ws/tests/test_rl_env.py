@@ -99,3 +99,30 @@ def test_baseline_beats_random_and_never_violates_the_keepout():
     rnd = evaluate(lambda o: rng.uniform(-1, 1, 2).astype(np.float32), cfg, episodes=20)
     assert base["success_rate"] >= 0.85 and base["keepout_rate"] == 0.0 and base["collision_rate"] <= 0.05
     assert rnd["success_rate"] < 0.1
+
+
+def test_td7_learns_shapes_and_round_trips(tmp_path):
+    torch = pytest.importorskip("torch")
+    from apex_rl.td7 import TD7Agent, TD7Config, TD7Policy
+
+    env = ApexNavEnv(EnvConfig(max_obstacles=0, randomize=False))
+    sd, ad = env.observation_space.shape[0], env.action_space.shape[0]
+    cfg = TD7Config(batch_size=16, buffer_size=500, zs_dim=32, enc_hdim=32, critic_hdim=32, actor_hdim=32,
+                    target_update_rate=5, use_checkpoints=True)
+    agent = TD7Agent(sd, ad, cfg, device="cpu")
+    obs, _ = env.reset(seed=0)
+    for _ in range(60):
+        a = agent.select_action(obs)
+        assert a.shape == (ad,) and np.all(np.abs(a) <= 1.0)
+        nobs, r, term, trunc, _ = env.step(a)
+        agent.replay_buffer.add(obs, a, nobs, r, float(term))
+        obs = env.reset(seed=1)[0] if term or trunc else nobs
+    agent.end_episode(30, -5.0)                  # first episode: becomes the checkpoint, trains 30 steps
+    assert agent.training_steps == 30
+    agent.save(tmp_path / "td7.pt")
+    again = TD7Agent.load(tmp_path / "td7.pt")
+    assert again.training_steps == 30
+    pol = TD7Policy(tmp_path / "td7.pt")
+    s = obs.astype(np.float32)
+    want = agent.select_action(s, use_checkpoint=True, explore=False)
+    assert np.allclose(pol(s), want, atol=1e-5)

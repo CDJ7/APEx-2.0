@@ -4,5 +4,5 @@ numpy>=1.24
 PyYAML>=6.0
 matplotlib>=3.7          # episode pictures
 gymnasium>=0.29          # environment API (the env also runs without it, for tests)
-stable-baselines3>=2.3   # PPO training (pulls torch)
+stable-baselines3>=2.3   # PPO training (pulls torch; TD7 uses the same torch - install the CUDA build for a GPU)
 # tensorboard            # optional: training curves (tensorboard --logdir runs/<run>/tb)

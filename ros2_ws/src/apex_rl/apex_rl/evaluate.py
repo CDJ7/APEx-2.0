@@ -3,6 +3,7 @@ every driver, so results are comparable.
 
     python3 -m apex_rl.evaluate --policy baseline
     python3 -m apex_rl.evaluate --policy sb3:runs/ppo_apex/best_model.zip --episodes 200
+    python3 -m apex_rl.evaluate --policy td7:runs/td7_apex/best_td7.pt --episodes 200
     python3 -m apex_rl.evaluate --policy baseline --scenario empty --plots out/
 
 Scenarios: ``empty`` (no obstacles, no randomisation), ``clutter`` (training distribution:
@@ -43,7 +44,10 @@ def load_policy(spec: str, cfg: EnvConfig) -> Policy:
         from stable_baselines3 import PPO
         model = PPO.load(spec[4:], device="cpu")
         return lambda obs: model.predict(obs, deterministic=True)[0]
-    raise ValueError("policy must be baseline, random or sb3:<model.zip>")
+    if spec.startswith("td7:"):
+        from apex_rl.td7 import TD7Policy
+        return TD7Policy(spec[4:])
+    raise ValueError("policy must be baseline, random, sb3:<model.zip> or td7:<td7.pt>")
 
 
 def evaluate(policy: Policy, cfg: EnvConfig, episodes: int = 100, seed_base: int = EVAL_SEED_BASE,

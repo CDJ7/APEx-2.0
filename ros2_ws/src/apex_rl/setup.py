@@ -21,5 +21,6 @@ setup(
     description="APEx 2.0 Learning-Based Navigation: 2D training environment from lab.yaml, baseline, evaluation and PPO training.",
     license="MIT",
     tests_require=["pytest"],
-    entry_points={"console_scripts": ["rl_evaluate = apex_rl.evaluate:main", "rl_train = apex_rl.train:main"]},
+    entry_points={"console_scripts": ["rl_evaluate = apex_rl.evaluate:main", "rl_train = apex_rl.train:main",
+                                      "rl_train_td7 = apex_rl.train_td7:main"]},
 )
