@@ -49,15 +49,18 @@ local_costmap:
   local_costmap:
     ros__parameters:
       inflation_layer:
-        # Tightest spot on the main path: 0.50 m from the path centre to an object each side (right edge
-        # north of the drop-off). The footprint needs 0.19 m; inflating 0.35 m keeps the centre line free
-        # (cost falls off from 0.19 to 0.35) and does not contradict the 0.39 m stop zone (that only acts
-        # on real points, the inflation only shapes the plan).
-        inflation_radius: 0.35
+        # Tightest spot on the main path: right_n (right edge north of the drop-off), 1.10 m between the
+        # island and the east-wall objects = ~0.55 m from the centre line to each side. Inflation 0.55 m
+        # (team 2026-11-30, was 0.35): cost rises all the way to the centre line from both sides, so the
+        # planner and MPPI keep the robot centred. With 0.35 m the free floor between 0.35 and 0.55 m had
+        # no cost, MPPI cut the corner by ~0.2 m in Gazebo, the island came inside the 0.39 m stop zone
+        # and the Collision Monitor locked the robot there (a stop also blocks turning away) -> NAV_BLOCKED.
+        # Plan shaping only: the stop zone, slow zone and footprint are unchanged.
+        inflation_radius: 0.55
         cost_scaling_factor: 4.0
 global_costmap:
   global_costmap:
     ros__parameters:
       inflation_layer:
-        inflation_radius: 0.35
+        inflation_radius: 0.55            # same as the local costmap (see above)
         cost_scaling_factor: 4.0
