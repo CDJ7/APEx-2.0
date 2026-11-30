@@ -152,3 +152,45 @@ def test_stalled_robot_blocks_the_edge_with_the_barrier_and_reroutes(router, sit
     assert blocked and blocked[0]["blocked_edges"] == ["top_e"] and blocked[0]["reason"] == "stalled"
     assert abs(blocked[0]["at"][0] - barrier.xmax) < 0.3       # the barrier, not the corner the robot stands at
     assert "top_e" not in m._routes[0].edges and len(nav.started) == 2
+
+
+class _SlowNav(_StuckNav):
+    """Still driving (moves a little every call), nothing in the way - just slow."""
+
+    def __init__(self):
+        super().__init__(None)
+        self.k.barriers = []
+
+    def pose(self):
+        self.k.x -= 0.05
+        return self.k.pose()
+
+
+def test_long_reroute_that_is_still_driving_gets_a_longer_leg_timeout(router, site):
+    """Gazebo 2026-11-30: a 20 m reroute round the island, still moving, was called blocked at 180 s."""
+    from apex_orchestrator.job_machine import JobMachine, Step, Timeouts
+
+    nav = _SlowNav()
+    events = []
+    m = JobMachine(nav, type("Plc", (), {"read_all": lambda s: {}, "write": lambda s, n, v: None})(), router,
+                   dict(site.poses()), Timeouts(nav_leg=180.0, nav_leg_per_m=15.0, nav_stall=30.0),
+                   on_event=lambda k, j, d: events.append((k, d)))
+    m.step, m._route_target, m._after_nav = Step.NAV_TO_STATION, "station_2", Step.AWAIT_RECEIPT
+    goal = site.poses()["station_2"]
+    router.block_edge("top_e", 0.0, "test")
+    m._routes = router.candidates((17.68, 5.15), (goal[0], goal[1]), 0.0)
+    long_route = m._routes[0]
+    assert long_route.length > 15.0
+    m._start_route(long_route)
+    assert m._leg_limit == 15.0 * long_route.length
+    for t in range(10, int(m._leg_limit) - 1, 10):
+        m._now = float(t)
+        m._drive()
+    assert not [e for e in events if e[0] == "direction_blocked"]
+    m._now = m._leg_limit + 1.0
+    m._drive()
+    assert [d for k, d in events if k == "direction_blocked"][0]["reason"] == "running"
+    short = router.candidates((17.68, 5.15), (17.40, 2.60), 0.0)[0]         # a few metres: nav_leg still applies
+    m._start_route(short)
+    assert m._leg_limit == 180.0
+    router.clear()

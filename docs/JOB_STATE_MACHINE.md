@@ -82,7 +82,7 @@ stateDiagram-v2
 | P1 | `QUEUED` | job stored, stock reserved | robot free, cell `AUTO`, PLC heartbeat OK, battery ≥ `battery_min_start_pct` | — (waits) | job stays queued; GUI shows the reason |
 | P2 | `WAIT_PLC_ACK` | write `Job_ID`, part list, `Job_Request` | `Job_Ack` with matching `Job_ID` | `T_plc_ack` = 10 s | `FAULT: PLC_NO_ACK` |
 | P3 | `UNDOCKING` | `undock()` if docked | undocked | `T_undock` = 30 s | `FAULT: UNDOCK_FAILED` |
-| P4 | `NAV_TO_TRANSFER` | route to the transfer **staging** pose (shorter clear direction) | Nav2 succeeded | `T_nav_leg` = 180 s; `T_nav_stall` = 30 s without progress with an obstacle on the route | one reroute the other way; then `FAULT: NAV_BLOCKED` |
+| P4 | `NAV_TO_TRANSFER` | route to the transfer **staging** pose (shorter clear direction) | Nav2 succeeded | `T_nav_leg` = 180 s, or 15 s per metre of route if longer (`nav_leg_per_m`); `T_nav_stall` = 30 s without progress with an obstacle on the route | one reroute the other way; then `FAULT: NAV_BLOCKED` |
 | P5 | `FINAL_APPROACH` | precise approach under the chute (fiducial dock) | within `transfer_xy_tol` / `transfer_yaw_tol` | `T_final_approach` = 45 s, `max_retries` = 3 | `FAULT: PARK_FAILED` |
 | P6 | `WAIT_IN_POSITION` | write `AGV_AtTransfer` = 1 | `AGV_InPosition_Confirmed` (PLC photoeye/sensor) **and** `Cell_ReadyForAGV` | `T_in_position` = 15 s | `FAULT: NOT_IN_POSITION` |
 | P7 | `LOADING` | write `Load_Request` | `Load_Complete` | `T_load_total` = 60 s + `T_per_part` = 30 s × parts | `FAULT: LOAD_TIMEOUT` (or the PLC's `Transfer_Fault` / `Job_Fault` code) |

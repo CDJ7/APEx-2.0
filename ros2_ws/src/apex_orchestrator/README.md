@@ -77,11 +77,14 @@ In `RETURN_DUMP` the robot's tray tilts the damaged parts into the return bin
 Nav2 handles local avoidance inside a corridor. A leg counts as blocked when
 
 * Nav2 aborts the goal (`FAILED` / `BLOCKED`), or
-* `nav_leg` (180 s) expires, or
+* the leg timeout expires: `nav_leg` (180 s), or `nav_leg_per_m` × route length (15 s/m) when that
+  is longer - in Gazebo (2026-11-30) a 20 m reroute round the island that was still driving was
+  called blocked at a flat 180 s; or
 * the robot has moved less than 0.3 m for `nav_stall` (30 s) **and** the navigation port sees an
   obstacle on the rest of the route (`reason: "stalled"`). Nav2's own recoveries (clear costmap,
-  spin, wait, retry) would otherwise keep a goal running in front of a barrier until `nav_leg` -
-  the Gazebo runs on 2026-11-30 showed 3-minute waits per attempt. `nav_leg` stays as the last limit.
+  spin, wait, retry) would otherwise keep a goal running in front of a barrier until the leg
+  timeout - the Gazebo runs on 2026-11-30 showed 3-minute waits per attempt. The leg timeout stays
+  as the last limit.
 
 Then the orchestrator:
 

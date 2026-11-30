@@ -130,7 +130,8 @@ class Timeouts:
 
     plc_ack: float = 10.0
     undock: float = 30.0
-    nav_leg: float = 180.0
+    nav_leg: float = 180.0                # one route leg; a long leg gets nav_leg_per_m * length if that is more
+    nav_leg_per_m: float = 15.0           # s per metre of route (= 0.067 m/s average): a 20 m reroute round the island
     nav_stall: float = 30.0               # robot moved < 0.3 m for this long AND an obstacle is on the route -> blocked
     final_approach: float = 45.0
     final_approach_retries: int = 3
@@ -195,6 +196,7 @@ class JobMachine:
         self._plc_hb_seen = 0.0
         self._pulses: list[tuple[str, float]] = []      # (tag, time to clear)
         self._routes: list[Route] = []
+        self._leg_limit: float = self.t.nav_leg
         self._progress: tuple[float, float, float] = (0.0, 0.0, 0.0)   # last place the robot moved 0.3 m from, and when
         self._route_target = ""
         self._after_nav: Step = Step.IDLE
@@ -570,6 +572,9 @@ class JobMachine:
                    length_m=round(route.length, 2), edges=list(getattr(route, "edges", [])))
         self.nav.start_route(route.waypoints, self.poses[self._route_target])
         self.step_since = self._now
+        # leg timeout: nav_leg, longer for long routes (Gazebo 2026-11-30: a 20 m reroute that was still driving
+        # was called blocked at 180 s). A real blockage is caught earlier by nav_stall.
+        self._leg_limit = max(self.t.nav_leg, self.t.nav_leg_per_m * route.length)
         x, y, _ = self.nav.pose()
         self._progress = (x, y, self._now)
 
@@ -595,7 +600,7 @@ class JobMachine:
 
     def _stalled_at_obstacle(self, route: Route) -> bool:
         """No progress for ``nav_stall`` s while the navigation stack sees an obstacle on the route: Nav2's
-        own recoveries would keep trying until ``nav_leg``; a barrier across the corridor never goes."""
+        own recoveries would keep trying until the leg timeout; a barrier across the corridor never goes."""
         x, y, _ = self.nav.pose()
         px, py, pt = self._progress
         if math.hypot(x - px, y - py) > 0.3:
@@ -642,9 +647,9 @@ class JobMachine:
                 self._dump_started = False
             self._emit("arrived", self.job, target=self._route_target)
             self._goto(then)
-        elif (st in (NavStatus.FAILED, NavStatus.BLOCKED) or self._elapsed() > self.t.nav_leg
+        elif (st in (NavStatus.FAILED, NavStatus.BLOCKED) or self._elapsed() > self._leg_limit
               or (self._routes and self._stalled_at_obstacle(self._routes[0]))):
-            reason = st.value if st is not NavStatus.RUNNING or self._elapsed() > self.t.nav_leg else "stalled"
+            reason = st.value if st is not NavStatus.RUNNING or self._elapsed() > self._leg_limit else "stalled"
             failed = self._routes.pop(0)
             x, y, yaw = self.nav.pose()
             bp = self._mark_blocked(failed, x, y, yaw)
