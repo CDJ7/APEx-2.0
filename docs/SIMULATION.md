@@ -273,7 +273,7 @@ orders, moves the person, measures the gaps to the scenario obstacles and writes
 |---|---|
 | normal (Station 1, 2, 3) | ✅ 3 delivered, docked, charging confirmed |
 | blocked_top | ✅ rerouted round the island, delivered |
-| blocked_bottom | see [`ROUTE_LAYOUT.md`](ROUTE_LAYOUT.md) §8 |
+| blocked_bottom | ✅ rerouted round the top, delivered to Station 1 |
 | blocked_both / blocked_spur | ✅ clean `NAV_BLOCKED` fault |
 | person | ✅ slowed / stopped, continued, no reroute |
 | stop_distance | ✅ head-on closest 0.23 m; 0.165 m side-on while passing the box's end (⚠ RA-23) |

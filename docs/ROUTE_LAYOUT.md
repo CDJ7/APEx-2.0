@@ -256,7 +256,7 @@ Pictures: [`sim/gazebo/`](sim/gazebo/) (robot = AMCL pose; stop labels = gap bod
 |---|---|---|---|
 | normal | ✅ 3 delivered, 3 auto receipts, docked, **charging confirmed** | 1050 s | the bottom edge was called "no progress" twice where the corridor is tight (expired, job went on) - watch for hesitation there on the real robot |
 | blocked_top | ✅ delivered to Station 2 the other way round | 1011 s | blocked `top_e`, 20 m detour, leg limit 15 s/m |
-| blocked_bottom | see below | | |
+| blocked_bottom | ✅ delivered to Station 1 the other way round | 790 s | stalled at the barrier, `bottom` blocked, turned back and went round the top |
 | blocked_both | ✅ clean `NAV_BLOCKED` | 287 s | `top_e` + `right_n` blocked → no route → fault, robot stopped |
 | blocked_spur | ✅ clean `NAV_BLOCKED` | 662 s | `s2_spur` blocked after trying both ways round |
 | person | ✅ delivered, **no reroute** | 270 s | slowed / stopped for the person (closest 0.53 m), continued after it left |
@@ -276,6 +276,8 @@ Known sim limits: the blocking logic is conservative - an extra edge is sometime
 | ![normal](sim/gazebo/normal.png) | ![blocked top](sim/gazebo/blocked_top.png) | ![stop distance](sim/gazebo/stop_distance.png) |
 | **Person** | **Both blocked** | **Spur blocked** |
 | ![person](sim/gazebo/person.png) | ![both](sim/gazebo/blocked_both.png) | ![spur](sim/gazebo/blocked_spur.png) |
+| **Bottom edge blocked** | | |
+| ![blocked bottom](sim/gazebo/blocked_bottom.png) | | |
 
 Run them yourself (Ubuntu 24.04 + Jazzy):
 

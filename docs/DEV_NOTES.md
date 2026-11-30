@@ -122,7 +122,7 @@ map is a Git LFS pointer.
 * **Gazebo + Nav2 (2026-11-30, checkpoint 2):** run in the cloud sandbox through a RoboStack (micromamba)
   ROS 2 Jazzy install (the ROS apt server is blocked; Cyclone DDS on loopback; sim ≈ 0.45 × real time, so
   `tools/sim_sensor_rates.sh` relaxes timeouts - **sim only**). `tools/run_gazebo_scenarios.py` +
-  `render_gazebo_run.py`: normal (3 delivered, docked, charging confirmed), blocked_top (rerouted),
+  `render_gazebo_run.py`: normal (3 delivered, docked, charging confirmed), blocked_top / blocked_bottom (rerouted, delivered),
   blocked_both / blocked_spur (clean `NAV_BLOCKED`), person (no reroute), stop_distance (head-on ≥ 0.23 m;
   **0.165 m side-on** passing the box's end - RA-23) all pass; results `ROUTE_LAYOUT.md` §8, pictures
   `docs/sim/gazebo/`. Fixes from the runs: direction-aware StopZone, `nav_leg_per_m` 15 s/m, reroute
