@@ -65,7 +65,7 @@ def run(s: str, out: Path, timeout_s: float, env: dict) -> dict:
     logs.mkdir(parents=True, exist_ok=True)
     cleanup()
     procs = [start(["ros2", "launch", "apex_bringup", "sim.launch.py", f"scenario:={WORLD_OF.get(s, s)}",
-                    "headless:=true", "rviz:=false"], logs / f"{s}_sim.log", env)]
+                    "headless:=true", "rviz:=false", "slow_pc:=true"], logs / f"{s}_sim.log", env)]
     time.sleep(40)                          # Gazebo, robot, AMCL, Nav2 up
     procs.append(start(["ros2", "launch", "apex_bringup", "apex.launch.py", "receipt_mode:=auto", "tilt:=none"],
                        logs / f"{s}_apex.log", env))

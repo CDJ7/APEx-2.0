@@ -1,0 +1,12 @@
+# SIMULATION ONLY, slow machines (no GPU): sim.launch.py slow_pc:=true merges this last.
+# Team decision 2026-11-30 (option 2): on a CPU-only PC Gazebo renders the OAK-D depth point cloud late
+# (> 1 s behind the sim clock). The Collision Monitor then treats the depth source as invalid and stops
+# the robot again and again - correct and safe, but it makes the scenario runs crawl and trips the
+# orchestrator's per-leg timeout. Here the DEPTH source may be up to 5 s old.
+#
+# NEVER used on the real robot (robot.launch.py does not read this file). The lidar source keeps the
+# TurtleBot 4 default (1 s), so the 20 cm stop zone still acts on fresh lidar data.
+collision_monitor:
+  ros__parameters:
+    depth:
+      source_timeout: 5.0

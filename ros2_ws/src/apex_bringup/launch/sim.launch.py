@@ -50,6 +50,9 @@ ARGS = [
     DeclareLaunchArgument("localization", default_value="true", choices=["true", "false"]),
     DeclareLaunchArgument("model", default_value="standard", choices=["standard", "lite"]),
     DeclareLaunchArgument("namespace", default_value=""),
+    DeclareLaunchArgument("slow_pc", default_value="false", choices=["true", "false"],
+                          description="true = CPU-only machine: let the OAK-D depth source be up to 5 s old in the "
+                                      "Collision Monitor (config/nav2_sim_slow.yaml, simulation only)"),
     DeclareLaunchArgument("headless", default_value="false", choices=["true", "false"],
                           description="true = no Gazebo GUI (server only)"),
     DeclareLaunchArgument("keepout", default_value="true", choices=["true", "false"],
@@ -127,6 +130,8 @@ def _setup(context, *args, **kwargs):
     keepout = LaunchConfiguration("keepout").perform(context) == "true"
     overrides = ([share / "config" / "nav2_overrides.yaml"] + site_overrides
                  + ([share / "config" / "nav2_keepout.yaml"] if keepout else []))
+    if LaunchConfiguration("slow_pc").perform(context) == "true":
+        overrides.append(share / "config" / "nav2_sim_slow.yaml")
     nav2_params = merged_params(os.path.join(tb4_nav, "config", "nav2.yaml"), overrides)
     keepout_servers = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(str(share / "launch" / "keepout.launch.py")),
