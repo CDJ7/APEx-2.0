@@ -210,3 +210,27 @@ def test_reroute_from_the_blocked_edge_leaves_the_way_the_robot_came_in(router, 
     assert router.block_at((15.0, 5.5), 0.0, edges=failed_w) == "top_e"
     assert router._side["top_e"] == "S2_J"
     router.clear()
+
+
+def test_leg_that_times_out_inside_the_station_zone_counts_as_arrived(router, site):
+    """Gazebo 2026-11-30 (blocked_bottom): after the long way round the robot was inside Station 1's zone,
+    Nav2 still fine-tuning the pose, when the leg timeout fired - it was called blocked and faulted."""
+    from apex_orchestrator.job_machine import JobMachine, Step, Timeouts
+    from apex_orchestrator.site_setup import load_site
+
+    nav = _StuckNav(None)
+    nav.k.barriers = []
+    stop = site.poses()["station_1"]
+    nav.k.x, nav.k.y = stop[0] + 0.06, stop[1] - 0.25
+    events = []
+    m = JobMachine(nav, type("Plc", (), {"read_all": lambda s: {}, "write": lambda s, n, v: None})(), router,
+                   dict(site.poses()), Timeouts(nav_leg=180.0, nav_leg_per_m=15.0, nav_stall=30.0),
+                   on_event=lambda k, j, d: events.append((k, d)), in_zone=load_site("room101").in_zone)
+    m.step, m._route_target, m._after_nav = Step.NAV_TO_STATION, "station_1", Step.AWAIT_RECEIPT
+    m._routes = router.candidates((nav.k.x, nav.k.y), (stop[0], stop[1]), 0.0)
+    m._start_route(m._routes[0])
+    m._now = m._leg_limit + 1.0
+    m._drive()
+    kinds = [k for k, _ in events]
+    assert "arrived_in_zone" in kinds and "direction_blocked" not in kinds
+    assert m.step is Step.AWAIT_RECEIPT

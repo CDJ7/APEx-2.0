@@ -86,6 +86,11 @@ Nav2 handles local avoidance inside a corridor. A leg counts as blocked when
   timeout - the Gazebo runs on 2026-11-30 showed 3-minute waits per attempt. The leg timeout stays
   as the last limit.
 
+If the robot is already **in / partly in** the target station's zone when a leg would count as
+blocked (Nav2 failure, leg timeout or stall), the leg counts as **arrived** instead (team rule;
+Gazebo 2026-11-30: `blocked_bottom` was inside Station 1's zone, Nav2 still fine-tuning the pose,
+when the leg timed out). Not for the drop-off or the dock, which need the exact pose.
+
 Then the orchestrator:
 
 1. finds **where** the obstacle is: `NavPort.obstacle_on_route(points)` (optional) returns the first

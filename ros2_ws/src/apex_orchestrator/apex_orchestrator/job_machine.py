@@ -627,7 +627,11 @@ class JobMachine:
 
     def _drive(self) -> None:
         st = self.nav.status()
-        if st in (NavStatus.FAILED, NavStatus.BLOCKED) and self._arrived_in_zone():
+        giving_up = (st in (NavStatus.FAILED, NavStatus.BLOCKED) or self._elapsed() > self._leg_limit
+                     or bool(self._routes and self._stalled_at_obstacle(self._routes[0])))
+        if giving_up and st is not NavStatus.SUCCEEDED and self._arrived_in_zone():
+            # in / partly in the zone counts (team rule) - also when the leg timed out or stalled while Nav2
+            # was still fine-tuning the exact pose (Gazebo 2026-11-30: blocked_bottom, inside Station 1's zone)
             self.nav.cancel()
             self._emit("arrived_in_zone", self.job, target=self._route_target, reason=st.value)
             st = NavStatus.SUCCEEDED
@@ -647,8 +651,7 @@ class JobMachine:
                 self._dump_started = False
             self._emit("arrived", self.job, target=self._route_target)
             self._goto(then)
-        elif (st in (NavStatus.FAILED, NavStatus.BLOCKED) or self._elapsed() > self._leg_limit
-              or (self._routes and self._stalled_at_obstacle(self._routes[0]))):
+        elif giving_up:
             reason = st.value if st is not NavStatus.RUNNING or self._elapsed() > self._leg_limit else "stalled"
             failed = self._routes.pop(0)
             x, y, yaw = self.nav.pose()
