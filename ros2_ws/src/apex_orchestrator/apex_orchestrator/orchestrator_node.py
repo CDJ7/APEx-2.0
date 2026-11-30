@@ -94,6 +94,9 @@ class OrchestratorNode(Node):
         # lab     = the original lab.yaml loop round the FlexBase (lab frame)
         site_name = self.declare_parameter("site", "room101").value
         receipt_mode = self.declare_parameter("receipt_mode", "").value      # "" = job_timeouts.yaml
+        # station heartbeat to the PLC: "wall" = steady clock (real PLC, apex_cell_sim next to Gazebo) |
+        # "node" = this node's clock (tests that run the cell simulator faster than real time)
+        hb_clock = self.declare_parameter("heartbeat_clock", "wall").value
 
         self.lab = LabModel.load(lab_file)
         timeouts, policy, router_cfg = load_job_config(job_file)
@@ -124,7 +127,8 @@ class OrchestratorNode(Node):
         elif tilt_backend != "none":
             raise ValueError(f"tilt_backend must be ros, inprocess or none, not {tilt_backend!r}")
         self.machine = JobMachine(self.nav, self.plc, router, poses, timeouts, policy, on_event=self._on_event,
-                                  tilt=self.tilt, in_zone=self.site.in_zone)
+                                  tilt=self.tilt, in_zone=self.site.in_zone,
+                                  heartbeat_clock=time.monotonic if hb_clock == "wall" else None)
         self._next_id = 0
         self._started = False
 
@@ -135,7 +139,14 @@ class OrchestratorNode(Node):
         self.create_service(ConfirmReturn, "/apex/confirm_return", self._srv_return)
         self.create_service(ResolveShortfall, "/apex/resolve_shortfall", self._srv_shortfall)
         self.create_service(Operator, "/apex/operator", self._srv_operator)
-        self.create_timer(0.1, self._tick)
+        # tick on the STEADY clock: with use_sim_time the job machine still reads simulated time for its
+        # timeouts, but the loop (and the PLC heartbeat in it) keeps running when Gazebo is slow or stalls
+        try:
+            from rclpy.clock import Clock, ClockType
+            steady = Clock(clock_type=ClockType.STEADY_TIME)
+        except ImportError:                     # rclpy stand-in in the tests
+            steady = None
+        self.create_timer(0.1, self._tick, clock=steady)
         self.create_timer(0.5, self._publish_status)
         self.get_logger().info(f"orchestrator up: site={site_name}, nav_backend={nav_backend}, "
                                f"receipt={policy.receipt_mode}, poses={sorted(poses)}")

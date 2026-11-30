@@ -30,7 +30,8 @@ def stack(tmp_path):
     ros_fakes.Node.PARAMS = {
         "apex_plc_bridge": {"network_profile": str(tmp_path / "net.yaml")},
         # the original lab.yaml loop (stations A / B + return bin with the tilt tray), worker receipts
-        "apex_orchestrator": {"nav_backend": "kinematic", "site": "lab", "receipt_mode": "station"},
+        "apex_orchestrator": {"nav_backend": "kinematic", "site": "lab", "receipt_mode": "station",
+                              "heartbeat_clock": "node"},          # the cell sim runs 40x real time here
         "tilt_platform": {"require_odom": False},          # the kinematic stand-in publishes no /odom
     }
     from apex_orchestrator.orchestrator_node import OrchestratorNode

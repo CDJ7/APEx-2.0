@@ -162,12 +162,17 @@ class JobMachine:
     def __init__(self, nav: NavPort, plc: PlcPort, router: LoopRouter, poses: dict[str, tuple[float, float, float]],
                  timeouts: Timeouts | None = None, policy: Policy | None = None,
                  on_event: Callable[[str, Job | None, dict[str, Any]], None] | None = None,
-                 tilt: Any = None, in_zone: Callable[[str, float, float], bool] | None = None):
+                 tilt: Any = None, in_zone: Callable[[str, float, float], bool] | None = None,
+                 heartbeat_clock: Callable[[], float] | None = None):
         self.nav, self.plc, self.router, self.poses = nav, plc, router, poses
         self.t = timeouts or Timeouts()
         self.policy = policy or Policy()
         self.tilt = tilt                      # apex_tilt.port.TiltPort or None
         self.in_zone = in_zone                # (pose name, x, y) -> robot footprint in / partly in that zone
+        # The station heartbeat to the PLC follows the PLC's clock (wall time). In Gazebo the job machine
+        # runs on simulated time (slower than real time on a busy PC) - the ROS node passes time.monotonic
+        # here so the PLC (or apex_cell_sim) never sees a stale heartbeat. None = use tick()'s ``now``.
+        self.heartbeat_clock = heartbeat_clock
         if self.policy.return_mode == "tilt" and tilt is None:
             log.warning("return_mode 'tilt' but no tilt tray connected - using the manual return")
             self.policy.return_mode = "manual"
@@ -342,10 +347,11 @@ class JobMachine:
         self._pulses = [(n, t) for n, t in self._pulses if t > now]
         for name in due:
             self._write(name, False)
-        if now >= self._next_hb:
+        hb_now = self.heartbeat_clock() if self.heartbeat_clock else now
+        if hb_now >= self._next_hb:
             self._hb_value = (self._hb_value + 1) & 0x7FFFFFFF
             self._write("Station_Heartbeat", self._hb_value)
-            self._next_hb = now + self.policy.station_heartbeat_s
+            self._next_hb = hb_now + self.policy.station_heartbeat_s
         try:
             self.tags = self.plc.read_all()
         except (OSError, ConnectionError) as exc:

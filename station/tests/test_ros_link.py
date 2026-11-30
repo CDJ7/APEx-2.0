@@ -35,7 +35,8 @@ def ros_station(tmp_path):
     (tmp_path / "net.yaml").write_text(yaml.safe_dump(prof))
     bus.clock = cell.sim_time
     ros_fakes.Node.PARAMS = {"apex_plc_bridge": {"network_profile": str(tmp_path / "net.yaml")},
-                             "apex_orchestrator": {"nav_backend": "kinematic", "receipt_mode": "station"},
+                             "apex_orchestrator": {"nav_backend": "kinematic", "receipt_mode": "station",
+                                                   "heartbeat_clock": "node"},
                              "tilt_platform": {"require_odom": False}}
     from apex_orchestrator.orchestrator_node import OrchestratorNode
     from apex_plc_bridge.bridge_node import PlcBridgeNode

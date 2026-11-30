@@ -195,7 +195,7 @@ class Node:
     def create_client(self, _srv: Any, name: str) -> _Client:
         return _Client(name)
 
-    def create_timer(self, period: float, cb: Callable) -> None:
+    def create_timer(self, period: float, cb: Callable, clock: Any = None) -> None:
         self.timers.append((period, cb))
 
     def get_logger(self) -> _Logger:
