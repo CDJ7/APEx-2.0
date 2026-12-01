@@ -113,7 +113,7 @@ map is a Git LFS pointer.
   `NOT_CHARGING` fault; no return-bin zone → `AWAIT_RETURN_CONFIRM` at the station. Nav2 Route Server
   exists in Jazzy (1.3.14) - not used yet (own router testable without ROS; GeoJSON export later).
 * **Part 3 configured** (`config/nav2_room101.yaml`): StopZone **direction-aware** (team 2026-11-30, ⚠ RA-23: 0.39 m box ahead / behind = 0.19 + 0.20, octagon 0.25 m when turning; the 0.39 m circle latched in `right_n`), tested,
-  SlowZone 0.60 m / 40 % **[PROPOSED]**, scan + OAK-D depth sources. Not run with Nav2 yet.
+  SlowZone 0.60 m / 40 % **[PROPOSED]**, scan + OAK-D depth sources. Run with Nav2 in Gazebo (2026-11-30, below); not on the real robot yet.
 * **Part 4 (vision) not started.** **Part 5:** graph replan, clean `NAV_BLOCKED`, expiry, event log,
   blocked edges red on the GUI map - done; off-path detour + operator "clear edge" - not yet.
 * **Simulation:** `generate_site.py` → `worlds/apex_room101[_scenario].sdf` (map frame, valid, loads in
