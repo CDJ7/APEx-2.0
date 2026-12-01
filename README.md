@@ -193,6 +193,7 @@ command.
 | [LAB_LAYOUT](docs/LAB_LAYOUT.md) | Map frame, FlexBase footprint, corridors, named poses, routing waypoints, obstacle demo positions |
 | [OPEN_QUESTIONS](docs/OPEN_QUESTIONS.md) | What we still need from the team, with current assumptions |
 | [RISK_ASSESSMENT_POINTS](docs/RISK_ASSESSMENT_POINTS.md) | Hazards the team must assess before running |
+| [Chute set for the P1S](hardware/chute_set_p1s/README.md) | Funnel, chute, clip and connectors: DfAM audit, print-ready STL/3MF for the Bambu P1S, settings |
 | [BIN_FIXTURE](docs/BIN_FIXTURE.md) | TurtleBot lift + tilt tray: height budget, power, candidate parts, weight, interlocks (design draft) |
 
 ## 10. Open questions and decisions

@@ -1,0 +1,100 @@
+{
+ "Chute_Connector_1": {
+  "volume_cm3": 2.605,
+  "volume_before_changes_cm3": 2.605,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "euler": 2,
+  "extents_mm": [
+   30.01,
+   18.01,
+   6.0
+  ],
+  "triangles": 1514
+ },
+ "Chute_Connector_2": {
+  "volume_cm3": 2.605,
+  "volume_before_changes_cm3": 2.605,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "euler": 2,
+  "extents_mm": [
+   30.01,
+   18.01,
+   6.0
+  ],
+  "triangles": 1968
+ },
+ "Chute_Connector_3": {
+  "volume_cm3": 2.605,
+  "volume_before_changes_cm3": 2.605,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "euler": 2,
+  "extents_mm": [
+   30.01,
+   18.01,
+   6.0
+  ],
+  "triangles": 1164
+ },
+ "Chute_Connector_4": {
+  "volume_cm3": 2.605,
+  "volume_before_changes_cm3": 2.605,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "euler": 2,
+  "extents_mm": [
+   30.01,
+   18.01,
+   6.0
+  ],
+  "triangles": 1180
+ },
+ "Funnel_Body": {
+  "volume_cm3": 133.432,
+  "volume_before_changes_cm3": 133.432,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "euler": -4,
+  "extents_mm": [
+   110.27,
+   235.78,
+   97.07
+  ],
+  "triangles": 53674
+ },
+ "Chute_Section": {
+  "volume_cm3": 89.01,
+  "volume_before_changes_cm3": 86.433,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "euler": -2,
+  "extents_mm": [
+   53.08,
+   102.04,
+   165.0
+  ],
+  "triangles": 16224
+ },
+ "Funnel_Clip": {
+  "volume_cm3": 12.957,
+  "volume_before_changes_cm3": 12.957,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "euler": -2,
+  "extents_mm": [
+   19.01,
+   90.01,
+   13.0
+  ],
+  "triangles": 4642
+ }
+}
