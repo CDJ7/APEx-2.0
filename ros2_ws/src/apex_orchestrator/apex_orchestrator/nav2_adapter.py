@@ -7,6 +7,10 @@ until done, so this adapter uses only the non-blocking calls (``goThroughPoses``
 The job machine only enqueues commands and reads cached state, so a slow Nav2 call never
 stalls the 10 Hz job loop (heartbeats keep flowing to the PLC).
 
+Before every goal the worker waits (up to ``loc_wait_s``) until AMCL's ``map -> odom`` is fresh again
+(:mod:`apex_orchestrator.localization_watch`): right after an undock the lidar is only just restarting
+(TurtleBot 4 power saver) and a goal sent then fails at once (real robot, 2026-12-01).
+
 Needs ROS 2 Jazzy with turtlebot4_navigation, nav2_simple_commander and irobot_create_msgs.
 """
 
@@ -25,9 +29,11 @@ from nav_msgs.msg import OccupancyGrid
 from nav2_simple_commander.robot_navigator import TaskResult
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import BatteryState
+from tf2_msgs.msg import TFMessage
 from turtlebot4_navigation.turtlebot4_navigator import TurtleBot4Navigator
 
 from apex_orchestrator.job_machine import NavStatus
+from apex_orchestrator.localization_watch import LocalizationWatch
 
 Pose = tuple[float, float, float]
 
@@ -35,13 +41,19 @@ Pose = tuple[float, float, float]
 class Nav2Adapter:
     """Thread-safe NavPort over TurtleBot4Navigator."""
 
-    def __init__(self, namespace: str = "", initial_pose: Pose | None = None, logger: Any = None):
+    def __init__(self, namespace: str = "", initial_pose: Pose | None = None, logger: Any = None,
+                 loc_wait_s: float = 15.0, map_frame: str = "map", odom_frame: str = "odom"):
         self._log = logger
+        self._loc = LocalizationWatch()
+        self._loc_wait_s = loc_wait_s
+        self._map_frame, self._odom_frame = map_frame, odom_frame
         self._nav = TurtleBot4Navigator(namespace=namespace)
         self._nav.create_subscription(PoseWithCovarianceStamped, "amcl_pose", self._on_pose, 10)
         self._nav.create_subscription(BatteryState, "battery_state", self._on_battery, qos_profile_sensor_data)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self._nav.create_subscription(OccupancyGrid, "global_costmap/costmap", self._on_costmap, latched)
+        self._nav.create_subscription(TFMessage, "tf", self._on_tf,
+                                      QoSProfile(depth=100, reliability=ReliabilityPolicy.RELIABLE))
         self._costmap: OccupancyGrid | None = None
         self._lock = threading.Lock()
         self._pose: Pose = initial_pose or (0.0, 0.0, 0.0)
@@ -112,6 +124,36 @@ class Nav2Adapter:
         yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
         with self._lock:
             self._pose = (p.x, p.y, yaw)
+
+    def _on_tf(self, msg: TFMessage) -> None:
+        for t in msg.transforms:
+            if t.child_frame_id == self._odom_frame and t.header.frame_id == self._map_frame:
+                self._loc.update()                 # AMCL processed a scan
+
+    def _await_localization(self) -> bool | None:
+        """Worker thread, before a goal: wait until AMCL's map -> odom is fresh.
+
+        True = fresh (at once in normal driving), False = still stale after ``loc_wait_s`` (the goal is sent
+        anyway and Nav2 decides; the log says why it may fail), None = a newer command arrived meanwhile
+        (cancel / replacement) - drop this one."""
+        if self._loc.is_fresh():
+            return True
+        age = self._loc.age()
+        self._log_info("waiting for fresh localisation before the goal (AMCL map->odom "
+                       + ("never seen" if age is None else f"{age:.1f} s old") + "; lidar starting?)")
+        mark, start = self._loc.mark(), time.monotonic()
+        while not self._stop.is_set() and rclpy.ok():
+            rclpy.spin_once(self._nav, timeout_sec=0.1)
+            if self._loc.settled_since(mark):
+                self._log_info(f"localisation fresh after {time.monotonic() - start:.1f} s - sending the goal")
+                return True
+            if not self._cmds.empty():
+                return None
+            if time.monotonic() - start > self._loc_wait_s:
+                self._log_warn(f"no fresh localisation (AMCL map->odom) for {self._loc_wait_s:.0f} s - "
+                               "sending the goal anyway; check /scan (lidar on?) and AMCL")
+                return False
+        return None
 
     def _on_battery(self, msg: BatteryState) -> None:
         with self._lock:
@@ -214,6 +256,8 @@ class Nav2Adapter:
             nav.cancelTask()                       # a new command replaces the running one
         self._task = ""
         ok = True
+        if kind in ("route", "pose") and self._await_localization() is None:
+            return                                 # superseded while waiting; the next command decides
         if kind == "route":
             waypoints, goal = arg
             poses = self._route_poses(waypoints, goal)
@@ -249,6 +293,10 @@ class Nav2Adapter:
                 self._log_warn(f"Nav2 rejected the goal, re-sending ({i + 1}/{tries - 1})")
                 time.sleep(wait_s)
         return False
+
+    def _log_info(self, msg: str) -> None:
+        if self._log is not None:
+            self._log.info(msg)
 
     def _log_warn(self, msg: str) -> None:
         if self._log is not None:

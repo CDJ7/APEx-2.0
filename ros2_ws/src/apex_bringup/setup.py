@@ -14,7 +14,7 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/" + PACKAGE]),
         ("share/" + PACKAGE, ["package.xml"]),
-        ("share/" + PACKAGE + "/config", glob("config/*.yaml")),
+        ("share/" + PACKAGE + "/config", glob("config/*.yaml") + glob("config/*.xml")),
         ("share/" + PACKAGE + "/worlds", glob("worlds/*.sdf")),
         ("share/" + PACKAGE + "/worlds/meshes", glob("worlds/meshes/*.obj")),
         ("share/" + PACKAGE + "/maps", [f for f in glob("maps/*") if Path(f).is_file()]),

@@ -102,7 +102,7 @@ Expected, within about 30 s:
   block) with the orange chute + funnel over the green drop-off patch, coloured station patches.
   With `site:=lab world:=apex_lab` you get the original lab.yaml loop instead (CAD walls round the
   FlexBase, station tables, return bin). Room 101 scenarios, routing and results: `docs/ROUTE_LAYOUT.md`.
-* The TurtleBot 4 sits on its dock (Room 101: on the east wall at (19.03, 2.49), `zones.yaml`).
+* The TurtleBot 4 sits on its dock (Room 101: on the east wall at (19.00, 2.31), `zones.yaml`).
 * RViz shows the localisation map (Room 101: `room101_merged.yaml`; lab: `maps/apex_lab.yaml`) with the laser scan lining up with the
   walls. If the scan is offset, use **2D Pose Estimate** in RViz at the dock.
 * `ros2 action list | grep navigate` lists `/navigate_to_pose` and `/navigate_through_poses`

@@ -42,12 +42,12 @@ nodes:
   TR:     {xy: [17.80, 5.50], note: "top-right corner; drawn x 17.84, y 5.52"}
   S3_J:   {xy: [17.80, 6.95], note: "top of the right edge, turn to Station 3 (drawn y 6.95)"}
   DROP_J: {xy: [17.80, 3.30], note: "on the right edge beside the drop-off (green); exact line-up under the chute TBD by the team"}
-  DOCK_J: {xy: [17.80, 2.61], note: "on the right edge, in line with the dock staging pose"}
+  DOCK_J: {xy: [17.80, 2.61], note: "on the right edge, near the dock staging pose (spur runs 0.24 m down to it)"}
   BR:     {xy: [17.80, 2.26], note: "bottom-right corner (drawn x 17.84)"}
   S1_A:   {xy: [8.68, 1.70], note: "Station 1 approach"}
   S2_A:   {xy: [13.34, 5.85], note: "Station 2 approach"}
   S3_A:   {xy: [18.15, 6.95], note: "Station 3 approach"}
-  DOCK_A: {xy: [18.44, 2.61], note: "dock staging, 0.6 m in front of the dock (room101_dock.yaml)"}
+  DOCK_A: {xy: [18.40, 2.37], note: "dock staging, 0.6 m in front of the dock (room101_dock.yaml; re-measured 2026-12-01)"}
 
 edges:
   bottom:     {from: BL,     to: BR,     kind: loop, note: "y 2.26 as drawn (centre of the free space would be y ~1.8)"}

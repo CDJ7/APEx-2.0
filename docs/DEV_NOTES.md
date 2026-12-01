@@ -5,7 +5,7 @@ assistant (Claude Code loads it through [`CLAUDE.md`](../CLAUDE.md)). It collect
 rules, the decisions that are easy to forget, how to check a change, and the open items.
 Details live in the linked documents; keep this page short and current.
 
-*Last updated: 2026-11-30 (Gazebo + Nav2 runs pass on Room 101; direction-aware stop zone RA-23; job/adapter fixes from the runs; real-robot test plan `ROBOT_TEST_PLAN.md`).*
+*Last updated: 2026-12-01 (first real-robot run: blocks 1 + 2 pass, block 3: 3.1 borderline, 3.2 blind spot, 3.3 + 3.4 pass; blocks 1 + 2 pass after fixes - DDS profile, dock pose, robot-only Collision Monitor settings (RA-23), localisation wait before goals; results in `ROBOT_TEST_PLAN.md` §5.1).*
 
 ---
 
@@ -128,9 +128,21 @@ map is a Git LFS pointer.
   `docs/sim/gazebo/`. Fixes from the runs: direction-aware StopZone, `nav_leg_per_m` 15 s/m, reroute
   leaves a blocked edge by the end it came in, zone = arrived also on timeout/stall, initial pose
   every 2 s, goal re-sent when rejected during a cancel.
-* **Real robot:** `robot.launch.py` dry run (no robot) is clean; the station HMI's ROS link was run end
-  to end against the stack. **Never run on the real robot yet** → [`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md).
-  W A S D teleop bypasses the collision monitor.
+* **Real robot (2026-12-01, first run):** blocks 1 (launch + localise) and 2 (Nav2 to all stations and back to
+  dock staging, not docked) **pass** - [`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md) §5.1. Needed on the way:
+  laptop DDS profile `apex_bringup/config/fastdds_lab_laptop.xml` (the laptop's 3 IPs saturated the robot's
+  Wi-Fi; export it in every terminal), dock pose re-measured (19.00, 2.31, −5.4°), robot-only
+  `config/nav2_robot.yaml` (Collision Monitor `base_shift_correction: False`, OAK-D depth source off - team OK,
+  ⚠ RA-23), robot service restart after days up, lidar `/start_motor` on the dock and `/stop_motor` before
+  undocking, Create 3 clock resync. The Nav2 adapter now waits for fresh localisation before every goal
+  (`localization_watch.py`, not yet run on the robot). Helpers: `tools/robot_test/`. Blocks 3 (stop gaps) and
+  4 (APEx job) are next. W A S D teleop bypasses the collision monitor.
+  **Block 3 (same day):** 3.1 stop gap by tape 19.5 / 21.0 / 20.0 cm at 0.15 m/s and 20.1 cm from 0.25 m/s
+  (SlowZone brakes to 0.15 first) - **borderline, no margin**; 3.2 a 13 cm object is **not seen** (lidar-only stop
+  zone); 3.3 / 3.4 pass after **no reversing on the real robot** (`vx_min 0` + smoother min 0 in `nav2_robot.yaml` -
+  the Create 3 only backs up a few cm). Stopped before 3.5: Nav2 lost bond heartbeats whenever a new ROS node
+  started on the laptop (ROBOT_TEST_PLAN §6). New helper `tools/robot_test/relocalise.py` (pose from a rough
+  position by fitting the scan).
 
 ### Earlier state (2026-11-27)
 
@@ -148,7 +160,18 @@ map (`room101_merged`, 92 % of the floor seen).
 
 ## 6. Open items to raise with the team
 
-0. **Real-robot test results** (`ROBOT_TEST_PLAN.md` §5): stop gaps → `ROUTE_LAYOUT.md` §5; the
+0. **From the first real-robot run (2026-12-01, `ROBOT_TEST_PLAN.md` §5.1):** (a) the 6 cm goal tolerance was
+   not met at Station 2 (stood 9-10 cm off) - parking under the chute probably needs `opennav_docking` + a
+   fiducial (N6); (b) MPPI stuck 60 s turning round in the Station 1 spur until a spin recovery - controller
+   tuning; (c) SlowZone makes `right_n` and the island's west end ~0.08 m/s; (d) stop zone is lidar-only on the
+   robot (no OAK-D depth cloud) - set up the depthai depth topic or accept the low-obstacle blind spot ⚠ RA-23;
+   (e) the orchestrator sends an idle off-dock robot to the dock after 5 s - manual tests need it held.
+   (f) **stop box has no margin** (3.1: 19.5-21.0 cm) - lengthen forward stop box 0.39 → ~0.50 m? ⚠ RA-23;
+   (g) **low objects (13 cm) are invisible** to the stop zone (3.2) - depth camera or housekeeping rule ⚠ RA-23;
+   (h) **Nav2 resets itself** (lost bond heartbeat) when new ROS nodes start on the laptop after hours of running -
+   find the cause before section 4 (RViz without DDS profile is the first suspect); controller also only reaches
+   ~7.6 of 20 Hz.
+0. **Real-robot test results still to get** (`ROBOT_TEST_PLAN.md` §3-4): stop gaps → `ROUTE_LAYOUT.md` §5; the
    0.165 m side gap seen in Gazebo (RA-23 - is a 0.25 m half-width stop box enough?); places where the
    robot hesitates (Gazebo: bottom edge, `right_n`); battery drain for `battery_dock_pct`. TD7 RL training
    still needs the GPU laptop.

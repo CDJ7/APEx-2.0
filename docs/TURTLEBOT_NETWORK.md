@@ -306,6 +306,17 @@ command (highlighted by default), not the robot's state.
   with 12-27 s delays. SSH, ROS services and the GUI's buttons all timed out, so the robot
   looked like it had dropped off the network. At 10 fps the link stays at 0% loss (~14 ms)
   while streaming. For more frames, use compressed images or process on the robot.
+- **Nav2 saturated the robot's Wi-Fi through the laptop's extra addresses (2026-12-01).** The
+  laptop has three IPv4 addresses (`192.168.0.2` lab router, `192.168.185.10` robot-recovery on the
+  same cable, campus Wi-Fi). By default every ROS process on the laptop advertises all three, and
+  the robot sends each sample to each address, once per subscribing process. Only `192.168.0.2` is
+  reachable from the robot. With Nav2's ~15 processes on `/tf` and `/scan`, the robot sent 5.6 MB/s
+  (16 000 packets/s) and 2.4 MB/s arrived. TF came in bursts, AMCL dropped late scans and Nav2's
+  bring-up timed out. Fix: `ros2_ws/src/apex_bringup/config/fastdds_lab_laptop.xml` (UDP only on
+  `192.168.0.2`, plus shared memory locally), set by `robot.launch.py`. Export
+  `FASTRTPS_DEFAULT_PROFILES_FILE` with it in every terminal that talks to the robot. With the
+  profile, the same load costs 0.7 MB/s (1 150 packets/s). If the laptop's lab address changes,
+  edit the file.
 - The dock power saver stopped the lidar and camera on every dock, did not always start them
   again on undock, and the OAK-D driver hung when restarted. It was turned off on 2026-11-18
   and back **on** on 2026-11-19 so the robot charges faster. If the camera hangs after

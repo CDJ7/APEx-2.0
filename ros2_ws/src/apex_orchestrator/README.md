@@ -25,7 +25,8 @@ Full design, team decisions and results: [`docs/ROUTE_LAYOUT.md`](../../../docs/
 | `demo_site.py` | no | **Room 101 scenarios** (normal, blocked top / bottom / both / spur, person crossing, stop distance) - PASS/FAIL table, `--video <dir>` writes an animated GIF per scenario + `results.json` (`docs/sim/`). |
 | `config.py` | no | Loads `job_timeouts.yaml` into `Timeouts` / `Policy` / router settings. |
 | `demo.py` | no | Headless demos (full, reroute, return, shortfall) over the real PLC client + TCP cell simulator. |
-| `nav2_adapter.py` | yes | `NavPort` on TurtleBot4Navigator (Nav2 + Create 3 dock/undock). Uses only the **non-blocking** calls on its own worker thread so the 10 Hz job loop and the PLC heartbeat never stall. `obstacle_on_route()` looks up the latest global costmap (lethal / inscribed cells) along the rest of a route. |
+| `nav2_adapter.py` | yes | `NavPort` on TurtleBot4Navigator (Nav2 + Create 3 dock/undock). Uses only the **non-blocking** calls on its own worker thread so the 10 Hz job loop and the PLC heartbeat never stall. `obstacle_on_route()` looks up the latest global costmap (lethal / inscribed cells) along the rest of a route. Before every goal it waits (up to 15 s) for AMCL's `map -> odom` to be fresh again, so the first route after an undock does not go out while the lidar is still restarting (real robot 2026-12-01: that goal failed at once and faulted `NAV_BLOCKED`). |
+| `localization_watch.py` | no | `LocalizationWatch`: counts `map -> odom` updates, says whether they are fresh / settled after a gap (`tests/test_localization_watch.py`). |
 | `orchestrator_node.py` | yes | ROS node: services, `/apex/job_status`, `/apex/job_events`; PLC access only via apex_plc_bridge. |
 | `demo_client.py` | yes | Plays the station worker for the Gazebo demos. |
 

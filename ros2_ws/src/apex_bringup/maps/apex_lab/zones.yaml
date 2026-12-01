@@ -67,6 +67,8 @@ zones:
     polygon: [[18.24, 2.16], [19.30, 2.16], [19.30, 2.86], [18.24, 2.86]]
     # idle (no delivery in progress) or battery low -> the robot drives here, docks and must be charging
     approach_node: DOCK_A
-    approach: [18.44, 2.61, -11.45]  # dock staging: 0.6 m in front, facing the dock
-    stop: [19.03, 2.49, -11.45]      # on the dock (apex_mapping/Connor_Room101/blueprint/room101_dock.yaml)
+    approach: [18.40, 2.37, -5.4]    # dock staging: 0.6 m in front, facing the dock
+    stop: [19.00, 2.31, -5.4]        # on the dock (apex_mapping/Connor_Room101/blueprint/room101_dock.yaml);
+                                     # measured on the real robot 2026-12-01 (live scan fit to room101_merged;
+                                     # was 19.03, 2.49, -11.45 - 18 cm / 6 deg off)
     label_at: [18.75, 1.75]

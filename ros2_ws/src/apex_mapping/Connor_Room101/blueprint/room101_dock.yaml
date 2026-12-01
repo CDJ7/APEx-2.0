@@ -9,9 +9,11 @@
 # The dock is against the right (east) end wall, about 2.3 m up from the bottom-right corner,
 # near the bottom-right door; the robot faces the wall when docked. Values estimated on
 # 2026-11-27 from the dock-anchored Room 101 run 20261127_1717 (best fit to the CAD walls; first
-# run agreed within 0.4 m). If the dock moves, measure it with a tape and update this file. blueprint_merge
+# run agreed within 0.4 m). Re-measured 2026-12-01 on the real robot sitting on the dock: live /scan fitted
+# to room101_merged at this pose (84 % of points within 10 cm; the 2026-11-27 value 19.03, 2.49, -11.45
+# was 18 cm / 6 deg off). If the dock moves, measure it with a tape and update this file. blueprint_merge
 # searches within 0.8 m / 15 deg of this pose.
 dock:
-  x: 19.03
-  y: 2.49
-  yaw_deg: -11.45
+  x: 19.00
+  y: 2.31
+  yaw_deg: -5.4

@@ -49,7 +49,7 @@ mask: [`preferred_path_mask_preview.png`](../ros2_ws/src/apex_bringup/maps/apex_
 
 * Island blocks in the map: west x 10.08–12.05, middle 12.3–14.38, **east (FlexBase) 14.80–16.80
   × 3.10–4.25** (with clutter to 17.28 at its north-east end).
-* The blue circle at (19.1, 2.5) is the dock marker: the measured dock pose is (19.03, 2.49, −11.45°)
+* The blue circle at (19.1, 2.5) is the dock marker: the measured dock pose is (19.00, 2.31, −5.4°) (re-measured on the real robot 2026-12-01; was (19.03, 2.49, −11.45°))
   (`Connor_Room101/blueprint/room101_dock.yaml`).
 
 ## 2. Team decisions (checkpoint 1, 2026-11-29)
@@ -93,7 +93,7 @@ TL (9.00,5.50) ── top_w ── S2_J (13.34,5.50) ── top_e ── TR (17.
   │                                                         │ right_n
   │ left                [FlexBase keepout 14.50-16.85 x 2.80-4.55]   DROP_J (17.80,3.30) ← drop-off stop (90°)
   │                                                         │ right_m
-  │                                                       DOCK_J (17.80,2.61) ── dock_spur ── DOCK_A (18.44,2.61) → dock (19.03,2.49,−11.45°)
+  │                                                       DOCK_J (17.80,2.61) ── dock_spur ── DOCK_A (18.40,2.37) → dock (19.00,2.31,−5.4°)
   │                                                         │ right_s
 BL (9.00,2.26) ───────────── bottom ─────────────────── BR (17.80,2.26)
   │ s1_link

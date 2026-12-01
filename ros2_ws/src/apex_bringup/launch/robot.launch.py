@@ -15,18 +15,38 @@ docs/TURTLEBOT_STATUS.md for the bring-up checklist. Uses ``use_sim_time:=false`
 orchestrator's Nav2 adapter, and sets the initial pose at the dock (site room101: the dock stop pose in
 ``maps/apex_lab/zones.yaml`` = ``Connor_Room101/blueprint/room101_dock.yaml``) - the robot must start on
 its dock. With site:=lab the map must be aligned to the lab.yaml frame (align_map).
+
+DDS: unless FASTRTPS_DEFAULT_PROFILES_FILE is already set, the nodes started here use
+``config/fastdds_lab_laptop.xml`` (UDP only on the laptop's lab address 192.168.0.2 + shared memory).
+Without it the robot sends every /tf and /scan sample to each of the laptop's three addresses, once per
+subscribing process, and its Wi-Fi saturates under Nav2 (2026-12-01: TF arrived in bursts and Nav2's
+bring-up timed out). ``dds_profile:=''`` turns this off; export the same variable in the terminals for
+RViz, the ros2 CLI and the station HMI.
 """
 
 import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, TimerAction
+from launch.actions import (DeclareLaunchArgument, IncludeLaunchDescription, LogInfo, OpaqueFunction,
+                            SetEnvironmentVariable, TimerAction)
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 
 from apex_bringup.nav2_params import localization_params, merged_params
+
+
+def _dds_profile(context, *args, **kwargs):
+    """Point Fast DDS at the lab-laptop profile for every node started by this launch (unless set already)."""
+    profile = LaunchConfiguration("dds_profile").perform(context)
+    current = os.environ.get("FASTRTPS_DEFAULT_PROFILES_FILE", "")
+    if current:
+        return [LogInfo(msg=f"DDS profile from the environment: {current}")]
+    if not profile:
+        return [LogInfo(msg="DDS profile: none (all laptop interfaces - may saturate the robot's Wi-Fi)")]
+    return [SetEnvironmentVariable("FASTRTPS_DEFAULT_PROFILES_FILE", profile),
+            LogInfo(msg=f"DDS profile: {profile}")]
 
 
 def _setup(context, *args, **kwargs):
@@ -49,6 +69,8 @@ def _setup(context, *args, **kwargs):
         overrides.append(os.path.join(share, "config", "nav2_room101.yaml"))
     if keepout:
         overrides.append(os.path.join(share, "config", "nav2_keepout.yaml"))
+    # real robot only: Collision Monitor without base-shift correction (Create 3 odom arrives late; RA-23)
+    overrides.append(os.path.join(share, "config", "nav2_robot.yaml"))
     nav2_params = merged_params(os.path.join(tb4_nav, "config", "nav2.yaml"), overrides)
     keepout_servers = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(share, "launch", "keepout.launch.py")),
@@ -92,5 +114,8 @@ def generate_launch_description() -> LaunchDescription:
                                                                          "preferred_path_mask.yaml"),
                               description="keepout mask in the same frame as map:="),
         DeclareLaunchArgument("namespace", default_value=""),
+        DeclareLaunchArgument("dds_profile", default_value=os.path.join(share, "config", "fastdds_lab_laptop.xml"),
+                              description="Fast DDS profile for the nodes started here (used when FASTRTPS_DEFAULT_PROFILES_FILE is not set); '' = none"),
+        OpaqueFunction(function=_dds_profile),
         OpaqueFunction(function=_setup),
     ])

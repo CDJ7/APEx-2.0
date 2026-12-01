@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fast DDS profile for the station laptop on the lab router (docs/TURTLEBOT_NETWORK.md).
+
+  Why: the laptop has three IPv4 addresses (lab router 192.168.0.2, robot-recovery 192.168.185.10 on the
+  same cable, campus Wi-Fi). By default every ROS process on the laptop tells the robot "reach me on all
+  three", and the robot sends EVERY sample to EVERY address. Only 192.168.0.2 is reachable from the
+  robot; the other copies are thrown away at the router but still cross the robot's Wi-Fi. With Nav2's
+  ~15 processes each subscribed to /tf and /scan this saturated the Pi's Wi-Fi (measured 2026-12-01:
+  5.6 MB/s sent by the robot, 2.4 MB/s arriving) - TF arrived in bursts, AMCL dropped late scans and
+  Nav2's bring-up timed out ("transform from base_link to odom did not become available").
+
+  What: UDP only on 192.168.0.2 (+ shared memory between processes on this laptop).
+  Use:  export FASTRTPS_DEFAULT_PROFILES_FILE=<this file>   (robot.launch.py sets it for its own nodes
+        when it is not set; export it in every terminal that talks to the robot - RViz, ros2 CLI, HMI).
+  If the laptop's lab address changes, change the address below.
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>apex_lab_udp</transport_id>
+      <type>UDPv4</type>
+      <interfaceWhiteList>
+        <address>192.168.0.2</address>
+      </interfaceWhiteList>
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>apex_shm</transport_id>
+      <type>SHM</type>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="apex_lab_laptop" is_default_profile="true">
+    <rtps>
+      <useBuiltinTransports>false</useBuiltinTransports>
+      <userTransports>
+        <transport_id>apex_shm</transport_id>
+        <transport_id>apex_lab_udp</transport_id>
+      </userTransports>
+    </rtps>
+  </participant>
+</profiles>

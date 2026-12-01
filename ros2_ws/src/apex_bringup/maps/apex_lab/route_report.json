@@ -209,17 +209,17 @@
     "dock_spur": {
       "from": "DOCK_J",
       "to": "DOCK_A",
-      "length_m": 0.64,
-      "clearance_m": 0.81,
+      "length_m": 0.65,
+      "clearance_m": 0.76,
       "at": [
-        18.42,
-        2.61
+        18.35,
+        2.39
       ],
       "nearest_obstacle": [
-        19.23,
-        2.73
+        19.03,
+        1.98
       ],
-      "clearance_to_unseen_m": 1.1,
+      "clearance_to_unseen_m": 1.15,
       "on_free_floor": true,
       "status": "ok"
     }
@@ -339,28 +339,28 @@
     },
     "dock.approach": {
       "pose": [
-        18.44,
-        2.61,
-        -11.45
+        18.4,
+        2.37,
+        -5.4
       ],
-      "clearance_m": 0.81,
+      "clearance_m": 0.76,
       "nearest_obstacle": [
-        19.23,
-        2.73
+        19.03,
+        1.98
       ],
       "on_free_floor": true,
       "status": "ok"
     },
     "dock.stop": {
       "pose": [
-        19.03,
-        2.49,
-        -11.45
+        19.0,
+        2.31,
+        -5.4
       ],
-      "clearance_m": 0.21,
+      "clearance_m": 0.2,
       "nearest_obstacle": [
         19.23,
-        2.43
+        2.33
       ],
       "on_free_floor": true,
       "status": "dock contact (base docking)"
