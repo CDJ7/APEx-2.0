@@ -67,6 +67,17 @@ ros2 topic list | grep -E "^/(scan|odom|battery_state|dock_status)$"   # robot v
   active): `ssh ubuntu@192.168.0.3 'curl -X POST http://192.168.186.2/api/restart-ntpd'` - after ~2 min it was ~30 ms.
 * **Manual Nav2 tests (§2, §3): hold the orchestrator** - start `python3 tools/robot_test/hold_orchestrator.py`
   before the launch. Helpers for goals and the localisation check: [`tools/robot_test/`](../tools/robot_test/README.md).
+  **It holds only ONE orchestrator and then exits** - if the launch has to be restarted (e.g. the lifecycle hang in
+  §6), start it again before the relaunch (2026-12-02: it stopped the first, hung launch; the relaunched
+  orchestrator was free and tried to dock the robot right after the undock - it faulted `NAV_BLOCKED` at once, which
+  held it too). Section 4 needs the orchestrator **free** - relaunch without the hold script.
+* **Lidar power saver (2026-12-02):** after the robot-service restart it did **not** stop the lidar on docking and
+  did **not** start it after undocking (neither by our stop/undock nor by the orchestrator's undock). Always check
+  `ros2 topic hz /scan` after an undock; if it is 0, one `/start_motor` is safe (the lidar is stopped).
+* **Station HMI** runs from the team's venv: `. ~/apex-venv/bin/activate` (made with `--system-site-packages`, so it
+  sees rclpy) - the system Python has no PySide6 / fastapi.
+* `ros2 topic hz` piped into `grep` / `tail` prints nothing when killed by `timeout` (buffered) - write it to a file
+  (`timeout -s INT 8 ros2 topic hz /scan > f.txt`).
 * Clock offset on the station *Sensors* page < 0.1 s (otherwise AMCL / TF drop data).
 * `ros2 topic hz /scan` ≈ 5-10 Hz from the laptop.
 
@@ -181,8 +192,8 @@ the drawn pose); the tilt tray is not fitted (`tilt:=none`, damaged parts use th
 |---|---|---|
 | 1 Launch + localise | **Pass** (2026-12-01, after fixes) | dock pose re-measured (18 cm / 6° off); robot software restart, lidar power saver, DDS profile, Create 3 clock - see §5.1 |
 | 2 Nav2 main path | **Pass** (2026-12-01) - all five goals reached, back at dock staging (not docked) | slow in `right_n` and at the island's west end; 6 cm parking tolerance not always met (2.3); 60 s stuck turning round in the Station 1 spur (2.5) - §5.1 |
-| 3 Stop distance (gaps) | **3.1 borderline** (2026-12-01): always stops; tape 19.5 / 21.0 / 20.0 cm at 0.15 m/s (1 of 3 below 20 cm); 20.1 cm from 0.25 m/s (SlowZone caps to 0.15 first) - see §5.1 | Nav2 goals steer round the box; tested with `tools/robot_test/creep.py`. 3.2 run: **NO STOP for a 13 cm object (blind spot below the lidar, ⚠ RA-23)**; 3.3 **PASS** (after no-reverse fix: turns on the spot, drives away); 3.4 **PASS** (turns beside a wall; goal aborted at the end by a Nav2 planner stall - open item); 3.5-3.7 not run yet |
-| 4 APEx job | | next session |
+| 3 Stop distance (gaps) | **3.1 borderline** (2026-12-01): always stops; tape 19.5 / 21.0 / 20.0 cm at 0.15 m/s (1 of 3 below 20 cm); 20.1 cm from 0.25 m/s (SlowZone caps to 0.15 first) - see §5.1 | Nav2 goals steer round the box; tested with `tools/robot_test/creep.py`. 3.2 run: **NO STOP for a 13 cm object (blind spot below the lidar, ⚠ RA-23)**; 3.3 **PASS** (after no-reverse fix: turns on the spot, drives away); 3.4 **PASS** (turns beside a wall; goal aborted at the end by a Nav2 planner stall - open item); **2026-12-02 (§5.2): 3.5 PASS** (tape 20 / 23 cm on clean approaches; 16 / 10 cm when the tester stepped into the robot; resumed after every stop), **3.6 PASS** (tester 24-50 cm beside it: slowed, never stopped, felt fine), **3.7 run 1 FAIL → run 2 PASS** after the AMCL fix (run 1: AMCL dragged 30-60 cm by the boxes, robot wedged; run 2: through the 103 cm gap, side gap 24 cm by lidar) |
+| 4 APEx job | **2026-12-02 (§5.2): 4.1 PASS, 4.2 PASS (Station 1, Station 3) - but the robot TOUCHED A CHAIR in the Station 3 zone** (part below the lidar, ⚠ RA-23) | 4.3-4.6 not run yet - next session starts at 4.3 |
 
 ### 5.1 Results of the first run, 2026-12-01 (night)
 
@@ -285,6 +296,91 @@ the DDS profile, check the heartbeat problem is gone, dock / charge, then 3.5 �
 | Return-to-dock goal right after undock failed → `NAV_BLOCKED` | goal sent before AMCL had a fresh scan | Nav2 adapter waits for fresh `map -> odom` before every goal (`localization_watch.py`) - **not yet run on the robot** |
 | RViz "Reset/Shutdown" took Nav2 down | Nav2 panel buttons | use only *Nav2 Goal* / *Cancel* |
 
+### 5.2 Results of the second run, 2026-12-02 (day)
+
+Same set-up as §5.1. Robot service restarted (up 29 h), Create 3 clock resynced (`/odom` 61 ms old on arrival),
+battery 98 % on the dock. **Every terminal and RViz with the DDS profile** (§0.2). Launch logs
+`~/apex_bags/launch_1219b.log` (§3) and `launch_1325.log` (§4); bags `~/apex_bags/test_1219` (§3 up to 3.7 run 1),
+`test_1305` (3.7 run 2, section 4), `test_1335` (end); per-goal output `~/apex_bags/t35_*.log`, `t36_*`, `t37_*`,
+`tol_run*.log`, localisation `t37_run2_fit.log`, `t4_fit.log` - all on the laptop, not in git.
+
+**Nav2 heartbeat resets (the reason §5.1 stopped): gone.** With RViz started with the DDS profile, ~20 new ROS
+nodes were started against the running Nav2 over 2.5 h (`scan_check`, `relocalise`, `send_goal`, probes, the station
+HMI) - not one `CRITICAL FAILURE ... heartbeat`. The first launch hung once on the known lifecycle glitch
+(`failed to send response to /planner_server/change_state`); Ctrl-C + relaunch worked (§6).
+
+**3.5 - person steps in front (Nav2 goal west along the bottom edge, then east):**
+
+| Run | Stops | Tape (robot front → tester) | Result |
+|---|---|---|---|
+| 1 (west, (17.0, 2.26) → (11.0, 2.26)) | 3 stops; Nav2 replanned round the tester after each and **reached the goal (SUCCEEDED, 40 s)** | **20 cm**, **23 cm** (clean approaches); 16 cm and 10 cm - **the tester stepped toward the robot** on purpose to see how fast it stops | **PASS** |
+| 2 (east, back to (17.0, 2.26)) | stopped once, lidar 22 cm (≈ 26-27 cm by tape) | - | **stop PASS**; the goal itself was not finished - see "goal finishing" below |
+
+**Goal finishing (found in 3.5 run 2, fixed live, now in `nav2_robot.yaml`).** 0.3 m from the goal, with the goal
+behind its final heading, the robot spun on the spot for 60-120 s (up to 11 recoveries) and was cancelled. Not lost
+(AMCL fine): within 0.5 m of a goal MPPI's GoalAngleCritic (turn to the final heading) fought GoalCritic (go to the
+point, which lay behind) and the robot may not reverse (§5.1 fix). Same cause as §5.1 2.3 / 2.5 (Station 2 tolerance,
+60 s stuck in the Station 1 spur). Fix: `GoalAngleCritic.threshold_to_consider 0.5 → 0.15` + `xy_goal_tolerance
+0.06 → 0.15` (AMCL wobbles 5-10 cm, so 6 cm was met by chance). Short turn-round goals: before 0 of 3; critic fix
+only 1 of 4; **both 5 of 5 in 7-14 s**. Precise parking under the chute is left to docking (the team will move the
+dock to the drop-off, below).
+
+**3.6 - person walks alongside** (goal west, tester ~30 cm beside the robot from x 17 to 12): side gap 24-50 cm by
+lidar, SlowZone on/off (≤ 0.15 m/s near the tester), **never stopped, reached the goal in 34 s - PASS.** Tester:
+"felt fine, at no point did it feel like it would stop".
+
+**3.7 - squeeze past boxes** (boxes on the wall side of the bottom corridor at x ≈ 14.5-15.0, **103 cm free** to the
+FlexBase; goal east (11.0 → 17.0, 2.26)):
+
+* **Run 1 - FAIL (robot wedged, goal ABORTED after 59 s).** It veered toward the FlexBase, stopped twice with the
+  box ahead (lidar 20.7 / 19.0 cm - the stop itself worked), then turned on the spot to get round it (octagon:
+  things may come within ~6 cm when turning), edged north until the gap ahead was 13 cm, and the planner found no
+  path ("failed to create plan"). **Cause: AMCL drift caused by the boxes.** `bag_loc_fit.py` on the bag: correction
+  needed 5-20 cm / 2-5° in the open corridor, then, as the boxes filled the scan, 15 cm (12:59:13) → 32 cm → **42 cm /
+  8° at the first stop** → up to 68 cm / 15° after the spinning. The box faces, parallel to the FlexBase's mapped
+  south face, pulled AMCL (TurtleBot 4 default: `likelihood_field`, `sigma_hit 0.2`, `z_rand 0.5`, no beam skipping)
+  toward the FlexBase; with the keepout margin (~0.2 m south / ~0.5 m west of the FlexBase) the robot thought the
+  103 cm gap was ~40 cm. Wedged nose-in, it could not back out (no reversing; spin recovery failed).
+* **Fix (AMCL, `nav2_robot.yaml`, now loaded by `robot.launch.py`):** `likelihood_field_prob` + `do_beamskip: true`
+  (beams most particles cannot explain - boxes, people - are dropped), `sigma_hit 0.1`, `z_hit 0.8`, `z_rand 0.2`.
+* **Run 2 - PASS** (same boxes, fix live): through the gap in 24 s, no stop, SlowZone past the boxes, **closest side
+  gap 24 cm by lidar** (pass ≥ 15 cm). `loc_monitor.py`: sideways error ≤ 5 cm, heading ≤ 2°, along the corridor up
+  to 20 cm (few features along a long straight edge), back to 7-10 cm at the end.
+* The robot's real position when wedged (spotter: "basically at 14.0, 2.2") vs AMCL (14.63, 2.88): `relocalise.py`
+  put it at (15.0, 2.22) - the spotter's x was rough. `relocalise.py` only searches ± 0.4 m: if its fit lands on
+  the edge of the search, try again from `scan_check`'s suggested shift.
+
+**Section 4 - APEx job (relaunched with the saved config; orchestrator free; station HMI from `~/apex-venv`):**
+
+| # | Order | Result | Notes |
+|---|---|---|---|
+| 4.1 | Station 2 | **PASS** (~3 min) | undock by the orchestrator (lidar kept running), right edge → drop-off staging → LOADING (cell sim) → Station 2 → 15 s auto receipt → 7-waypoint route → dock → **CHARGE_CHECK passed** (+0.21 A), IDLE, no fault. Largest localisation correction 27 cm, usually 0-7 cm; no Nav2 failures |
+| 4.2a | Station 1 | **PASS** | 8-waypoint route; stopped 10 cm from the station pose; **no spinning in the Station 1 spur** (stuck 60 s on 2026-12-01) - goal-finishing fix confirmed; docked, charging, IDLE |
+| 4.2b | Station 3 | **Delivered, docked, charging - but the robot TOUCHED A CHAIR** standing in the Station 3 zone (not in the map) ⚠ RA-23 | see below |
+
+**The chair (13:33:52-56, `bag_motion.py` on `test_1305`).** Lidar gap straight ahead to the chair 51 → 38 → 30 cm
+while the SlowZone capped it to 0.15 m/s; at **26-30 cm by lidar** the wheels stalled (commanded 0.10-0.12 m/s,
+odometry 0.03 m/s) - **contact while the lidar still saw > 25 cm of space**; the Collision Monitor stopped it only
+at 20 cm, after the contact. The part it touched was **not in the lidar's plane (~19 cm above the floor)** -
+most likely the legs / casters of an office chair's star base sticking out beyond the column the lidar sees.
+**Same blind spot as 3.2, now in a real job.** Shortly before (13:33:10-43, near (17.3-17.8, 4.4-4.8)) the robot
+hesitated - turned round twice and went back west before continuing - not analysed yet.
+
+**Battery:** 98 % → 53 % in ~1 h of §3 driving (many short goals); a whole delivery took ~1-2 %. 48 % at the end,
+on the dock, charging.
+
+**Session end (2026-12-02 ~13:40):** robot **on the dock, charging**, lidar spinning, robot service up since 11:25.
+Launch, bag, RViz, HMI stopped cleanly. **Next session: 4.3** (box across the top edge, order to Station 2 - the
+first real test of rerouting), 4.4-4.6. Clear chairs from the stations and the route first.
+
+**Fixed / changed during the run (in the repo):**
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Robot spun near the goal for 60-120 s | GoalAngleCritic vs GoalCritic with no reversing; 6 cm tolerance below AMCL accuracy | `nav2_robot.yaml`: `GoalAngleCritic.threshold_to_consider 0.15`, `xy_goal_tolerance 0.15` |
+| AMCL dragged 30-60 cm by unmapped boxes; robot wedged (3.7) | default AMCL sensor model trusts every beam | `nav2_robot.yaml` `amcl:` section (beam skipping, tighter model), merged by `robot.launch.py` via `localization_params(overrides=...)` |
+| Hard to tell *when* things went wrong | - | `tools/robot_test/loc_monitor.py`, `bag_loc_fit.py`, `bag_motion.py` |
+
 ## 6. If something goes wrong
 
 | Symptom | Likely cause / what to try |
@@ -302,4 +398,8 @@ the DDS profile, check the heartbeat problem is gone, dock / charge, then 3.5 �
 | `lifecycle_manager_navigation: CRITICAL FAILURE: SERVER controller_server (or planner_server) IS DOWN after not receiving a heartbeat for 4000 ms`, Nav2 resets itself; `send_goal.py`: "navigate_to_pose server not available" | seen 2026-12-01 after ~3 h of one launch: **starting any new ROS node on the laptop** (probe scripts, `send_goal.py`) made Nav2 lose a server's bond heartbeat ~5 s later, every time (servers idle, 0 % CPU; /dev/shm fine). Suspects: RViz started **without** the DDS profile (3 interfaces → discovery bursts partly over Wi-Fi) and discovery state built up over many resets / probe runs. Fix tried: none yet - **stop the launch, start RViz with the profile, relaunch**, then check whether a new node still knocks Nav2 over. A reset stops the robot (fails safe) |
 | Nav2 goal aborts at once: "Transform data too old when converting from map to odom"; Collision Monitor "invalid source" for 1-2 s | 2-3 new ROS nodes started at the same moment as the goal (discovery burst stalls the robot's data) - start probes a few seconds before a goal |
 | Robot stands still for a goal behind it, "Failed to make progress" | Nav2 trying to reverse; the Create 3 only backs up a few cm - `vx_min: 0.0` in `nav2_robot.yaml` (check it is loaded: `ros2 param get /controller_server FollowPath.vx_min`) |
+| Robot spins / rocks on the spot close to the goal, recoveries pile up | goal-finishing settings not loaded - `ros2 param get /controller_server FollowPath.GoalAngleCritic.threshold_to_consider` must be 0.15 and `general_goal_checker.xy_goal_tolerance` 0.15 (`nav2_robot.yaml`, §5.2) |
+| Robot heads into a gap that is clearly wide enough and wedges itself; `scan_check` median ≥ 10 cm | AMCL pulled off by unmapped objects - check `ros2 param get /amcl do_beamskip` is `True` (§5.2); `relocalise.py X Y publish` near the real position; watch `loc_monitor.py` |
+| Robot stalls against something the lidar does not show (odom ≈ 0 while `/cmd_vel` > 0) | object below / outside the lidar plane (chair base, low box) - blind spot, ⚠ RA-23. Lift / stop the robot; `bag_motion.py` afterwards. Keep floors clear |
+| The orchestrator sends the robot to the dock during a manual test after a relaunch | `hold_orchestrator.py` held the previous launch's orchestrator and exited - start it again before every relaunch (§0.2) |
 | Undock / dock does nothing | Create 3 `dock` / `undock` actions: `ros2 action list | grep dock` |

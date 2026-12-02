@@ -80,7 +80,7 @@ def _setup(context, *args, **kwargs):
         PythonLaunchDescriptionSource(os.path.join(tb4_nav, "launch", "localization.launch.py")),
         launch_arguments=[("use_sim_time", "false"), ("namespace", ns), ("map", LaunchConfiguration("map")),
                           ("params", str(localization_params(os.path.join(tb4_nav, "config", "localization.yaml"),
-                                                             dock)))])
+                                                             dock, overrides=[os.path.join(share, "config", "nav2_robot.yaml")])))])
     nav2 = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(tb4_nav, "launch", "nav2.launch.py")),
         launch_arguments=[("use_sim_time", "false"), ("namespace", ns), ("params_file", str(nav2_params))])

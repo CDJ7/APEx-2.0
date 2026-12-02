@@ -65,7 +65,8 @@ Every world is named `apex_lab` inside the SDF (the ROS-Gazebo bridge topics use
 | `job_timeouts.yaml` | apex_orchestrator | every state-machine timeout, battery policy, return-trip switch, router blockage memory |
 | `network_school.yaml` | apex_plc_bridge | school network: **real PLC refused**, sim only |
 | `network_lab.yaml` | apex_plc_bridge | isolated lab router: real PLC allowed (addresses `[TBD]`); KR C4 never contacted by station software |
-| `nav2_overrides.yaml` | sim.launch.py | small changes deep-merged over TurtleBot 4's `nav2.yaml` (goal tolerance 6 cm for parking under the chute, progress checker for blockage detection, inflation for 5 ft corridors) |
+| `nav2_overrides.yaml` | sim.launch.py, robot.launch.py | small changes deep-merged over TurtleBot 4's `nav2.yaml` (goal tolerance 6 cm for parking under the chute, progress checker for blockage detection, inflation for 5 ft corridors) |
+| `nav2_robot.yaml` | robot.launch.py only (merged last) | **real-robot settings, each with the test that found it in the file:** Collision Monitor without base-shift correction, OAK-D depth source off, SlowZone `limit` (⚠ RA-23); no reversing (`vx_min 0`); goal finishing (`GoalAngleCritic.threshold_to_consider 0.15`, `xy_goal_tolerance 0.15`, 2026-12-02); and an `amcl:` section (beam skipping, `likelihood_field_prob`, `sigma_hit 0.1`, `z_hit 0.8`, `z_rand 0.2`, 2026-12-02) that `robot.launch.py` merges into TurtleBot 4's `localization.yaml` through `nav2_params.localization_params(overrides=[...])` - Gazebo keeps the defaults. Results: `docs/ROBOT_TEST_PLAN.md` §5.1-5.2 |
 
 ## Launch files
 
@@ -74,7 +75,7 @@ Every world is named `apex_lab` inside the SDF (the ROS-Gazebo bridge topics use
 | `sim.launch.py world:=<world> [rviz:=true] [headless:=true] [keepout:=true]` | Gazebo Harmonic with our world, TurtleBot 4 spawned **docked** at the `dock` pose, AMCL on `maps/apex_lab.yaml`, Nav2 with merged params |
 | `apex.launch.py [network:=school\|lab] [nav_backend:=nav2\|kinematic] [cell_sim:=true\|false] [tilt:=sim\|robot\|none]` | apex_cell_sim (sim backend), apex_plc_bridge, apex_orchestrator, and a simulated `tilt_platform` (tilt:=sim) |
 | `demo.launch.py scenario:=full\|reroute\|return [gazebo:=false]` | sim + apex stack + the demo client that plays the station worker; `reroute` picks the blocked-north world automatically |
-| `robot.launch.py map:=<map> [keepout:=true] [keepout_mask:=...] [cell:=sim\|plc] [tilt:=none\|robot\|sim]` | **Real TurtleBot** on the lab router: localization + Nav2 on the laptop + APEx stack (network lab). Keepout off by default - turn it on with a map aligned to lab.yaml. `tilt:=none` by default (tray not built yet; manual damaged-part return) - set `tilt:=robot` once `tilt_platform` runs on the robot. Untested on the robot |
+| `robot.launch.py map:=<map> [keepout:=true] [keepout_mask:=...] [cell:=sim\|plc] [tilt:=none\|robot\|sim]` | **Real TurtleBot** on the lab router: localization + Nav2 on the laptop + APEx stack (network lab). Keepout on by default (`keepout:=false` to drop it). `tilt:=none` by default (tray not built yet; manual damaged-part return) - set `tilt:=robot` once `tilt_platform` runs on the robot. **Run on the robot 2026-12-01 / 12-02**: Nav2 goals, stop zone, full APEx jobs to Stations 1-3 (`docs/ROBOT_TEST_PLAN.md` §5); `site:=room101` and `keepout:=true` are the defaults now (`map:` defaults to `room101_merged`); export the laptop DDS profile first |
 | `keepout.launch.py [mask:=...]` | Keepout mask server + filter-info server for Nav2's `KeepoutFilter` (included by sim/robot launches with `keepout:=true`) |
 
 `sim.launch.py` starts Gazebo itself instead of `turtlebot4_gz.launch.py` because that file

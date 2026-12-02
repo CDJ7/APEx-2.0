@@ -45,11 +45,18 @@ def merged_params(base_file: str | Path, overrides_file: str | Path | list[str |
 
 
 def localization_params(base_file: str | Path, initial_pose: tuple[float, float, float],
-                        out_file: str | Path | None = None) -> Path:
+                        out_file: str | Path | None = None,
+                        overrides: list[str | Path] | None = None) -> Path:
     """TurtleBot 4 localization params with AMCL's initial pose set (x, y, yaw rad): the ``map`` frame then
     exists as soon as AMCL is active. Without it Nav2's planner times out waiting for ``map`` and the
-    lifecycle manager aborts the whole bringup before anyone can publish /initialpose (first Gazebo run)."""
+    lifecycle manager aborts the whole bringup before anyone can publish /initialpose (first Gazebo run).
+    ``overrides``: YAML files whose ``amcl`` section is merged in first (the real robot's AMCL sensor model in
+    nav2_robot.yaml); their other sections are ignored here."""
     base = yaml.safe_load(Path(base_file).read_text()) or {}
+    for f in overrides or []:
+        amcl = (yaml.safe_load(Path(f).read_text()) or {}).get("amcl")
+        if amcl:
+            base = deep_merge(base, {"amcl": amcl})
     x, y, yaw = (float(v) for v in initial_pose)
     over = {"amcl": {"ros__parameters": {"set_initial_pose": True,
                                          "initial_pose": {"x": x, "y": y, "z": 0.0, "yaw": yaw}}}}

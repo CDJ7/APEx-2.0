@@ -38,10 +38,43 @@ collision_monitor:
 # With vx_min 0 the robot turns on the spot and drives forward (what 3.3 expects); the Create 3's own backup limit
 # stays on. The smoother's reverse limit goes to 0 as well, so nothing downstream can ask for reverse either.
 # (Undocking is the Create 3's own undock action, not Nav2 - not affected.)
+#
+# GOAL FINISH without reversing (2026-12-02, test 3.5 rerun). Within 0.5 m of a goal MPPI drops the path critics and
+# keeps GoalCritic (go to the point) and GoalAngleCritic (turn to the final heading). When the point lay BEHIND the
+# final heading (overshoot, short goals) the two fought: turn to the heading -> point behind -> no reverse -> turn
+# back -> ... The robot spun on the spot 60-120 s ("Failed to make progress", up to 11 recoveries). Fix, tested live:
+#  * GoalAngleCritic only in the last 0.15 m: drive to the point first, then turn on the spot (the stateful goal
+#    checker keeps xy "reached" while it turns).
+#  * xy_goal_tolerance 0.15 m (was 0.06): AMCL on this robot wobbles ~5-10 cm, so 6 cm was hit by chance - with
+#    the critic fix alone 1 of 4 short goals finished, 3 hovered 9-17 cm off; with both, 5 of 5 in 7-14 s.
+#  Precise parking under the chute is NOT Nav2's job: the dock will sit at the drop-off (Create 3 IR docking).
+#  Stations count "in / partly in the zone" as arrived anyway.
 controller_server:
   ros__parameters:
+    general_goal_checker:
+      xy_goal_tolerance: 0.15
     FollowPath:
       vx_min: 0.0
+      GoalAngleCritic:
+        threshold_to_consider: 0.15
 velocity_smoother:
   ros__parameters:
     min_velocity: [0.0, 0.0, -1.0]
+
+# AMCL: ignore what the map cannot explain (2026-12-02, test 3.7). robot.launch.py merges THIS section into the
+# TurtleBot 4 localization.yaml (nav2_params.localization_params(overrides=...)); Nav2 itself ignores it.
+# Boxes in the bottom corridor, parallel to the FlexBase's mapped south face, dragged the TurtleBot 4 default
+# (likelihood_field, sigma_hit 0.2, z_rand 0.5, no beam skipping) 30-60 cm sideways and 8-15 deg toward the
+# FlexBase: the robot planned into a gap it thought was ~40 cm (real 103 cm) and wedged itself (3.7 run 1). With
+# beam skipping (beams most particles cannot explain are dropped) and a tighter hit model the rerun stayed within
+# 5 cm sideways / 2 deg past the same boxes and passed (3.7 run 2; along the corridor up to 20 cm, fewer features).
+amcl:
+  ros__parameters:
+    laser_model_type: "likelihood_field_prob"
+    do_beamskip: true
+    beam_skip_distance: 0.5
+    beam_skip_threshold: 0.3
+    beam_skip_error_threshold: 0.9
+    sigma_hit: 0.1
+    z_hit: 0.8
+    z_rand: 0.2
