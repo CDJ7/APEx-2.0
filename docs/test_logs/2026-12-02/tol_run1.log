@@ -1,0 +1,21 @@
+12:45:55 goal accepted -> (17.00, 2.26, 0 deg)
+  t=  3.0s  at (17.23, 2.49)  remaining 0.31 m  recoveries 0  /cmd_vel msgs 59 (moving 59)  gap ahead 134 cm side 82 cm
+  t=  6.0s  at (17.26, 2.47)  remaining 0.35 m  recoveries 0  /cmd_vel msgs 119 (moving 119)  gap ahead 164 cm side 134 cm
+  t=  9.0s  at (17.29, 2.43)  remaining 0.36 m  recoveries 0  /cmd_vel msgs 179 (moving 179)  gap ahead 160 cm side 136 cm
+  t= 12.0s  at (17.27, 2.42)  remaining 0.34 m  recoveries 0  /cmd_vel msgs 239 (moving 239)  gap ahead 136 cm side 82 cm
+  t= 15.0s  at (17.26, 2.44)  remaining 0.31 m  recoveries 0  /cmd_vel msgs 300 (moving 300)  gap ahead 109 cm side 80 cm
+  t= 18.0s  at (17.25, 2.45)  remaining 0.31 m  recoveries 1  /cmd_vel msgs 360 (moving 356)  gap ahead 135 cm side 82 cm
+  t= 21.0s  at (17.26, 2.43)  remaining 0.31 m  recoveries 1  /cmd_vel msgs 420 (moving 416)  gap ahead 159 cm side 135 cm
+  t= 24.0s  at (17.28, 2.40)  remaining 0.31 m  recoveries 1  /cmd_vel msgs 480 (moving 476)  gap ahead 157 cm side 137 cm
+  t= 27.0s  at (17.28, 2.40)  remaining 0.34 m  recoveries 1  /cmd_vel msgs 540 (moving 536)  gap ahead 137 cm side 95 cm
+  t= 30.0s  at (17.33, 2.40)  remaining 0.38 m  recoveries 1  /cmd_vel msgs 600 (moving 596)  gap ahead 121 cm side 87 cm
+  t= 33.0s  at (17.32, 2.39)  remaining 0.34 m  recoveries 3  /cmd_vel msgs 660 (moving 637)  gap ahead 137 cm side 89 cm
+  t= 36.0s  at (17.31, 2.39)  remaining 0.34 m  recoveries 3  /cmd_vel msgs 720 (moving 697)  gap ahead 155 cm side 137 cm
+  t= 39.1s  at (17.25, 2.39)  remaining 0.29 m  recoveries 3  /cmd_vel msgs 780 (moving 757)  gap ahead 155 cm side 137 cm
+  t= 42.1s  at (17.26, 2.36)  remaining 0.27 m  recoveries 3  /cmd_vel msgs 840 (moving 817)  gap ahead 146 cm side 120 cm
+  t= 45.1s  at (17.25, 2.35)  remaining 0.27 m  recoveries 3  /cmd_vel msgs 900 (moving 877)  gap ahead 129 cm side 91 cm
+  t= 48.1s  at (17.27, 2.33)  remaining 0.27 m  recoveries 4  /cmd_vel msgs 960 (moving 936)  gap ahead 123 cm side 91 cm
+  t= 51.1s  at (17.27, 2.35)  remaining 0.27 m  recoveries 4  /cmd_vel msgs 1020 (moving 996)  gap ahead 139 cm side 119 cm
+  t= 54.1s  at (17.23, 2.33)  remaining 0.24 m  recoveries 4  /cmd_vel msgs 1080 (moving 1056)  gap ahead 151 cm side 143 cm
+  t= 57.1s  at (17.23, 2.30)  remaining 0.26 m  recoveries 4  /cmd_vel msgs 1140 (moving 1116)  gap ahead 148 cm side 141 cm
+time limit 60 s - CANCELLING

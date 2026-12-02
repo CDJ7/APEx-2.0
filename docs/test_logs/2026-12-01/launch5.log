@@ -1,0 +1,976 @@
+[INFO] [launch]: All log files can be found below /home/linux1/.ros/log/2026-12-01-02-17-24-098845-linux1-Precision-7680-451128
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: DDS profile: /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/config/fastdds_lab_laptop.xml
+[INFO] [map_server-1]: process started with pid [451133]
+[INFO] [amcl-2]: process started with pid [451134]
+[INFO] [lifecycle_manager-3]: process started with pid [451135]
+[amcl-2] [INFO] [1796113044.251504585] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1796113044.251738307] [amcl]: Creating
+[lifecycle_manager-3] [INFO] [1796113044.251782490] [lifecycle_manager_localization]: Creating
+[map_server-1] [INFO] [1796113044.252426306] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796113044.252475328] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1796113044.255323763] [lifecycle_manager_localization]: Creating and initializing lifecycle service clients
+[lifecycle_manager-3] [INFO] [1796113044.257877323] [lifecycle_manager_localization]: Starting managed nodes bringup...
+[lifecycle_manager-3] [INFO] [1796113044.257908257] [lifecycle_manager_localization]: Configuring map_server
+[map_server-1] [INFO] [1796113044.770322476] [map_server]: Configuring
+[map_server-1] [INFO] [1796113044.770438894] [map_io]: Loading yaml file: /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.yaml
+[map_server-1] [INFO] [1796113044.770911344] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796113044.770923839] [map_io]: origin[0]: -0.5
+[map_server-1] [INFO] [1796113044.770929960] [map_io]: origin[1]: -0.5
+[map_server-1] [INFO] [1796113044.770937706] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796113044.770943452] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1796113044.770949349] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796113044.770956348] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796113044.770962889] [map_io]: negate: 0
+[map_server-1] [INFO] [1796113044.771226461] [map_io]: Loading image_file: /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.pgm
+[map_server-1] [INFO] [1796113044.774568664] [map_io]: Read map /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.pgm: 413 X 219 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1796113044.785203529] [lifecycle_manager_localization]: Configuring amcl
+[amcl-2] [INFO] [1796113044.785647959] [amcl]: Configuring
+[amcl-2] [INFO] [1796113044.785731046] [amcl]: initTransforms
+[amcl-2] [INFO] [1796113044.794195054] [amcl]: initPubSub
+[amcl-2] [INFO] [1796113044.802570025] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1796113044.805023944] [lifecycle_manager_localization]: Activating map_server
+[map_server-1] [INFO] [1796113044.805212809] [map_server]: Activating
+[map_server-1] [INFO] [1796113044.805360951] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1796113044.805619858] [amcl]: Received a 413 X 219 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1796113044.908820303] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1796113044.908920071] [lifecycle_manager_localization]: Activating amcl
+[amcl-2] [INFO] [1796113044.909633655] [amcl]: Activating
+[amcl-2] [INFO] [1796113044.909706583] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796113044.909846311] [amcl]: Setting pose (1796113044.909846): 19.000 2.310 -0.094
+[amcl-2] [INFO] [1796113044.911101747] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1796113045.020640089] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1796113045.020730891] [lifecycle_manager_localization]: Managed nodes are active
+[lifecycle_manager-3] [INFO] [1796113045.020758672] [lifecycle_manager_localization]: Creating bond timer...
+[amcl-2] [INFO] [1796113046.032227411] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113044.964 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-2] [INFO] [1796113046.608476673] [amcl]: createLaserObject
+[INFO] [map_server-4]: process started with pid [451190]
+[INFO] [costmap_filter_info_server-5]: process started with pid [451191]
+[INFO] [lifecycle_manager-6]: process started with pid [451192]
+[costmap_filter_info_server-5] [INFO] [1796113048.270127849] [costmap_filter_info_server]: This is costmap filter info publisher
+[lifecycle_manager-6] [INFO] [1796113048.270304760] [lifecycle_manager_keepout]: Creating
+[map_server-4] [INFO] [1796113048.273396773] [filter_mask_server]: 
+[map_server-4] 	filter_mask_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796113048.273451534] [filter_mask_server]: Creating
+[lifecycle_manager-6] [INFO] [1796113048.273569378] [lifecycle_manager_keepout]: Creating and initializing lifecycle service clients
+[lifecycle_manager-6] [INFO] [1796113048.281920698] [lifecycle_manager_keepout]: Starting managed nodes bringup...
+[lifecycle_manager-6] [INFO] [1796113048.281954951] [lifecycle_manager_keepout]: Configuring filter_mask_server
+[costmap_filter_info_server-5] [INFO] [1796113048.282202701] [costmap_filter_info_server]: 
+[costmap_filter_info_server-5] 	costmap_filter_info_server lifecycle node launched. 
+[costmap_filter_info_server-5] 	Waiting on external lifecycle transitions to activate
+[costmap_filter_info_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796113048.462124982] [filter_mask_server]: Configuring
+[map_server-4] [INFO] [1796113048.462207965] [map_io]: Loading yaml file: /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.yaml
+[map_server-4] [INFO] [1796113048.462531697] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796113048.462538292] [map_io]: origin[0]: -0.5
+[map_server-4] [INFO] [1796113048.462541415] [map_io]: origin[1]: -0.5
+[map_server-4] [INFO] [1796113048.462545587] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796113048.462548272] [map_io]: free_thresh: 0
+[map_server-4] [INFO] [1796113048.462551136] [map_io]: occupied_thresh: 1
+[map_server-4] [INFO] [1796113048.462555127] [map_io]: mode: scale
+[map_server-4] [INFO] [1796113048.462558780] [map_io]: negate: 0
+[map_server-4] [INFO] [1796113048.462703389] [map_io]: Loading image_file: /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.pgm
+[map_server-4] [INFO] [1796113048.465060191] [map_io]: Read map /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.pgm: 413 X 219 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1796113048.473376613] [lifecycle_manager_keepout]: Configuring costmap_filter_info_server
+[costmap_filter_info_server-5] [INFO] [1796113048.473843293] [costmap_filter_info_server]: Configuring
+[lifecycle_manager-6] [INFO] [1796113048.481645414] [lifecycle_manager_keepout]: Activating filter_mask_server
+[map_server-4] [INFO] [1796113048.481979437] [filter_mask_server]: Activating
+[map_server-4] [INFO] [1796113048.482162182] [filter_mask_server]: Creating bond (filter_mask_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796113048.587486477] [lifecycle_manager_keepout]: Server filter_mask_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796113048.587578477] [lifecycle_manager_keepout]: Activating costmap_filter_info_server
+[costmap_filter_info_server-5] [INFO] [1796113048.588087211] [costmap_filter_info_server]: Activating
+[costmap_filter_info_server-5] [INFO] [1796113048.588235301] [costmap_filter_info_server]: Creating bond (costmap_filter_info_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796113048.694854000] [lifecycle_manager_keepout]: Server costmap_filter_info_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796113048.694922474] [lifecycle_manager_keepout]: Managed nodes are active
+[lifecycle_manager-6] [INFO] [1796113048.694934917] [lifecycle_manager_keepout]: Creating bond timer...
+[INFO] [controller_server-7]: process started with pid [451242]
+[INFO] [smoother_server-8]: process started with pid [451243]
+[INFO] [planner_server-9]: process started with pid [451244]
+[INFO] [route_server-10]: process started with pid [451245]
+[INFO] [behavior_server-11]: process started with pid [451246]
+[INFO] [bt_navigator-12]: process started with pid [451247]
+[INFO] [waypoint_follower-13]: process started with pid [451248]
+[INFO] [velocity_smoother-14]: process started with pid [451249]
+[INFO] [collision_monitor-15]: process started with pid [451250]
+[INFO] [opennav_docking-16]: process started with pid [451251]
+[INFO] [lifecycle_manager-17]: process started with pid [451252]
+[lifecycle_manager-17] [INFO] [1796113049.349955803] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-17] [INFO] [1796113049.354499881] [lifecycle_manager_navigation]: Creating and initializing lifecycle service clients
+[route_server-10] [INFO] [1796113049.362046685] [route_server]: 
+[route_server-10] 	route_server lifecycle node launched. 
+[route_server-10] 	Waiting on external lifecycle transitions to activate
+[route_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-16] [INFO] [1796113049.362683632] [docking_server]: 
+[opennav_docking-16] 	docking_server lifecycle node launched. 
+[opennav_docking-16] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-16] [INFO] [1796113049.362741464] [docking_server]: Creating docking_server
+[waypoint_follower-13] [INFO] [1796113049.364759196] [waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796113049.365101333] [waypoint_follower]: Creating
+[bt_navigator-12] [INFO] [1796113049.366802327] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-14] [INFO] [1796113049.367078164] [velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796113049.368216124] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796113049.368716496] [bt_navigator]: Creating
+[smoother_server-8] [INFO] [1796113049.369309110] [smoother_server]: Creating smoother server
+[controller_server-7] [INFO] [1796113049.373298718] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796113049.374919708] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-11] [INFO] [1796113049.375504797] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796113049.376448896] [planner_server]: Creating
+[controller_server-7] [INFO] [1796113049.377445901] [controller_server]: Creating controller server
+[planner_server-9] [INFO] [1796113049.383221063] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796113049.383497363] [global_costmap.global_costmap]: Creating Costmap
+[collision_monitor-15] [INFO] [1796113049.384630320] [collision_monitor]: 
+[collision_monitor-15] 	collision_monitor lifecycle node launched. 
+[collision_monitor-15] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796113049.385027328] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796113049.385292731] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-17] [INFO] [1796113049.499295371] [lifecycle_manager_navigation]: Starting managed nodes bringup...
+[lifecycle_manager-17] [INFO] [1796113049.499347892] [lifecycle_manager_navigation]: Configuring controller_server
+[controller_server-7] [INFO] [1796113049.702170543] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796113049.702222248] [controller_server]: getting progress checker plugins..
+[controller_server-7] [INFO] [1796113049.702460849] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796113049.702557689] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796113049.702603945] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796113049.713502965] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-7] [INFO] [1796113049.717269102] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[controller_server-7] [INFO] [1796113049.718753393] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-7] [INFO] [1796113049.718770342] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-7] [INFO] [1796113049.719015348] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796113049.725345299] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1796113049.725358509] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796113049.725614751] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796113049.725619351] [local_costmap.local_costmap]: Using costmap filter "keepout_filter"
+[controller_server-7] [INFO] [1796113049.727629841] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter"
+[controller_server-7] [INFO] [1796113049.738437003] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796113049.738645890] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-7] [INFO] [1796113049.739100314] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796113049.739479353] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796113049.740941614] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-7] [INFO] [1796113049.742430193] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-7] [INFO] [1796113049.743967191] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-7] [INFO] [1796113049.743990585] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-7] [INFO] [1796113049.744578415] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-7] [INFO] [1796113049.744597685] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-7] [INFO] [1796113049.744839080] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796113049.744851731] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-7] [INFO] [1796113049.745134977] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-7] [INFO] [1796113049.745149236] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-7] [INFO] [1796113049.745620981] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-7] [INFO] [1796113049.745636441] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-7] [INFO] [1796113049.745973583] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-7] [INFO] [1796113049.746403155] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-7] [INFO] [1796113049.746441290] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-7] [INFO] [1796113049.746691821] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796113049.746704241] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-7] [INFO] [1796113049.748787835] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796113049.751691666] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796113049.751705783] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-17] [INFO] [1796113049.768195963] [lifecycle_manager_navigation]: Configuring smoother_server
+[smoother_server-8] [INFO] [1796113049.768569808] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796113049.788139768] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796113049.788596851] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-17] [INFO] [1796113049.793261564] [lifecycle_manager_navigation]: Configuring planner_server
+[planner_server-9] [INFO] [1796113049.793454481] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796113049.793487385] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796113049.798342707] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796113049.800790147] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796113049.802142500] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796113049.802162024] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796113049.802612790] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796113049.805149124] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796113049.805178921] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796113049.805939874] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796113049.805958941] [global_costmap.global_costmap]: Using costmap filter "keepout_filter"
+[planner_server-9] [INFO] [1796113049.809236043] [global_costmap.global_costmap]: Initialized costmap filter "keepout_filter"
+[planner_server-9] [INFO] [1796113049.860637607] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 413 X 219 at 0.050000 m/pix
+[planner_server-9] [INFO] [1796113049.860877981] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-9] [INFO] [1796113049.860906463] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796113049.861371390] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-17] [INFO] [1796113049.878370045] [lifecycle_manager_navigation]: Configuring route_server
+[route_server-10] [INFO] [1796113049.878649022] [route_server]: Configuring
+[route_server-10] [INFO] [1796113049.903639521] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-10] [INFO] [1796113049.903666789] [route_server]: Configuring geojson graph file loader
+[route_server-10] [INFO] [1796113049.903673176] [route_server]: No graph file provided to load yet.
+[route_server-10] [INFO] [1796113049.905376758] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-10] [INFO] [1796113049.905395585] [route_server]: Configuring distance scorer.
+[route_server-10] [INFO] [1796113049.905544453] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-10] [INFO] [1796113049.905552798] [route_server]: Configuring adjust edges scorer.
+[route_server-10] [INFO] [1796113049.908134848] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-10] [INFO] [1796113049.908153788] [route_server]: Configuring Adjust speed limit operation.
+[route_server-10] [INFO] [1796113049.908910025] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-10] [INFO] [1796113049.908925156] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-17] [INFO] [1796113049.911240403] [lifecycle_manager_navigation]: Configuring behavior_server
+[behavior_server-11] [INFO] [1796113049.911564140] [behavior_server]: Configuring
+[behavior_server-11] [INFO] [1796113049.914495535] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-11] [INFO] [1796113049.915195045] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-11] [INFO] [1796113049.915797693] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-11] [INFO] [1796113049.916451653] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-11] [INFO] [1796113049.917968467] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-11] [INFO] [1796113049.924158797] [behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1796113049.929628441] [behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1796113049.952611222] [behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1796113049.960850896] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1796113049.973580080] [behavior_server]: Configuring wait
+[lifecycle_manager-17] [INFO] [1796113049.978175397] [lifecycle_manager_navigation]: Configuring velocity_smoother
+[velocity_smoother-14] [INFO] [1796113049.978398901] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-17] [INFO] [1796113049.981349586] [lifecycle_manager_navigation]: Configuring collision_monitor
+[collision_monitor-15] [INFO] [1796113049.981578243] [collision_monitor]: Configuring
+[collision_monitor-15] [INFO] [1796113049.985493895] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-15] [INFO] [1796113049.986868110] [collision_monitor]: [depth]: Creating PointCloud
+[collision_monitor-15] [INFO] [1796113049.987763796] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-15] [INFO] [1796113049.987775419] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[collision_monitor-15] [INFO] [1796113049.990086530] [collision_monitor]: [SlowZone]: Creating Polygon
+[collision_monitor-15] [INFO] [1796113049.990105496] [collision_monitor]: [SlowZone]: Creating Circle
+[collision_monitor-15] [INFO] [1796113049.991051418] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-15] [INFO] [1796113049.991115465] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-15] [INFO] [1796113049.991524571] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[lifecycle_manager-17] [INFO] [1796113050.002773071] [lifecycle_manager_navigation]: Configuring bt_navigator
+[bt_navigator-12] [INFO] [1796113050.003036863] [bt_navigator]: Configuring
+[bt_navigator-12] [INFO] [1796113050.008966152] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-12] [INFO] [1796113050.067494173] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-17] [INFO] [1796113050.081879413] [lifecycle_manager_navigation]: Configuring waypoint_follower
+[waypoint_follower-13] [INFO] [1796113050.082152239] [waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1796113050.105769428] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-17] [INFO] [1796113050.106276158] [lifecycle_manager_navigation]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796113050.106524166] [docking_server]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796113050.106581184] [docking_server]: Controller frequency set to 50.0000Hz
+[amcl-2] [INFO] [1796113050.110546782] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113048.887 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[opennav_docking-16] [INFO] [1796113050.130150355] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-16] [WARN] [1796113050.134841641] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-16] [INFO] [1796113050.134860460] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-17] [INFO] [1796113050.135785110] [lifecycle_manager_navigation]: Activating controller_server
+[controller_server-7] [INFO] [1796113050.135889447] [controller_server]: Activating
+[controller_server-7] [INFO] [1796113050.135911092] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796113050.135915689] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796113050.135939245] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796113050.636052173] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796113051.136043284] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796113051.377980779] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 413 X 219 at 0.050000 m/pix
+[controller_server-7] [INFO] [1796113051.636215875] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796113052.136045445] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113052.636041998] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113053.136025546] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113053.636037961] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113054.136012807] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[INFO] [cell_sim-18]: process started with pid [451444]
+[INFO] [plc_bridge-19]: process started with pid [451445]
+[INFO] [orchestrator-20]: process started with pid [451446]
+[cell_sim-18] 2026-12-01 02:17:34,314 INFO apex.cell_sim: apex_cell_sim serving on port 44818 (transfer mode D, x1.0)
+[plc_bridge-19] [INFO] [1796113054.549766213] [apex_plc_bridge]: profile=lab backend=sim host=127.0.0.1 writable=['Station_Heartbeat', 'Job_ID', 'Job_Request', 'Job_LineCount', 'Job_PartCodes', 'Job_PartQty', 'AGV_AtTransfer', 'Load_Request', 'Return_Request', 'Job_Cancel', 'Fault_Reset_Request', 'Job_Fault_Station']
+[controller_server-7] [INFO] [1796113054.636024291] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[plc_bridge-19] [INFO] [1796113054.654070103] [apex_plc_bridge]: connected to PLC backend
+[orchestrator-20] [WARN] [1796113054.975276586] [rcl.logging_rosout]: Publisher already registered for node name: 'apex_orchestrator'. If this is due to multiple nodes with the same name then all logs for the logger named 'apex_orchestrator' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[orchestrator-20] return_mode 'tilt' but no tilt tray connected - using the manual return
+[orchestrator-20] [INFO] [1796113055.110931832] [apex_orchestrator]: orchestrator up: site=room101, nav_backend=nav2, receipt=auto, poses=['dock', 'dock_approach', 'dock_pose', 'dropoff', 'dropoff_approach', 'station_1', 'station_1_approach', 'station_2', 'station_2_approach', 'station_3', 'station_3_approach', 'transfer', 'transfer_staging']
+[controller_server-7] [INFO] [1796113055.136043736] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796113055.190631159] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796113055.636025848] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113056.136148330] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796113056.550362077] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113055.142 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113056.636047237] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113057.136043603] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113057.636027523] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113058.136033776] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113058.636022589] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113059.136114200] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113059.636146475] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113060.136021529] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796113060.289987071] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796113060.636108059] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113061.136037822] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113061.636131446] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796113062.104722237] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113059.814 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113062.136054157] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113062.636249657] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113063.136018796] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113063.636082415] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113064.136004149] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113064.636002071] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113065.136116100] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796113065.291411496] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796113065.636136048] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796113065.757028823] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113064.061 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113066.136036082] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113066.636030279] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113067.136028288] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113067.636102738] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113068.136024791] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796113068.281105459] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113065.676 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113068.636026883] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113069.136022561] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113069.636025573] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113070.135996067] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796113070.389914102] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796113070.636008435] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113071.136010245] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796113071.416759163] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113069.608 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113071.636030275] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113072.136120796] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113072.636024342] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113073.136006665] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113073.636029287] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113074.136022467] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796113074.614163768] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113072.506 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113074.636017967] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113075.136207881] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796113075.489818133] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796113075.636067197] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113076.136103305] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113076.636038717] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113077.136044798] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796113077.180867769] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113075.379 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796113077.636051739] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796113078.136089507] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113078.636081191] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113079.136091944] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113079.636124671] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113080.136209835] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[orchestrator-20] [INFO] [1796113080.590076379] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796113080.636115178] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113081.136117818] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113081.636033444] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-2] [INFO] [1796113081.885479327] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113080.637 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113082.136018832] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113082.636031799] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113083.136019298] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113083.636029874] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113084.136112911] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113084.636108342] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113085.136085001] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113085.636115055] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[orchestrator-20] [INFO] [1796113085.689385380] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796113086.136123338] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113086.636125484] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113087.136121515] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113087.636193987] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796113088.136429282] [local_costmap.local_costmap]: start
+[controller_server-7] [INFO] [1796113088.140221760] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113088.153327319] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113088.153487811] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [INFO] [1796113088.166776926] [local_costmap.local_costmap]: KeepoutFilter: Received filter mask from /keepout_filter_mask topic.
+[controller_server-7] [WARN] [1796113088.344614255] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-7] [INFO] [1796113088.349549621] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796113088.350172305] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796113088.350208496] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113088.460908398] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796113088.460983494] [lifecycle_manager_navigation]: Activating smoother_server
+[smoother_server-8] [INFO] [1796113088.461876749] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796113088.461961206] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113088.573314385] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796113088.573441488] [lifecycle_manager_navigation]: Activating planner_server
+[planner_server-9] [INFO] [1796113088.574339836] [planner_server]: Activating
+[planner_server-9] [INFO] [1796113088.574563400] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796113088.574610953] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796113088.574916921] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796113088.577772146] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796113088.591055256] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796113088.591109622] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [INFO] [1796113088.603821454] [global_costmap.global_costmap]: KeepoutFilter: Received filter mask from /keepout_filter_mask topic.
+[planner_server-9] [INFO] [1796113089.582420784] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796113089.583696677] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113089.688459268] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796113089.688526362] [lifecycle_manager_navigation]: Activating route_server
+[route_server-10] [INFO] [1796113089.689039723] [route_server]: Activating
+[route_server-10] [INFO] [1796113089.689221262] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113089.795750785] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796113089.795797017] [lifecycle_manager_navigation]: Activating behavior_server
+[behavior_server-11] [INFO] [1796113089.796226965] [behavior_server]: Activating
+[behavior_server-11] [INFO] [1796113089.796245308] [behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1796113089.796253160] [behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1796113089.796258143] [behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1796113089.796263135] [behavior_server]: Activating assisted_teleop
+[behavior_server-11] [INFO] [1796113089.796267679] [behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1796113089.796274722] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113089.901844642] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796113089.901889647] [lifecycle_manager_navigation]: Activating velocity_smoother
+[velocity_smoother-14] [INFO] [1796113089.902372452] [velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1796113089.902414220] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113090.007752826] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-17] [INFO] [1796113090.007825984] [lifecycle_manager_navigation]: Activating collision_monitor
+[collision_monitor-15] [INFO] [1796113090.008403533] [collision_monitor]: Activating
+[collision_monitor-15] [INFO] [1796113090.008536933] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113090.119861121] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-17] [INFO] [1796113090.119958669] [lifecycle_manager_navigation]: Activating bt_navigator
+[bt_navigator-12] [INFO] [1796113090.121192066] [bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1796113090.299357504] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113090.419698313] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-17] [INFO] [1796113090.419782460] [lifecycle_manager_navigation]: Activating waypoint_follower
+[waypoint_follower-13] [INFO] [1796113090.420948308] [waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1796113090.421029651] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113090.534897075] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-17] [INFO] [1796113090.534972568] [lifecycle_manager_navigation]: Activating docking_server
+[opennav_docking-16] [INFO] [1796113090.535938523] [docking_server]: Activating docking_server
+[opennav_docking-16] [INFO] [1796113090.566130969] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796113090.681946296] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796113090.682034057] [lifecycle_manager_navigation]: Managed nodes are active
+[lifecycle_manager-17] [INFO] [1796113090.682049754] [lifecycle_manager_navigation]: Creating bond timer...
+[orchestrator-20] [INFO] [1796113090.689881706] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[orchestrator-20] [INFO] [1796113093.191749311] [apex_orchestrator]: ready; first job id 1
+[orchestrator-20] [INFO] [1796113093.193903127] [apex_orchestrator]: Navigating with 2 goals....
+[bt_navigator-12] [INFO] [1796113093.195478108] [bt_navigator]: Begin navigating from current location through 2 poses to (18.40, 2.37)
+[controller_server-7] [INFO] [1796113093.216700088] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796113093.216730158] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [WARN] [1796113093.216737252] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[collision_monitor-15] [WARN] [1796113093.314868198] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-7] [INFO] [1796113096.266872398] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113099.266848079] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113102.316851287] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113105.316845926] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113108.217010673] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113108.220012693] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113108.220057190] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113108.236737619] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113108.241688066] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113108.245177215] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113108.253686381] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113108.253735968] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113108.266778538] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113108.359654934] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 8.7444 Hz.
+[controller_server-7] [INFO] [1796113108.359710402] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113111.409804080] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113114.409797886] [controller_server]: Passing new path to controller.
+[planner_server-9] [WARN] [1796113117.421128341] [planner_server]: GridBased plugin failed to plan from (19.00, 2.31) to (18.40, 2.37): "Failed to create plan with tolerance of: 0.100000"
+[planner_server-9] [WARN] [1796113117.421187738] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796113117.426479744] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796113117.431073381] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796113117.442766387] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796113117.442824359] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [WARN] [1796113117.455150336] [global_costmap.global_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [INFO] [1796113117.609916185] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113120.659806255] [controller_server]: Passing new path to controller.
+[orchestrator-20] [INFO] [1796113123.217596821] [apex_orchestrator]: Canceling current task.
+[bt_navigator-12] [ERROR] [1796113123.246627809] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-12] [INFO] [1796113123.246916486] [bt_navigator]: [navigate_through_poses] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-12] [INFO] [1796113123.247167451] [bt_navigator]: Goal canceled
+[controller_server-7] [INFO] [1796113123.259805240] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-7] [INFO] [1796113123.259850943] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-7] [INFO] [1796113123.260392045] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796113132.826657255] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113132.506 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113132.830751010] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113132.506 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113136.999047292] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113136.692 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113136.999456917] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113136.692 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113141.061405081] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113140.757 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113141.061647944] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113140.757 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113149.700440668] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113149.380 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113149.700482413] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113149.380 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113167.737314449] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113167.434 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113167.737971434] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113167.434 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-2] [INFO] [1796113168.135430844] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1796113168.135528158] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796113168.135475 but the latest data is at time 1796113167.526008, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1796113168.135547882] [amcl]: Setting pose (1796113168.135548): 18.870 2.320 3.077
+[planner_server-9] [INFO] [1796113172.434735922] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113171.880 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113172.955604276] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113172.465 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113187.320085168] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113186.655 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113189.339203904] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113188.897 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113190.010513507] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113189.666 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113191.850889623] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113191.496 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113312.434005592] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113312.130 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113312.434268694] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113312.130 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-2] [WARN] [1796113312.439881827] [amcl]: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[amcl-2] [INFO] [1796113313.133467912] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113312.130 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113315.482757566] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113314.033 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113315.507736448] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113314.904 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113318.173542464] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113316.467 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113318.175319268] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113316.467 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113320.922667845] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113320.441 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113320.922941676] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113320.441 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113419.161231915] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113418.606 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113419.161428979] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113418.606 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113421.944632884] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113421.625 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113421.944673451] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113421.625 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-12] [INFO] [1796113515.987776139] [bt_navigator]: Begin navigating from current location (18.87, 2.32) to (11.45, 2.26)
+[controller_server-7] [INFO] [1796113516.009774351] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113517.060121176] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113518.060035588] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113519.110030403] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113520.110024715] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113521.160049823] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113522.160058372] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113523.210026512] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113524.210042048] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113525.260061113] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113526.310069226] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113527.310098053] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113528.360048574] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113529.360017984] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113530.360023970] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113531.010134258] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113531.010962928] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113531.010984787] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113531.028469910] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113531.034790819] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113531.038782779] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113531.046964381] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113531.047043064] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113531.060040694] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113531.146535391] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 9.2934 Hz.
+[controller_server-7] [INFO] [1796113531.396733960] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113532.446685275] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113533.446712023] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113534.496680576] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113535.546672704] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113536.546672755] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113537.596680477] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113538.596673825] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113539.646795229] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113540.696704935] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113541.696673014] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113542.746720200] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113543.746713295] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113544.796698982] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113545.796779125] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113546.146922714] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113546.147630184] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113546.147650412] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113546.158849024] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113546.163269274] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796113546.166013615] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796113546.170517594] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113546.175118046] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113546.175171393] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [INFO] [1796113546.182254311] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796113546.182315670] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113546.187750063] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[planner_server-9] [WARN] [1796113546.194357904] [global_costmap.global_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [INFO] [1796113546.599186605] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113547.649483581] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113548.649449451] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113549.699547634] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113550.699409001] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113551.749430990] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113552.749466329] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113553.799414067] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113554.799562704] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113555.849613533] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113556.849406312] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113557.899414854] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113558.949523526] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113559.949511661] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113560.999513108] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113561.599511434] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113561.600635419] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113561.600662654] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113561.618666491] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113561.624442940] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113561.627657190] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113561.636118393] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113561.636138915] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113561.647876844] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113561.749142981] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 8.2387 Hz.
+[controller_server-7] [INFO] [1796113561.999301563] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113563.049390732] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113564.049414003] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113565.099304120] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113565.167525912] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113564.965395 but the latest data is at time 1796113564.918995, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113565.303492342] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113564.983 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113565.303883608] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113564.983 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113565.382561110] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113565.180532 but the latest data is at time 1796113564.918995, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113565.585559689] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113564.982903 but the latest data is at time 1796113564.918995, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113565.788761703] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113565.585847 but the latest data is at time 1796113565.527901, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113565.991550803] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113565.788984 but the latest data is at time 1796113565.783092, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [WARN] [1796113565.991776311] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.008872 seconds. Ignoring the source.
+[controller_server-7] [INFO] [1796113566.099399965] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113566.326476448] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113566.124036 but the latest data is at time 1796113566.022877, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113566.549446745] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113566.347124 but the latest data is at time 1796113566.182780, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113566.954420176] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113566.752234 but the latest data is at time 1796113566.728859, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113567.149299666] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113567.156549974] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113566.954608 but the latest data is at time 1796113566.936028, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113567.359013310] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113567.156829 but the latest data is at time 1796113567.078866, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113567.561330296] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113567.359329 but the latest data is at time 1796113567.078866, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113567.764485479] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113567.561617 but the latest data is at time 1796113567.223127, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113567.967977870] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113567.764676 but the latest data is at time 1796113567.270955, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113568.149289253] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113568.171005369] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113567.968452 but the latest data is at time 1796113567.270955, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113568.373756972] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113568.171278 but the latest data is at time 1796113567.270955, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113568.406113934] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113567.353 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113568.408174333] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113567.353 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113568.576802443] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113567.658990 but the latest data is at time 1796113567.270955, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113568.779572379] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113568.577152 but the latest data is at time 1796113568.423035, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113568.982352282] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113568.780210 but the latest data is at time 1796113568.423035, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113569.185126996] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113568.983019 but the latest data is at time 1796113568.423035, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113569.199290007] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113569.569780668] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113569.367474 but the latest data is at time 1796113569.335988, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113570.199307483] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113571.249400543] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113572.249386168] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113573.299422230] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113574.349405303] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113575.349430135] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113576.399275921] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113576.749582579] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113576.752098725] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113576.752163692] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113576.766087840] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796113576.766405776] [behavior_server]: Turning 1.57 for spin behavior.
+[collision_monitor-15] [ERROR] [1796113582.774946336] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113582.572676 but the latest data is at time 1796113582.567944, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113582.978658991] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113582.776672 but the latest data is at time 1796113582.567944, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113582.992312038] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113582.644 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113582.992415367] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113582.644 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113583.181375015] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113582.643731 but the latest data is at time 1796113582.567944, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113583.384204100] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113582.643731 but the latest data is at time 1796113582.567944, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113583.586884384] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113582.643731 but the latest data is at time 1796113582.567944, when looking up transform from frame [rplidar_link] to frame [odom]
+[amcl-2] [INFO] [1796113583.692283375] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113582.644 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113583.789786815] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113582.643731 but the latest data is at time 1796113582.567944, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [WARN] [1796113583.790279111] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.146544 seconds. Ignoring the source.
+[collision_monitor-15] [WARN] [1796113583.802739582] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.035289 seconds. Ignoring the source.
+[collision_monitor-15] [WARN] [1796113583.852845081] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.085390 seconds. Ignoring the source.
+[collision_monitor-15] [WARN] [1796113583.902648523] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.135198 seconds. Ignoring the source.
+[collision_monitor-15] [WARN] [1796113583.952768618] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.185316 seconds. Ignoring the source.
+[collision_monitor-15] [ERROR] [1796113584.204649683] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113584.002657 but the latest data is at time 1796113583.735754, when looking up transform from frame [odom] to frame [base_link]
+[behavior_server-11] [WARN] [1796113586.766647999] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796113586.766710765] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796113586.766738360] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113586.786041674] [behavior_server]: Running wait
+[controller_server-7] [INFO] [1796113591.056652139] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113590.750 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113591.056934966] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113590.750 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-11] [INFO] [1796113591.786294532] [behavior_server]: wait completed successfully
+[controller_server-7] [INFO] [1796113591.822662668] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [ERROR] [1796113592.055006517] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113591.794481 but the latest data is at time 1796113591.769836, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113592.257759014] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113592.055598 but the latest data is at time 1796113591.879854, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113592.460922298] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113592.258243 but the latest data is at time 1796113591.879854, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113592.663871249] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113592.461505 but the latest data is at time 1796113592.071896, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113592.866882445] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113592.664729 but the latest data is at time 1796113592.071896, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113592.872843244] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113593.069349911] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113592.867179 but the latest data is at time 1796113592.071896, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [WARN] [1796113593.069998435] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.016894 seconds. Ignoring the source.
+[collision_monitor-15] [ERROR] [1796113593.305415134] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113592.640502 but the latest data is at time 1796113592.071896, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113593.509615838] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113593.306027 but the latest data is at time 1796113593.129903, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113593.711824787] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113593.509941 but the latest data is at time 1796113593.129903, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [WARN] [1796113593.712103161] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.071599 seconds. Ignoring the source.
+[collision_monitor-15] [WARN] [1796113593.752789335] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.112284 seconds. Ignoring the source.
+[controller_server-7] [INFO] [1796113593.922805994] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113594.278057189] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113594.075656 but the latest data is at time 1796113594.024878, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113594.349727961] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113594.030 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113594.349870365] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113594.030 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113594.480891127] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113594.278793 but the latest data is at time 1796113594.024878, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113594.683553910] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113594.030271 but the latest data is at time 1796113594.024878, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113594.886291830] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113594.030271 but the latest data is at time 1796113594.024878, when looking up transform from frame [rplidar_link] to frame [odom]
+[controller_server-7] [INFO] [1796113594.922813362] [controller_server]: Passing new path to controller.
+[amcl-2] [INFO] [1796113595.048647055] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113594.030 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113595.088878823] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113594.030271 but the latest data is at time 1796113594.024878, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [WARN] [1796113595.089038780] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.058766 seconds. Ignoring the source.
+[collision_monitor-15] [WARN] [1796113595.102632808] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.072358 seconds. Ignoring the source.
+[collision_monitor-15] [ERROR] [1796113595.667983170] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113595.465871 but the latest data is at time 1796113595.433453, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113595.870937964] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113595.668553 but the latest data is at time 1796113595.433453, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113595.972841438] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113596.074439372] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113595.871362 but the latest data is at time 1796113595.722006, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113596.278109696] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113596.075128 but the latest data is at time 1796113595.722006, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113596.972835524] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113598.022810714] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113599.022854317] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113600.072824423] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113601.072837508] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113602.122894638] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113603.122859288] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113604.172855734] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113605.172859935] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113606.222854082] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113606.822923322] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113606.823862547] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113606.823884691] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113606.841371179] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113606.845571933] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113606.847868160] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113606.857692233] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113606.857738606] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113606.870334230] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113606.947649100] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0317 Hz.
+[controller_server-7] [INFO] [1796113607.247876547] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113608.247903498] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113609.297830996] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113610.297792928] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113611.025550604] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113610.823438 but the latest data is at time 1796113610.776879, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113611.061771233] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113610.758 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113611.062089900] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113610.758 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113611.228236155] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113611.025869 but the latest data is at time 1796113610.825769, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113611.347781431] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113611.430475718] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113611.228501 but the latest data is at time 1796113610.968632, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113611.632712320] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113611.430835 but the latest data is at time 1796113611.416771, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113611.834993879] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113611.633052 but the latest data is at time 1796113611.625950, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113612.037269078] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113611.835228 but the latest data is at time 1796113611.818321, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113612.239961046] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113612.037681 but the latest data is at time 1796113611.929929, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113612.347776918] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113612.442481293] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113612.240423 but the latest data is at time 1796113611.929929, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113613.020245789] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113612.817944 but the latest data is at time 1796113612.777902, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113613.397793773] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113614.397776951] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113615.447792617] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113616.447916719] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113617.497807057] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113618.497801224] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113619.547761611] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113620.547771793] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113621.111088002] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113620.908875 but the latest data is at time 1796113620.873884, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113621.132947460] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113620.829 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113621.133530190] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113620.829 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113621.314843811] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113621.112768 but the latest data is at time 1796113620.873884, when looking up transform from frame [odom] to frame [base_link]
+[collision_monitor-15] [ERROR] [1796113621.517277811] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113620.964611 but the latest data is at time 1796113620.873884, when looking up transform from frame [rplidar_link] to frame [odom]
+[controller_server-7] [INFO] [1796113621.597768489] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113621.719801595] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113620.964611 but the latest data is at time 1796113620.873884, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113621.922918490] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113620.964611 but the latest data is at time 1796113620.873884, when looking up transform from frame [rplidar_link] to frame [odom]
+[controller_server-7] [ERROR] [1796113621.947890208] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113621.949583266] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113621.949624010] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113621.969337512] [behavior_server]: Running backup
+[behavior_server-11] [WARN] [1796113621.969923785] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-11] [WARN] [1796113621.969964839] [behavior_server]: backup failed
+[behavior_server-11] [WARN] [1796113621.969990441] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[amcl-2] [INFO] [1796113621.978124522] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796113620.965 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796113621.988579813] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113621.991400920] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796113621.993905122] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796113621.997099925] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113622.002778330] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113622.002847180] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [INFO] [1796113622.008274034] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796113622.008318693] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [WARN] [1796113622.015918376] [global_costmap.global_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113622.016049803] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[collision_monitor-15] [ERROR] [1796113622.125272750] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113620.964611 but the latest data is at time 1796113620.873884, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [WARN] [1796113622.125718892] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.038930 seconds. Ignoring the source.
+[collision_monitor-15] [ERROR] [1796113622.355559811] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113622.152828 but the latest data is at time 1796113622.072965, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113622.609222786] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113623.659532539] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113624.659481945] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113625.709462683] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113626.759524087] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113627.100417236] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113626.898076 but the latest data is at time 1796113626.826159, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113627.190953223] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113626.863 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796113627.191859670] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796113626.863 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[collision_monitor-15] [ERROR] [1796113627.303459143] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113626.863300 but the latest data is at time 1796113626.826159, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113627.506456748] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113626.863300 but the latest data is at time 1796113626.826159, when looking up transform from frame [rplidar_link] to frame [odom]
+[collision_monitor-15] [ERROR] [1796113627.709028219] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113626.863300 but the latest data is at time 1796113626.826159, when looking up transform from frame [rplidar_link] to frame [odom]
+[controller_server-7] [INFO] [1796113627.759452499] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [ERROR] [1796113627.911327175] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1796113627.709241 but the latest data is at time 1796113627.529900, when looking up transform from frame [odom] to frame [base_link]
+[controller_server-7] [INFO] [1796113628.759526040] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113629.809474127] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113630.859578507] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113631.859497929] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113632.909473674] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113633.909476651] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113634.959497961] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113636.009471339] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113637.009454975] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113637.609546867] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113637.610203483] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113637.610227329] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113637.628645927] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113637.630844614] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113637.634250232] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113637.641944029] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113637.641973031] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113637.653734168] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113637.754933998] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 8.2917 Hz.
+[controller_server-7] [INFO] [1796113638.055082027] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113639.055182803] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113640.105146804] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113641.105073130] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113642.155162811] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113643.155090023] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113644.205064866] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113645.205090440] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113646.255210389] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113647.255133497] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113648.305063839] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113649.305154958] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113650.355249466] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113651.355090468] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113652.405157817] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113652.755257017] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113652.756109892] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113652.756141680] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113652.769265949] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796113652.769403379] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-11] [WARN] [1796113662.769598750] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796113662.769642292] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796113662.769652396] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113662.789009845] [behavior_server]: Running wait
+[behavior_server-11] [INFO] [1796113667.789296923] [behavior_server]: wait completed successfully
+[controller_server-7] [INFO] [1796113667.829800009] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113668.880096270] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113669.880098185] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113670.930105681] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113671.930072507] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113672.980109900] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113673.980163809] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113675.030112115] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113676.030093279] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113677.080103875] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113678.080177687] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113679.130163009] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113680.130189489] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113681.180079996] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113682.180195373] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113682.830230188] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113682.831209272] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113682.831244546] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113682.848728596] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113682.851181134] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113682.853144044] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113682.862742421] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113682.862802209] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113682.876005762] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113682.951524967] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.1762 Hz.
+[controller_server-7] [INFO] [1796113683.201656565] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113684.251670216] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113685.251667052] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113686.301739563] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113687.301658715] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113688.351779828] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113689.351671218] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113690.401647297] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113691.401648000] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113692.451681538] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113693.451671455] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113694.501665323] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113695.501638484] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113696.551803988] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113697.551675233] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113697.951693420] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113697.952120504] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113697.952139807] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113697.968627321] [behavior_server]: Running backup
+[behavior_server-11] [WARN] [1796113697.968778230] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-11] [WARN] [1796113697.968787206] [behavior_server]: backup failed
+[behavior_server-11] [WARN] [1796113697.968790949] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113697.988517365] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113697.990358354] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796113697.991298066] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796113697.992792096] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796113698.001462705] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796113698.001486293] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [INFO] [1796113698.001521722] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113698.001547347] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113698.012507676] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[planner_server-9] [WARN] [1796113698.012529543] [global_costmap.global_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [INFO] [1796113698.588935959] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113699.639119636] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113700.689093577] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113701.689096177] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113702.739089083] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113703.739079302] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113704.789120316] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113705.789083234] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113706.839084458] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113707.839103742] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113708.889091850] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113709.889085982] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113710.939089840] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113711.939068569] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113712.989078622] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113713.589317328] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113713.590140786] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113713.590164453] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113713.609059930] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113713.614736060] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113713.617910811] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113713.626435578] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113713.626483213] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113713.638799803] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113713.748883995] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.6432 Hz.
+[controller_server-7] [INFO] [1796113713.999102212] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113715.049021130] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113716.049033299] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113717.099125125] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113718.099142688] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113719.149113736] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113720.149137935] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113721.199145611] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113722.199050898] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113723.249051001] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113724.249087536] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113725.299017639] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113726.299019825] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113727.349181019] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113728.349020328] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113728.749217020] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113728.750627963] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113728.750657393] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113728.769301917] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796113728.769454539] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-11] [WARN] [1796113738.769668679] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796113738.769737292] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796113738.769759407] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796113738.788940455] [behavior_server]: Running wait
+[behavior_server-11] [INFO] [1796113743.789119974] [behavior_server]: wait completed successfully
+[controller_server-7] [INFO] [1796113743.829857027] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113744.880237452] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113745.880130521] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113746.930231829] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113747.980226799] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113748.980161231] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113749.980234348] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113751.030226715] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113752.030229375] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113753.080163763] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113754.080125616] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113755.130143294] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113756.130255280] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113757.180218860] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113758.180216290] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113758.830301004] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113758.831020009] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113758.831030499] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796113758.849031094] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796113758.850835526] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796113758.852171194] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796113758.861605241] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796113758.861629623] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796113758.872952874] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796113758.948590833] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.3776 Hz.
+[controller_server-7] [INFO] [1796113759.248809223] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113760.248805929] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113761.298763898] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113762.298785661] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113763.348809358] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113764.348795254] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113765.398722509] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113766.398784013] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113767.448803681] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113768.448849876] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113769.498712789] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113770.498695967] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113771.548714051] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113772.548807787] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796113773.598716395] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796113773.948820423] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796113773.950096014] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796113773.950119529] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-12] [WARN] [1796113773.978402534] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-12] [ERROR] [1796113773.978858253] [bt_navigator]: Goal failed

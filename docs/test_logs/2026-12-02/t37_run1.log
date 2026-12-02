@@ -1,0 +1,44 @@
+12:58:57 goal accepted -> (17.00, 2.26, 0 deg)
+  t=  3.0s  at (10.90, 2.08)  remaining 6.14 m  recoveries 0  /cmd_vel msgs 58 (moving 58)  gap ahead 80 cm side 106 cm
+  t=  6.0s  at (11.01, 2.12)  remaining 6.03 m  recoveries 0  /cmd_vel msgs 118 (moving 118)  gap ahead 94 cm side 75 cm
+  t=  9.0s  at (11.76, 2.04)  remaining 5.31 m  recoveries 0  /cmd_vel msgs 178 (moving 178)  gap ahead 110 cm side 85 cm
+  t= 12.0s  at (12.50, 2.07)  remaining 4.56 m  recoveries 0  /cmd_vel msgs 238 (moving 238)  gap ahead 109 cm side 88 cm
+  t= 15.0s  at (13.27, 2.12)  remaining 4.01 m  recoveries 0  /cmd_vel msgs 298 (moving 298)  gap ahead 106 cm side 91 cm
+  t= 18.0s  at (13.99, 2.37)  remaining 3.23 m  recoveries 0  /cmd_vel msgs 358 (moving 358)  gap ahead 56 cm side 54 cm
+  [12:59:17] Collision Monitor: LIMIT SlowZone  (gap ahead 40 cm, side 39 cm)
+  t= 21.0s  at (14.56, 2.54)  remaining 2.65 m  recoveries 0  /cmd_vel msgs 418 (moving 418)  gap ahead 25 cm side 31 cm
+  [12:59:18] Collision Monitor: STOP StopZone  (gap ahead 23 cm, side 31 cm)
+  >>> STOPPED by the Collision Monitor: lidar gap body -> nearest point ahead = 20.7 cm (tape-measure it now; pass >= 20 cm)
+  [12:59:21] Collision Monitor: normal   (gap ahead 21 cm, side 30 cm)
+  [12:59:21] Collision Monitor: STOP StopZone  (gap ahead 21 cm, side 30 cm)
+  t= 24.0s  at (14.58, 2.59)  remaining 2.68 m  recoveries 0  /cmd_vel msgs 461 (moving 419)  gap ahead 21 cm side 30 cm
+  [12:59:21] Collision Monitor: normal   (gap ahead 21 cm, side 30 cm)
+  [12:59:22] Collision Monitor: STOP StopZone  (gap ahead 20 cm, side 30 cm)
+  [12:59:22] Collision Monitor: normal   (gap ahead 20 cm, side 30 cm)
+  [12:59:23] Collision Monitor: STOP StopZone  (gap ahead 19 cm, side 29 cm)
+  >>> STOPPED by the Collision Monitor: lidar gap body -> nearest point ahead = 19.0 cm (tape-measure it now; pass >= 20 cm)
+  t= 27.0s  at (14.58, 2.63)  remaining 2.58 m  recoveries 0  /cmd_vel msgs 522 (moving 448)  gap ahead 19 cm side 30 cm
+  [12:59:26] Collision Monitor: normal   (gap ahead 19 cm, side 30 cm)
+  t= 30.0s  at (14.59, 2.63)  remaining 2.69 m  recoveries 0  /cmd_vel msgs 573 (moving 484)  gap ahead 19 cm side 29 cm
+  [12:59:29] Collision Monitor: STOP StopZone  (gap ahead 15 cm, side 20 cm)
+  [12:59:29] Collision Monitor: normal   (gap ahead 15 cm, side 20 cm)
+  t= 33.1s  at (14.66, 2.70)  remaining 19.31 m  recoveries 0  /cmd_vel msgs 633 (moving 543)  gap ahead 14 cm side 31 cm
+  [12:59:32] Collision Monitor: LIMIT SlowZone  (gap ahead 14 cm, side 35 cm)
+  [12:59:32] Collision Monitor: STOP StopZone  (gap ahead 14 cm, side 35 cm)
+  [12:59:32] Collision Monitor: normal   (gap ahead 14 cm, side 41 cm)
+  t= 36.1s  at (14.63, 2.84)  remaining 19.36 m  recoveries 3  /cmd_vel msgs 693 (moving 572)  gap ahead 13 cm side 44 cm
+  [12:59:35] Collision Monitor: LIMIT SlowZone  (gap ahead 13 cm, side 45 cm)
+  [12:59:35] Collision Monitor: normal   (gap ahead 14 cm, side 40 cm)
+  t= 39.1s  at (14.63, 2.83)  remaining 0.00 m  recoveries 6  /cmd_vel msgs 728 (moving 583)  gap ahead 13 cm side 33 cm
+  t= 42.1s  at (14.63, 2.83)  remaining 0.00 m  recoveries 6  /cmd_vel msgs 728 (moving 583)  gap ahead 13 cm side 33 cm
+  t= 45.1s  at (14.63, 2.83)  remaining 0.00 m  recoveries 11  /cmd_vel msgs 728 (moving 583)  gap ahead 13 cm side 34 cm
+  [12:59:43] Collision Monitor: LIMIT SlowZone  (gap ahead 13 cm, side 34 cm)
+  [12:59:43] Collision Monitor: normal   (gap ahead 13 cm, side 33 cm)
+  t= 48.1s  at (14.63, 2.83)  remaining 0.00 m  recoveries 13  /cmd_vel msgs 752 (moving 590)  gap ahead 13 cm side 30 cm
+  t= 51.1s  at (14.63, 2.83)  remaining 0.00 m  recoveries 14  /cmd_vel msgs 752 (moving 590)  gap ahead 13 cm side 30 cm
+  [12:59:51] Collision Monitor: LIMIT SlowZone  (gap ahead 13 cm, side 30 cm)
+  [12:59:51] Collision Monitor: normal   (gap ahead 13 cm, side 29 cm)
+  t= 54.1s  at (14.63, 2.83)  remaining 0.00 m  recoveries 20  /cmd_vel msgs 768 (moving 601)  gap ahead 13 cm side 30 cm
+  t= 57.1s  at (14.63, 2.88)  remaining 0.00 m  recoveries 20  /cmd_vel msgs 778 (moving 601)  gap ahead 13 cm side 30 cm
+stop gaps measured by the lidar (cm): 20.7, 19.0
+12:59:57 result: ABORTED after 59.3 s; /cmd_vel msgs 778 (moving 601)

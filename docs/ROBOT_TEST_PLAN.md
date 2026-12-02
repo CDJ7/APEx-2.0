@@ -302,7 +302,8 @@ Same set-up as §5.1. Robot service restarted (up 29 h), Create 3 clock resynced
 battery 98 % on the dock. **Every terminal and RViz with the DDS profile** (§0.2). Launch logs
 `~/apex_bags/launch_1219b.log` (§3) and `launch_1325.log` (§4); bags `~/apex_bags/test_1219` (§3 up to 3.7 run 1),
 `test_1305` (3.7 run 2, section 4), `test_1335` (end); per-goal output `~/apex_bags/t35_*.log`, `t36_*`, `t37_*`,
-`tol_run*.log`, localisation `t37_run2_fit.log`, `t4_fit.log` - all on the laptop, not in git.
+`tol_run*.log`, localisation `t37_run2_fit.log`, `t4_fit.log` - the text logs are in git under
+[`docs/test_logs/`](test_logs/README.md) (both runs); the bags stay on the laptop.
 
 **Nav2 heartbeat resets (the reason §5.1 stopped): gone.** With RViz started with the DDS profile, ~20 new ROS
 nodes were started against the running Nav2 over 2.5 h (`scan_check`, `relocalise`, `send_goal`, probes, the station

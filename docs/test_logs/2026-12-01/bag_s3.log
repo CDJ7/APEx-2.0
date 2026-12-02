@@ -1,0 +1,29 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796115924.050213674] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796115924.050221933] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796115924.055163246] [rosbag2_recorder]: Starting recording to 'test_s3_0305'
+[INFO] [1796115924.056188165] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796115924.056209951] [rosbag2_recorder]: Recording...
+[INFO] [1796115924.056230691] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796115924.889447005] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796115924.895386407] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796115924.897272400] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796115924.924086316] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[WARN] [1796115924.952212196] [ROSBAG2_TRANSPORT]: Topic '/apex/job_events' has unknown type 'apex_interfaces/msg/JobEvent' . Only topics with known type are supported. Reason: 'package 'apex_interfaces' not found, searching: [/opt/ros/jazzy]
+[WARN] [1796115924.952306259] [ROSBAG2_TRANSPORT]: Topic '/apex/job_status' has unknown type 'apex_interfaces/msg/JobStatus' . Only topics with known type are supported. Reason: 'package 'apex_interfaces' not found
+[INFO] [1796115925.274204076] [rosbag2_recorder]: Subscribed to topic '/amcl_pose'
+[INFO] [1796115925.276839540] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1796115925.287954579] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796115925.290641204] [rosbag2_recorder]: Subscribed to topic '/collision_monitor/slow_zone'
+[INFO] [1796115925.295520827] [rosbag2_recorder]: Subscribed to topic '/collision_monitor_state'
+[INFO] [1796115925.296440121] [rosbag2_recorder]: Subscribed to topic '/collision_monitor/stop_zone'
+[INFO] [1796115925.908950890] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796115926.035921932] [rosbag2_recorder]: Subscribed to topic '/battery_state'
+[INFO] [1796115926.049840459] [rosbag2_recorder]: Subscribed to topic '/dock_status'
+[INFO] [1796115926.055699369] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796125749.769922322] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796125749.770271988] [rosbag2_recorder]: Pausing recording.
+[INFO] [1796125749.770315539] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796125749.778241894] [rosbag2_recorder]: Recording stopped
+[WARN] [1796125749.778269864] [rosbag2_recorder]: Number of messages lost on the transport layer: 196
+[INFO] [1796125760.371574347] [rosbag2_recorder]: Event publisher thread: Exited

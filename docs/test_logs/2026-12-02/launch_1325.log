@@ -1,0 +1,1002 @@
+[INFO] [launch]: All log files can be found below /home/linux1/.ros/log/2026-12-02-13-23-18-815682-linux1-Precision-7680-2652125
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: DDS profile from the environment: /home/linux1/APEx-2.0/ros2_ws/src/apex_bringup/config/fastdds_lab_laptop.xml
+[INFO] [map_server-1]: process started with pid [2652129]
+[INFO] [amcl-2]: process started with pid [2652130]
+[INFO] [lifecycle_manager-3]: process started with pid [2652131]
+[lifecycle_manager-3] [INFO] [1796239398.991193876] [lifecycle_manager_localization]: Creating
+[map_server-1] [INFO] [1796239398.993118313] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796239398.993168728] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1796239398.993425902] [lifecycle_manager_localization]: Creating and initializing lifecycle service clients
+[lifecycle_manager-3] [INFO] [1796239399.005631328] [lifecycle_manager_localization]: Starting managed nodes bringup...
+[lifecycle_manager-3] [INFO] [1796239399.005668854] [lifecycle_manager_localization]: Configuring map_server
+[map_server-1] [INFO] [1796239399.005956204] [map_server]: Configuring
+[map_server-1] [INFO] [1796239399.005991329] [map_io]: Loading yaml file: /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.yaml
+[map_server-1] [INFO] [1796239399.006157105] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796239399.006161205] [map_io]: origin[0]: -0.5
+[map_server-1] [INFO] [1796239399.006163222] [map_io]: origin[1]: -0.5
+[map_server-1] [INFO] [1796239399.006166079] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796239399.006168060] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1796239399.006169898] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796239399.006172258] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796239399.006174406] [map_io]: negate: 0
+[map_server-1] [INFO] [1796239399.006281926] [map_io]: Loading image_file: /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.pgm
+[amcl-2] [INFO] [1796239399.006535953] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1796239399.006930100] [amcl]: Creating
+[map_server-1] [INFO] [1796239399.007390422] [map_io]: Read map /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.pgm: 413 X 219 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1796239399.011187876] [lifecycle_manager_localization]: Configuring amcl
+[amcl-2] [INFO] [1796239399.513930840] [amcl]: Configuring
+[amcl-2] [INFO] [1796239399.514098022] [amcl]: initTransforms
+[amcl-2] [INFO] [1796239399.528612697] [amcl]: initPubSub
+[amcl-2] [INFO] [1796239399.538338713] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1796239399.541511657] [lifecycle_manager_localization]: Activating map_server
+[map_server-1] [INFO] [1796239399.541773038] [map_server]: Activating
+[map_server-1] [INFO] [1796239399.541959960] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1796239399.542159969] [amcl]: Received a 413 X 219 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1796239399.645022257] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1796239399.645274943] [lifecycle_manager_localization]: Activating amcl
+[amcl-2] [INFO] [1796239399.645859278] [amcl]: Activating
+[amcl-2] [INFO] [1796239399.645958903] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796239399.646124064] [amcl]: Setting pose (1796239399.646124): 19.000 2.310 -0.094
+[amcl-2] [INFO] [1796239399.647885507] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1796239399.754926724] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1796239399.755019560] [lifecycle_manager_localization]: Managed nodes are active
+[lifecycle_manager-3] [INFO] [1796239399.755036507] [lifecycle_manager_localization]: Creating bond timer...
+[amcl-2] [INFO] [1796239401.008785848] [amcl]: createLaserObject
+[amcl-2] [INFO] [1796239401.368017050] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796239400.312 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [map_server-4]: process started with pid [2652190]
+[INFO] [costmap_filter_info_server-5]: process started with pid [2652191]
+[INFO] [lifecycle_manager-6]: process started with pid [2652192]
+[costmap_filter_info_server-5] [INFO] [1796239403.006586154] [costmap_filter_info_server]: This is costmap filter info publisher
+[map_server-4] [INFO] [1796239403.014342941] [filter_mask_server]: 
+[map_server-4] 	filter_mask_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796239403.014444747] [filter_mask_server]: Creating
+[lifecycle_manager-6] [INFO] [1796239403.020399280] [lifecycle_manager_keepout]: Creating
+[costmap_filter_info_server-5] [INFO] [1796239403.021066606] [costmap_filter_info_server]: 
+[costmap_filter_info_server-5] 	costmap_filter_info_server lifecycle node launched. 
+[costmap_filter_info_server-5] 	Waiting on external lifecycle transitions to activate
+[costmap_filter_info_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796239403.022897339] [lifecycle_manager_keepout]: Creating and initializing lifecycle service clients
+[lifecycle_manager-6] [INFO] [1796239403.130974857] [lifecycle_manager_keepout]: Starting managed nodes bringup...
+[lifecycle_manager-6] [INFO] [1796239403.131087655] [lifecycle_manager_keepout]: Configuring filter_mask_server
+[map_server-4] [INFO] [1796239403.132557425] [filter_mask_server]: Configuring
+[map_server-4] [INFO] [1796239403.132702993] [map_io]: Loading yaml file: /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.yaml
+[map_server-4] [INFO] [1796239403.133309538] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796239403.133332841] [map_io]: origin[0]: -0.5
+[map_server-4] [INFO] [1796239403.133345212] [map_io]: origin[1]: -0.5
+[map_server-4] [INFO] [1796239403.133358637] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796239403.133368966] [map_io]: free_thresh: 0
+[map_server-4] [INFO] [1796239403.133379942] [map_io]: occupied_thresh: 1
+[map_server-4] [INFO] [1796239403.133393638] [map_io]: mode: scale
+[map_server-4] [INFO] [1796239403.133405208] [map_io]: negate: 0
+[map_server-4] [INFO] [1796239403.133704080] [map_io]: Loading image_file: /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.pgm
+[map_server-4] [INFO] [1796239403.137650118] [map_io]: Read map /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.pgm: 413 X 219 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1796239403.154461718] [lifecycle_manager_keepout]: Configuring costmap_filter_info_server
+[costmap_filter_info_server-5] [INFO] [1796239403.164126251] [costmap_filter_info_server]: Configuring
+[lifecycle_manager-6] [INFO] [1796239403.174305382] [lifecycle_manager_keepout]: Activating filter_mask_server
+[map_server-4] [INFO] [1796239403.174436799] [filter_mask_server]: Activating
+[map_server-4] [INFO] [1796239403.174549117] [filter_mask_server]: Creating bond (filter_mask_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796239403.528475585] [lifecycle_manager_keepout]: Server filter_mask_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796239403.528554033] [lifecycle_manager_keepout]: Activating costmap_filter_info_server
+[costmap_filter_info_server-5] [INFO] [1796239403.528959659] [costmap_filter_info_server]: Activating
+[costmap_filter_info_server-5] [INFO] [1796239403.529096690] [costmap_filter_info_server]: Creating bond (costmap_filter_info_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796239403.636458618] [lifecycle_manager_keepout]: Server costmap_filter_info_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796239403.636511875] [lifecycle_manager_keepout]: Managed nodes are active
+[lifecycle_manager-6] [INFO] [1796239403.636524367] [lifecycle_manager_keepout]: Creating bond timer...
+[INFO] [controller_server-7]: process started with pid [2652244]
+[INFO] [smoother_server-8]: process started with pid [2652245]
+[INFO] [planner_server-9]: process started with pid [2652246]
+[INFO] [route_server-10]: process started with pid [2652247]
+[INFO] [behavior_server-11]: process started with pid [2652248]
+[INFO] [bt_navigator-12]: process started with pid [2652249]
+[INFO] [waypoint_follower-13]: process started with pid [2652250]
+[INFO] [velocity_smoother-14]: process started with pid [2652251]
+[INFO] [collision_monitor-15]: process started with pid [2652252]
+[INFO] [opennav_docking-16]: process started with pid [2652253]
+[INFO] [lifecycle_manager-17]: process started with pid [2652254]
+[lifecycle_manager-17] [INFO] [1796239404.096240641] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-17] [INFO] [1796239404.099229571] [lifecycle_manager_navigation]: Creating and initializing lifecycle service clients
+[opennav_docking-16] [INFO] [1796239404.113342080] [docking_server]: 
+[opennav_docking-16] 	docking_server lifecycle node launched. 
+[opennav_docking-16] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-16] [INFO] [1796239404.113480945] [docking_server]: Creating docking_server
+[waypoint_follower-13] [INFO] [1796239404.120429660] [waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796239404.121149894] [waypoint_follower]: Creating
+[velocity_smoother-14] [INFO] [1796239404.121581300] [velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[route_server-10] [INFO] [1796239404.124924527] [route_server]: 
+[route_server-10] 	route_server lifecycle node launched. 
+[route_server-10] 	Waiting on external lifecycle transitions to activate
+[route_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796239404.125676627] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796239404.126778004] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-11] [INFO] [1796239404.128062825] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796239404.128263434] [controller_server]: Creating controller server
+[planner_server-9] [INFO] [1796239404.128651262] [planner_server]: Creating
+[collision_monitor-15] [INFO] [1796239404.128988137] [collision_monitor]: 
+[collision_monitor-15] 	collision_monitor lifecycle node launched. 
+[collision_monitor-15] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796239404.131859627] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796239404.132578044] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796239404.133150224] [bt_navigator]: Creating
+[smoother_server-8] [INFO] [1796239404.133649760] [smoother_server]: Creating smoother server
+[controller_server-7] [INFO] [1796239404.135118820] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796239404.135450526] [local_costmap.local_costmap]: Creating Costmap
+[planner_server-9] [INFO] [1796239404.137340912] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796239404.137603505] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-17] [INFO] [1796239404.339723834] [lifecycle_manager_navigation]: Starting managed nodes bringup...
+[lifecycle_manager-17] [INFO] [1796239404.339832861] [lifecycle_manager_navigation]: Configuring controller_server
+[controller_server-7] [INFO] [1796239404.449784667] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796239404.449919892] [controller_server]: getting progress checker plugins..
+[controller_server-7] [INFO] [1796239404.450244799] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796239404.450493545] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796239404.450571840] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796239404.466422880] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-7] [INFO] [1796239404.471857436] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[controller_server-7] [INFO] [1796239404.475192718] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-7] [INFO] [1796239404.475233100] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-7] [INFO] [1796239404.476162615] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796239404.487039010] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1796239404.487056195] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796239404.487367774] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796239404.487375567] [local_costmap.local_costmap]: Using costmap filter "keepout_filter"
+[controller_server-7] [INFO] [1796239404.489631778] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter"
+[controller_server-7] [INFO] [1796239404.511411250] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 413 X 219 at 0.050000 m/pix
+[controller_server-7] [INFO] [1796239404.511416385] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796239404.511655157] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-7] [INFO] [1796239404.512050502] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796239404.512376071] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796239404.513487165] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-7] [INFO] [1796239404.514723755] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-7] [INFO] [1796239404.516283536] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-7] [INFO] [1796239404.516320023] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-7] [INFO] [1796239404.517412292] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-7] [INFO] [1796239404.517435432] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-7] [INFO] [1796239404.517858178] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796239404.517868982] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-7] [INFO] [1796239404.518384628] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.150000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-7] [INFO] [1796239404.518397002] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-7] [INFO] [1796239404.519303232] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-7] [INFO] [1796239404.519322678] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-7] [INFO] [1796239404.519921065] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-7] [INFO] [1796239404.520206800] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-7] [INFO] [1796239404.520212212] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-7] [INFO] [1796239404.520382073] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796239404.520385762] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-7] [INFO] [1796239404.522654512] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796239404.525285892] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796239404.525299191] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-17] [INFO] [1796239404.542296839] [lifecycle_manager_navigation]: Configuring smoother_server
+[smoother_server-8] [INFO] [1796239404.542527624] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796239404.551433261] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796239404.551838663] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-17] [INFO] [1796239404.556196165] [lifecycle_manager_navigation]: Configuring planner_server
+[planner_server-9] [INFO] [1796239404.556402238] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796239404.556442479] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796239404.561705838] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796239404.564690655] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796239404.566058471] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796239404.566072499] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796239404.566407237] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796239404.568861534] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796239404.568876204] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796239404.569235419] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796239404.569242169] [global_costmap.global_costmap]: Using costmap filter "keepout_filter"
+[planner_server-9] [INFO] [1796239404.572088612] [global_costmap.global_costmap]: Initialized costmap filter "keepout_filter"
+[planner_server-9] [INFO] [1796239404.590130467] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 413 X 219 at 0.050000 m/pix
+[planner_server-9] [INFO] [1796239404.590316635] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-9] [INFO] [1796239404.590338556] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796239404.590691230] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-17] [INFO] [1796239404.599175051] [lifecycle_manager_navigation]: Configuring route_server
+[route_server-10] [INFO] [1796239404.599500282] [route_server]: Configuring
+[route_server-10] [INFO] [1796239404.620810037] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-10] [INFO] [1796239404.620838576] [route_server]: Configuring geojson graph file loader
+[route_server-10] [INFO] [1796239404.620845426] [route_server]: No graph file provided to load yet.
+[route_server-10] [INFO] [1796239404.622557760] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-10] [INFO] [1796239404.622575974] [route_server]: Configuring distance scorer.
+[route_server-10] [INFO] [1796239404.622737876] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-10] [INFO] [1796239404.622743901] [route_server]: Configuring adjust edges scorer.
+[route_server-10] [INFO] [1796239404.625015276] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-10] [INFO] [1796239404.625031320] [route_server]: Configuring Adjust speed limit operation.
+[route_server-10] [INFO] [1796239404.625621700] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-10] [INFO] [1796239404.625634683] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-17] [INFO] [1796239404.627595760] [lifecycle_manager_navigation]: Configuring behavior_server
+[behavior_server-11] [INFO] [1796239404.627803729] [behavior_server]: Configuring
+[behavior_server-11] [INFO] [1796239404.631521389] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-11] [INFO] [1796239404.632364279] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-11] [INFO] [1796239404.632981738] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-11] [INFO] [1796239404.633593372] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-11] [INFO] [1796239404.634858592] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-11] [INFO] [1796239404.640543815] [behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1796239404.645102718] [behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1796239404.648932901] [behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1796239404.651763931] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1796239404.655623269] [behavior_server]: Configuring wait
+[lifecycle_manager-17] [INFO] [1796239404.658706092] [lifecycle_manager_navigation]: Configuring velocity_smoother
+[velocity_smoother-14] [INFO] [1796239404.658925274] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-17] [INFO] [1796239404.662747542] [lifecycle_manager_navigation]: Configuring collision_monitor
+[collision_monitor-15] [INFO] [1796239404.662978359] [collision_monitor]: Configuring
+[collision_monitor-15] [INFO] [1796239404.667100023] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-15] [INFO] [1796239404.668574351] [collision_monitor]: [depth]: Creating PointCloud
+[collision_monitor-15] [INFO] [1796239404.669950305] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-15] [INFO] [1796239404.669971926] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[collision_monitor-15] [INFO] [1796239404.672438134] [collision_monitor]: [SlowZone]: Creating Polygon
+[collision_monitor-15] [INFO] [1796239404.672454290] [collision_monitor]: [SlowZone]: Creating Circle
+[collision_monitor-15] [INFO] [1796239404.674189395] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-15] [INFO] [1796239404.674286860] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-15] [INFO] [1796239404.674902887] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[lifecycle_manager-17] [INFO] [1796239404.683362229] [lifecycle_manager_navigation]: Configuring bt_navigator
+[bt_navigator-12] [INFO] [1796239404.683590243] [bt_navigator]: Configuring
+[bt_navigator-12] [INFO] [1796239404.688015146] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-12] [INFO] [1796239404.757338694] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-17] [INFO] [1796239404.780707675] [lifecycle_manager_navigation]: Configuring waypoint_follower
+[waypoint_follower-13] [INFO] [1796239404.780962100] [waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1796239404.797442447] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-17] [INFO] [1796239404.797921460] [lifecycle_manager_navigation]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796239404.798076062] [docking_server]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796239404.798102244] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-16] [INFO] [1796239404.818894313] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-16] [WARN] [1796239404.823008000] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-16] [INFO] [1796239404.823042276] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-17] [INFO] [1796239404.824720160] [lifecycle_manager_navigation]: Activating controller_server
+[controller_server-7] [INFO] [1796239404.824938525] [controller_server]: Activating
+[controller_server-7] [INFO] [1796239404.824963415] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796239404.824967761] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796239404.824992729] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239405.325081602] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239405.825073210] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239406.325069096] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239406.825063483] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239407.325046536] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239407.825097345] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239408.325036710] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239408.825066678] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[INFO] [cell_sim-18]: process started with pid [2652470]
+[INFO] [plc_bridge-19]: process started with pid [2652471]
+[INFO] [orchestrator-20]: process started with pid [2652472]
+[cell_sim-18] 2026-12-02 13:23:29,066 INFO apex.cell_sim: apex_cell_sim serving on port 44818 (transfer mode D, x1.0)
+[plc_bridge-19] [INFO] [1796239409.317692662] [apex_plc_bridge]: profile=lab backend=sim host=127.0.0.1 writable=['Station_Heartbeat', 'Job_ID', 'Job_Request', 'Job_LineCount', 'Job_PartCodes', 'Job_PartQty', 'AGV_AtTransfer', 'Load_Request', 'Return_Request', 'Job_Cancel', 'Fault_Reset_Request', 'Job_Fault_Station']
+[controller_server-7] [INFO] [1796239409.325061753] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[plc_bridge-19] [INFO] [1796239409.421860056] [apex_plc_bridge]: connected to PLC backend
+[controller_server-7] [INFO] [1796239409.825086710] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [WARN] [1796239409.894816788] [rcl.logging_rosout]: Publisher already registered for node name: 'apex_orchestrator'. If this is due to multiple nodes with the same name then all logs for the logger named 'apex_orchestrator' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[orchestrator-20] return_mode 'tilt' but no tilt tray connected - using the manual return
+[orchestrator-20] [INFO] [1796239410.248636296] [apex_orchestrator]: orchestrator up: site=room101, nav_backend=nav2, receipt=auto, poses=['dock', 'dock_approach', 'dock_pose', 'dropoff', 'dropoff_approach', 'station_1', 'station_1_approach', 'station_2', 'station_2_approach', 'station_3', 'station_3_approach', 'transfer', 'transfer_staging']
+[orchestrator-20] [INFO] [1796239410.305579143] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796239410.325071121] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239410.825061952] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239411.325075344] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239411.825062968] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239412.325056831] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239412.825074109] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239413.325080047] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239413.825066915] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239414.325069714] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239414.825079408] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239415.325088216] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796239415.406207247] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796239415.825078888] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239416.325065841] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239416.825060786] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239417.325064620] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239417.825052690] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239418.325062699] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239418.825070659] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796239419.325057684] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239419.825079249] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239420.325123809] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[orchestrator-20] [INFO] [1796239420.505145739] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796239420.825069077] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239421.325056543] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239421.825061819] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239422.325049228] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239422.825069887] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239423.325063641] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239423.825192813] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239424.325072047] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796239424.825274988] [local_costmap.local_costmap]: start
+[controller_server-7] [INFO] [1796239424.826988929] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796239424.838949873] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796239424.838996428] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [INFO] [1796239424.852146479] [local_costmap.local_costmap]: KeepoutFilter: Received filter mask from /keepout_filter_mask topic.
+[controller_server-7] [WARN] [1796239425.029456985] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-7] [INFO] [1796239425.032145125] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796239425.032519927] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796239425.032544444] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239425.143291758] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796239425.143352113] [lifecycle_manager_navigation]: Activating smoother_server
+[smoother_server-8] [INFO] [1796239425.144062736] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796239425.144134225] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239425.255405832] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796239425.255491461] [lifecycle_manager_navigation]: Activating planner_server
+[planner_server-9] [INFO] [1796239425.256584586] [planner_server]: Activating
+[planner_server-9] [INFO] [1796239425.256708938] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796239425.256740874] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796239425.257103577] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796239425.260765500] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796239425.273465927] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796239425.273510155] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [INFO] [1796239425.285817833] [global_costmap.global_costmap]: KeepoutFilter: Received filter mask from /keepout_filter_mask topic.
+[orchestrator-20] [INFO] [1796239425.506397779] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[planner_server-9] [INFO] [1796239426.315195747] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796239426.320669044] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239426.433386118] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796239426.433453111] [lifecycle_manager_navigation]: Activating route_server
+[route_server-10] [INFO] [1796239426.434423020] [route_server]: Activating
+[route_server-10] [INFO] [1796239426.434741865] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239426.544134776] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796239426.544239440] [lifecycle_manager_navigation]: Activating behavior_server
+[behavior_server-11] [INFO] [1796239426.545516125] [behavior_server]: Activating
+[behavior_server-11] [INFO] [1796239426.545610133] [behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1796239426.545649769] [behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1796239426.545682461] [behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1796239426.545714626] [behavior_server]: Activating assisted_teleop
+[behavior_server-11] [INFO] [1796239426.545745429] [behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1796239426.545789163] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239426.663294746] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796239426.663374766] [lifecycle_manager_navigation]: Activating velocity_smoother
+[velocity_smoother-14] [INFO] [1796239426.664267594] [velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1796239426.664417075] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239426.778605846] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-17] [INFO] [1796239426.778674056] [lifecycle_manager_navigation]: Activating collision_monitor
+[collision_monitor-15] [INFO] [1796239426.779542280] [collision_monitor]: Activating
+[collision_monitor-15] [INFO] [1796239426.779771905] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239426.891860590] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-17] [INFO] [1796239426.891934377] [lifecycle_manager_navigation]: Activating bt_navigator
+[bt_navigator-12] [INFO] [1796239426.892758358] [bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1796239427.091146342] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239427.197944685] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-17] [INFO] [1796239427.198023086] [lifecycle_manager_navigation]: Activating waypoint_follower
+[waypoint_follower-13] [INFO] [1796239427.198978143] [waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1796239427.199075984] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239427.316475923] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-17] [INFO] [1796239427.316561275] [lifecycle_manager_navigation]: Activating docking_server
+[opennav_docking-16] [INFO] [1796239427.317641616] [docking_server]: Activating docking_server
+[opennav_docking-16] [INFO] [1796239427.335113604] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796239427.441512806] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796239427.441592714] [lifecycle_manager_navigation]: Managed nodes are active
+[lifecycle_manager-17] [INFO] [1796239427.441611844] [lifecycle_manager_navigation]: Creating bond timer...
+[orchestrator-20] [INFO] [1796239430.608657445] [apex_orchestrator]: ready; first job id 1
+[controller_server-7] [INFO] [1796239434.894919005] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239434.589 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239434.898114579] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239434.589 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239438.051324464] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239437.746 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239439.108503111] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239438.802 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239440.937274534] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239440.632 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239441.994664895] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239441.688 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239450.251331593] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239449.943 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239450.251353219] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239449.943 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239457.450332345] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239457.127 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239457.450370922] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239457.127 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239498.343325317] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239498.039 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239498.345160847] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239498.039 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239520.712296621] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239520.393 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239520.719323875] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239520.393 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[cell_sim-18] 2026-12-02 13:25:49,215 INFO apex.cell_sim: job 1 requested: 1 units [10]
+[amcl-2] Reallocing temp weights 2000 - 60
+[orchestrator-20] [INFO] [1796239555.512970024] [apex_orchestrator]: Navigating with 4 goals....
+[bt_navigator-12] [INFO] [1796239555.515150799] [bt_navigator]: Begin navigating from current location through 4 poses to (17.80, 3.30)
+[controller_server-7] [INFO] [1796239555.537837211] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796239555.537991854] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [WARN] [1796239555.538038471] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[collision_monitor-15] [INFO] [1796239555.665041836] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239557.415497278] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239558.588248824] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239561.588244260] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239562.615465305] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239562.965305088] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239564.638219388] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239564.638351818] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239564.639578831] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239564.675568533] [bt_navigator]: Goal succeeded
+[orchestrator-20] [INFO] [1796239564.709194406] [apex_orchestrator]: Navigating to goal: 17.8 3.3...
+[bt_navigator-12] [INFO] [1796239564.710164839] [bt_navigator]: Begin navigating from current location (17.90, 3.33) to (17.80, 3.30)
+[controller_server-7] [INFO] [1796239564.731140821] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796239564.731232349] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239564.732113589] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239564.760640219] [bt_navigator]: Goal succeeded
+[controller_server-7] [INFO] [1796239569.176976905] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239568.870 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239569.178207541] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239568.870 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239571.970315004] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239571.633 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239571.970957867] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239571.633 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[cell_sim-18] 2026-12-02 13:26:13,051 INFO apex.cell_sim: job 1 loaded: 1 parts counted
+[orchestrator-20] [INFO] [1796239573.215771285] [apex_orchestrator]: Navigating with 6 goals....
+[bt_navigator-12] [INFO] [1796239573.217168161] [bt_navigator]: Begin navigating from current location through 6 poses to (13.34, 6.25)
+[controller_server-7] [INFO] [1796239573.238872180] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [INFO] [1796239573.515247590] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239576.289104905] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239579.289119034] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239582.339082260] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239583.765268906] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239585.339106253] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239588.389106314] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239591.389088428] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239594.439113484] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239597.439079863] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239600.489129472] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239603.489096607] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239606.539113350] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239609.589105702] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239610.489143971] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239610.490070397] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239610.517541713] [bt_navigator]: Goal succeeded
+[orchestrator-20] [INFO] [1796239625.713798536] [apex_orchestrator]: Navigating with 7 goals....
+[bt_navigator-12] [INFO] [1796239625.715207278] [bt_navigator]: Begin navigating from current location through 7 poses to (18.40, 2.37)
+[controller_server-7] [INFO] [1796239625.736631602] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-9] [INFO] [1796239627.258896280] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239626.952 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239627.259067323] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239626.952 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239628.786896848] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239631.836835484] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239634.836972399] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239637.886925935] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239640.886870000] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239643.936842077] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796239645.625736814] [local_costmap.local_costmap]: Sensor origin at (-2.21, 3.31 -0.15) is out of map bounds (-3.66, 1.80, 0.00) to (-0.69, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [WARN] [1796239645.825625655] [local_costmap.local_costmap]: Sensor origin at (-2.18, 3.31 -0.15) is out of map bounds (-3.60, 1.80, 0.00) to (-0.63, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [WARN] [1796239646.025637841] [local_costmap.local_costmap]: Sensor origin at (-2.11, 3.30 -0.15) is out of map bounds (-3.60, 1.80, 0.00) to (-0.63, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [WARN] [1796239646.225655013] [local_costmap.local_costmap]: Sensor origin at (-2.07, 3.30 -0.15) is out of map bounds (-3.54, 1.80, 0.00) to (-0.57, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [WARN] [1796239646.425641709] [local_costmap.local_costmap]: Sensor origin at (-2.00, 3.29 -0.15) is out of map bounds (-3.48, 1.80, 0.00) to (-0.51, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [WARN] [1796239646.625707041] [local_costmap.local_costmap]: Sensor origin at (-1.97, 3.29 -0.15) is out of map bounds (-3.42, 1.80, 0.00) to (-0.45, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [WARN] [1796239646.825670856] [local_costmap.local_costmap]: Sensor origin at (-1.90, 3.29 -0.15) is out of map bounds (-3.36, 1.80, 0.00) to (-0.39, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [INFO] [1796239646.986872664] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796239647.025664453] [local_costmap.local_costmap]: Sensor origin at (-1.87, 3.29 -0.16) is out of map bounds (-3.30, 1.80, 0.00) to (-0.33, 4.77, 0.78). The costmap cannot raytrace for it.
+[controller_server-7] [INFO] [1796239649.986877352] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239653.036877611] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239653.665312875] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239656.036848645] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239659.086862932] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239661.365126450] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239662.086868620] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239665.136863938] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239668.136848384] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239668.986923655] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239668.987575718] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239669.015653993] [bt_navigator]: Goal succeeded
+[controller_server-7] [INFO] [1796239696.759464725] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239695.996 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239697.938338657] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239697.295 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239701.146145495] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239700.841 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239701.147639349] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239700.841 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[cell_sim-18] 2026-12-02 13:29:07,150 INFO apex.cell_sim: job 2 requested: 1 units [10]
+[orchestrator-20] [INFO] [1796239753.411435100] [apex_orchestrator]: Navigating with 4 goals....
+[bt_navigator-12] [INFO] [1796239753.412509927] [bt_navigator]: Begin navigating from current location through 4 poses to (17.80, 3.30)
+[controller_server-7] [INFO] [1796239753.433826664] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [INFO] [1796239753.615360635] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239755.514939481] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239756.484113850] [controller_server]: Passing new path to controller.
+[planner_server-9] [INFO] [1796239758.182439348] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239757.856 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239758.182499327] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239757.856 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796239759.533962387] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239760.765168351] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239761.615010874] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239762.533940702] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239764.084143507] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239764.085018689] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239764.113042628] [bt_navigator]: Goal succeeded
+[orchestrator-20] [INFO] [1796239764.214951827] [apex_orchestrator]: Navigating to goal: 17.8 3.3...
+[bt_navigator-12] [INFO] [1796239764.215859861] [bt_navigator]: Begin navigating from current location (17.93, 3.36) to (17.80, 3.30)
+[controller_server-7] [INFO] [1796239764.236961533] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796239764.237132937] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239764.237903499] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239764.266180934] [bt_navigator]: Goal succeeded
+[cell_sim-18] 2026-12-02 13:29:32,440 INFO apex.cell_sim: job 2 loaded: 1 parts counted
+[orchestrator-20] [INFO] [1796239772.613132793] [apex_orchestrator]: Navigating with 8 goals....
+[bt_navigator-12] [INFO] [1796239772.614259737] [bt_navigator]: Begin navigating from current location through 8 poses to (8.68, 1.30)
+[controller_server-7] [INFO] [1796239772.635508779] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [INFO] [1796239774.965142583] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239775.065171541] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796239775.115103561] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239775.685776277] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239775.915336181] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796239776.065073454] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239777.214963949] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796239777.364976781] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239777.564945505] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796239777.864647227] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239778.065221333] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796239778.165310169] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239778.735759145] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239779.315167800] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239781.735664464] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239784.785705476] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239787.785691218] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239790.835696587] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239792.015036305] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239793.835698485] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239796.885762387] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239799.064827691] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239799.885688183] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239802.935721722] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239805.935788618] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239808.985772627] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239809.414937907] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239811.985809930] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239815.035692376] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239815.164778704] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239818.085773040] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239821.085763935] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239824.135692527] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239826.635753491] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239826.637154528] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239826.664738208] [bt_navigator]: Goal succeeded
+[controller_server-7] [INFO] [1796239836.894025454] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239836.565 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796239836.894358830] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796239836.565 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[orchestrator-20] [INFO] [1796239841.814960410] [apex_orchestrator]: Navigating with 7 goals....
+[bt_navigator-12] [INFO] [1796239841.816253755] [bt_navigator]: Begin navigating from current location through 7 poses to (18.40, 2.37)
+[controller_server-7] [INFO] [1796239841.837528273] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796239844.887865130] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239847.937860786] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239850.937790430] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239853.987854164] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239856.987770226] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239860.037781618] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239863.087860504] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239866.087855357] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239869.137779492] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239872.137784475] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239874.015206638] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239875.187890220] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239878.237892981] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239881.237784282] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239881.465266733] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239884.287825713] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239887.287855842] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239890.337789340] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239893.337876056] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239896.387803616] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239899.015205858] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239899.065350548] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239899.387885813] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239899.565421825] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239899.715208222] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796239899.864855875] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239900.015213607] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796239900.115644225] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239900.315283229] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239902.437868403] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239905.437784732] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239906.587931427] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239906.588571774] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239906.616661715] [bt_navigator]: Goal succeeded
+[cell_sim-18] 2026-12-02 13:32:34,513 INFO apex.cell_sim: job 3 requested: 1 units [10]
+[orchestrator-20] [INFO] [1796239960.812806686] [apex_orchestrator]: Navigating with 4 goals....
+[bt_navigator-12] [INFO] [1796239960.814203093] [bt_navigator]: Begin navigating from current location through 4 poses to (17.80, 3.30)
+[controller_server-7] [INFO] [1796239960.835368415] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [INFO] [1796239961.015355432] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239962.914695805] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239963.885535916] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239966.885548264] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239969.615302469] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796239969.864954874] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239969.935547323] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239970.985611617] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239970.986753410] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239971.013610942] [bt_navigator]: Goal succeeded
+[orchestrator-20] [INFO] [1796239971.112567642] [apex_orchestrator]: Navigating to goal: 17.8 3.3...
+[bt_navigator-12] [INFO] [1796239971.113835219] [bt_navigator]: Begin navigating from current location (17.85, 3.34) to (17.80, 3.30)
+[controller_server-7] [INFO] [1796239971.134961771] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796239971.135119946] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796239971.136570792] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796239971.164176698] [bt_navigator]: Goal succeeded
+[cell_sim-18] 2026-12-02 13:32:59,451 INFO apex.cell_sim: job 3 loaded: 1 parts counted
+[orchestrator-20] [INFO] [1796239979.612440366] [apex_orchestrator]: Navigating with 5 goals....
+[bt_navigator-12] [INFO] [1796239979.613673591] [bt_navigator]: Begin navigating from current location through 5 poses to (18.55, 6.95)
+[controller_server-7] [INFO] [1796239979.635083198] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [INFO] [1796239979.964863594] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796239982.685348817] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239985.685296217] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239986.714796193] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-7] [INFO] [1796239988.735265855] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796239988.814843939] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796239991.735290577] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239994.785266341] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796239997.785392761] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240000.835264143] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240001.064736352] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [ERROR] [1796240001.235446285] [controller_server]: Failed to make progress
+[controller_server-7] [INFO] [1796240001.236650105] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796240001.236685545] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796240001.254343015] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796240001.259318766] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796240001.263698582] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [INFO] [1796240001.265089141] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796240001.271018593] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796240001.271069875] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [WARN] [1796240001.283658596] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[controller_server-7] [WARN] [1796240001.441433067] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.6313 Hz.
+[collision_monitor-15] [INFO] [1796240002.214827732] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796240003.841534403] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240003.864965392] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240004.115009324] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-15] [INFO] [1796240004.665095282] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240005.064992859] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-15] [INFO] [1796240005.665149399] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240005.715027432] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-15] [INFO] [1796240005.815130306] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240006.065005266] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-15] [INFO] [1796240006.165299476] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240006.364859543] [collision_monitor]: Robot to stop due to StopZone polygon
+[planner_server-9] [WARN] [1796240006.850545765] [planner_server]: GridBased plugin failed to plan from (17.34, 4.82) to (17.80, 5.50): "Failed to create plan with tolerance of: 0.100000"
+[planner_server-9] [WARN] [1796240006.850628532] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796240006.854814138] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796240006.859663287] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796240006.871538239] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796240006.871576319] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [WARN] [1796240006.883427116] [global_costmap.global_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[planner_server-9] [WARN] [1796240007.276413763] [planner_server]: GridBased plugin failed to plan from (17.34, 4.82) to (17.80, 5.50): "Failed to create plan with tolerance of: 0.100000"
+[planner_server-9] [WARN] [1796240007.276481246] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[bt_navigator-12] [ERROR] [1796240007.315013679] [bt_navigator_navigate_through_poses_rclcpp_node]: Failed to get result for follow_path in node halt!
+[controller_server-7] [INFO] [1796240007.315623340] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796240007.320704460] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796240007.323252346] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796240007.326533452] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[controller_server-7] [INFO] [1796240007.332389243] [local_costmap.local_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[controller_server-7] [INFO] [1796240007.332429742] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [INFO] [1796240007.338194745] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796240007.338261032] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[controller_server-7] [INFO] [1796240007.341552904] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-7] [INFO] [1796240007.341607053] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-7] [INFO] [1796240007.342775905] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796240007.344048604] [local_costmap.local_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[planner_server-9] [WARN] [1796240007.350584328] [global_costmap.global_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[collision_monitor-15] [INFO] [1796240007.365233625] [collision_monitor]: Robot to continue normal operation
+[planner_server-9] [WARN] [1796240008.282538446] [planner_server]: GridBased plugin failed to plan from (17.34, 4.82) to (17.80, 5.50): "Failed to create plan with tolerance of: 0.100000"
+[planner_server-9] [WARN] [1796240008.282592869] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796240008.299143706] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796240008.304000830] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/costmap_filter_info" topic for filter info...
+[planner_server-9] [INFO] [1796240008.315989270] [global_costmap.global_costmap]: KeepoutFilter: Received filter info from /costmap_filter_info topic.
+[planner_server-9] [INFO] [1796240008.316048492] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_filter_mask" topic for filter mask...
+[planner_server-9] [WARN] [1796240008.328057067] [global_costmap.global_costmap]: KeepoutFilter: New filter mask arrived from /keepout_filter_mask topic. Updating old filter mask.
+[planner_server-9] [WARN] [1796240009.283023419] [planner_server]: GridBased plugin failed to plan from (17.34, 4.82) to (17.80, 5.50): "Failed to create plan with tolerance of: 0.100000"
+[planner_server-9] [WARN] [1796240009.283111329] [planner_server]: [compute_path_through_poses] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796240009.299812459] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796240009.300299202] [behavior_server]: Turning 1.57 for spin behavior.
+[collision_monitor-15] [INFO] [1796240009.465309190] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240012.165067823] [collision_monitor]: Robot to continue normal operation
+[behavior_server-11] [INFO] [1796240012.200627515] [behavior_server]: spin completed successfully
+[controller_server-7] [INFO] [1796240012.239559998] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796240015.290024829] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240018.015063905] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240018.115072549] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796240018.289904732] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240018.315262218] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796240021.339888653] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240021.715056946] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240021.765054464] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240022.415297298] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240022.565041176] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240022.865349911] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240022.915260356] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240023.315414645] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796240024.339807340] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240027.389898471] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240030.389897852] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240033.439794799] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240033.665045497] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240034.415252270] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240035.764534700] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-7] [INFO] [1796240036.489945214] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240039.489892755] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240040.715082444] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796240042.539902089] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240043.339888413] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796240043.340774453] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796240043.368753231] [bt_navigator]: Goal succeeded
+[orchestrator-20] [INFO] [1796240058.414871782] [apex_orchestrator]: Navigating with 7 goals....
+[bt_navigator-12] [INFO] [1796240058.416227282] [bt_navigator]: Begin navigating from current location through 7 poses to (18.40, 2.37)
+[controller_server-7] [INFO] [1796240058.438012186] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-15] [INFO] [1796240061.015188366] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240061.164832537] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240061.364884568] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240061.414785458] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796240061.488232305] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240061.714887457] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[collision_monitor-15] [INFO] [1796240061.964717305] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-15] [INFO] [1796240062.214817973] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796240064.538249539] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240067.538260586] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240069.365251322] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796240070.588359093] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240072.265418410] [collision_monitor]: Robot to limit speed due to SlowZone polygon
+[controller_server-7] [INFO] [1796240073.588275490] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240076.638233513] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240079.638248042] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240082.688245214] [controller_server]: Passing new path to controller.
+[collision_monitor-15] [INFO] [1796240083.864938340] [collision_monitor]: Robot to continue normal operation
+[controller_server-7] [INFO] [1796240085.688353909] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240088.738237048] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796240089.838341568] [controller_server]: Reached the goal!
+[controller_server-7] [INFO] [1796240089.839639271] [controller_server]: Optimizer reset
+[bt_navigator-12] [INFO] [1796240089.866682144] [bt_navigator]: Goal succeeded
+[controller_server-7] [INFO] [1796240105.104819490] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796240104.790 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796240105.105000375] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796240104.790 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796240107.615738520] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796240106.918 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796240118.335265198] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796240118.017 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796240118.335399564] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796240118.017 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796240155.613254351] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796240155.293 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796240155.613541876] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1796240155.293 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[ERROR] [orchestrator-20]: process[orchestrator-20] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [plc_bridge-19]: process[plc_bridge-19] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [cell_sim-18]: process[cell_sim-18] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [lifecycle_manager-17]: process[lifecycle_manager-17] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [opennav_docking-16]: process[opennav_docking-16] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [collision_monitor-15]: process[collision_monitor-15] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [velocity_smoother-14]: process[velocity_smoother-14] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [waypoint_follower-13]: process[waypoint_follower-13] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [bt_navigator-12]: process[bt_navigator-12] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [behavior_server-11]: process[behavior_server-11] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [route_server-10]: process[route_server-10] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [planner_server-9]: process[planner_server-9] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [smoother_server-8]: process[smoother_server-8] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [controller_server-7]: process[controller_server-7] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [lifecycle_manager-6]: process[lifecycle_manager-6] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [costmap_filter_info_server-5]: process[costmap_filter_info_server-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [map_server-4]: process[map_server-4] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [lifecycle_manager-3]: process[lifecycle_manager-3] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [amcl-2]: process[amcl-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [map_server-1]: process[map_server-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [orchestrator-20]: sending signal 'SIGTERM' to process[orchestrator-20]
+[INFO] [plc_bridge-19]: sending signal 'SIGTERM' to process[plc_bridge-19]
+[INFO] [cell_sim-18]: sending signal 'SIGTERM' to process[cell_sim-18]
+[INFO] [lifecycle_manager-17]: sending signal 'SIGTERM' to process[lifecycle_manager-17]
+[INFO] [opennav_docking-16]: sending signal 'SIGTERM' to process[opennav_docking-16]
+[ERROR] [cell_sim-18]: process has died [pid 2652470, exit code -15, cmd '/home/linux1/APEx-2.0/ros2_ws/install/apex_cell_sim/lib/apex_cell_sim/cell_sim --config /home/linux1/APEx-2.0/ros2_ws/src/apex_bringup/config/cell_sim.yaml --tags /home/linux1/APEx-2.0/ros2_ws/src/apex_bringup/config/plc_tags.yaml --ros-args -r __node:=apex_cell_sim'].
+[INFO] [collision_monitor-15]: sending signal 'SIGTERM' to process[collision_monitor-15]
+[INFO] [velocity_smoother-14]: sending signal 'SIGTERM' to process[velocity_smoother-14]
+[INFO] [waypoint_follower-13]: sending signal 'SIGTERM' to process[waypoint_follower-13]
+[INFO] [bt_navigator-12]: sending signal 'SIGTERM' to process[bt_navigator-12]
+[INFO] [behavior_server-11]: sending signal 'SIGTERM' to process[behavior_server-11]
+[INFO] [route_server-10]: sending signal 'SIGTERM' to process[route_server-10]
+[INFO] [planner_server-9]: sending signal 'SIGTERM' to process[planner_server-9]
+[INFO] [smoother_server-8]: sending signal 'SIGTERM' to process[smoother_server-8]
+[INFO] [controller_server-7]: sending signal 'SIGTERM' to process[controller_server-7]
+[INFO] [lifecycle_manager-6]: sending signal 'SIGTERM' to process[lifecycle_manager-6]
+[INFO] [costmap_filter_info_server-5]: sending signal 'SIGTERM' to process[costmap_filter_info_server-5]
+[INFO] [map_server-4]: sending signal 'SIGTERM' to process[map_server-4]
+[INFO] [lifecycle_manager-3]: sending signal 'SIGTERM' to process[lifecycle_manager-3]
+[INFO] [amcl-2]: sending signal 'SIGTERM' to process[amcl-2]
+[INFO] [map_server-1]: sending signal 'SIGTERM' to process[map_server-1]
+[orchestrator-20] Exception in thread nav2_adapter:
+[orchestrator-20] Traceback (most recent call last):
+[orchestrator-20]   File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+[orchestrator-20]     self.run()
+[orchestrator-20]   File "/usr/lib/python3.12/threading.py", line 1010, in run
+[orchestrator-20]     self._target(*self._args, **self._kwargs)
+[orchestrator-20]   File "/home/linux1/APEx-2.0/ros2_ws/build/apex_orchestrator/apex_orchestrator/nav2_adapter.py", line 228, in _run
+[orchestrator-20]     self._poll()
+[orchestrator-20]   File "/home/linux1/APEx-2.0/ros2_ws/build/apex_orchestrator/apex_orchestrator/nav2_adapter.py", line 322, in _poll
+[orchestrator-20]     rclpy.spin_once(nav, timeout_sec=0.1)      # keep pose / battery / dock status fresh
+[orchestrator-20]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+[orchestrator-20]     executor.spin_once(timeout_sec=timeout_sec)
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[orchestrator-20]     self._spin_once_impl(timeout_sec)
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[orchestrator-20]     handler, entity, node = self.wait_for_ready_callbacks(
+[orchestrator-20]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[orchestrator-20]     return next(self._cb_iter)
+[orchestrator-20]            ^^^^^^^^^^^^^^^^^^^
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[orchestrator-20]     raise ExternalShutdownException()
+[orchestrator-20] rclpy.executors.ExternalShutdownException
+[lifecycle_manager-17] [INFO] [1796240250.024341478] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-17] [INFO] [1796240250.024424551] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-17] [INFO] [1796240250.024452108] [lifecycle_manager_navigation]: Terminating bond timer...
+[opennav_docking-16] [INFO] [1796240250.025759279] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-16] [INFO] [1796240250.025817914] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[opennav_docking-16] [INFO] [1796240250.025853514] [docking_server]: Deactivating docking_server
+[collision_monitor-15] [INFO] [1796240250.027735528] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-15] [INFO] [1796240250.027802619] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-15] [INFO] [1796240250.027849688] [collision_monitor]: Deactivating
+[collision_monitor-15] [INFO] [1796240250.027869297] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[velocity_smoother-14] [INFO] [1796240250.029381433] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-14] [INFO] [1796240250.029459689] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-14] [INFO] [1796240250.029502568] [velocity_smoother]: Deactivating
+[velocity_smoother-14] [INFO] [1796240250.029524708] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796240250.031156238] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-13] [INFO] [1796240250.031241962] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-13] [INFO] [1796240250.031289411] [waypoint_follower]: Deactivating
+[waypoint_follower-13] [INFO] [1796240250.031312447] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796240250.032608314] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-12] [INFO] [1796240250.032656544] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-12] [INFO] [1796240250.032700991] [bt_navigator]: Deactivating
+[bt_navigator-12] [INFO] [1796240250.032725181] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-11] [INFO] [1796240250.034076834] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-11] [INFO] [1796240250.034117320] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-11] [INFO] [1796240250.034146716] [behavior_server]: Deactivating
+[behavior_server-11] [INFO] [1796240250.034169251] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[route_server-10] [INFO] [1796240250.036109555] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-10] [INFO] [1796240250.036159778] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-10] [INFO] [1796240250.036183979] [route_server]: Deactivating
+[route_server-10] [INFO] [1796240250.036192381] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[collision_monitor-15] [INFO] [1796240250.038181609] [collision_monitor]: Cleaning up
+[collision_monitor-15] [INFO] [1796240250.038216357] [collision_monitor]: [StopZone]: Destroying VelocityPolygon
+[collision_monitor-15] [INFO] [1796240250.038239342] [collision_monitor]: [StopZone]: Destroying Polygon
+[collision_monitor-15] [INFO] [1796240250.038251984] [collision_monitor]: [SlowZone]: Destroying Circle
+[collision_monitor-15] [INFO] [1796240250.038259930] [collision_monitor]: [SlowZone]: Destroying Polygon
+[collision_monitor-15] [INFO] [1796240250.038269592] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-15] [INFO] [1796240250.038280117] [collision_monitor]: [scan]: Destroying Scan
+[collision_monitor-15] [INFO] [1796240250.038291747] [collision_monitor]: [depth]: Destroying PointCloud
+[planner_server-9] [INFO] [1796240250.038207184] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1796240250.038257609] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1796240250.038286630] [planner_server]: Deactivating
+[planner_server-9] [INFO] [1796240250.038305605] [global_costmap.global_costmap]: Deactivating
+[velocity_smoother-14] [INFO] [1796240250.039804567] [velocity_smoother]: Cleaning up
+[velocity_smoother-14] [INFO] [1796240250.039837969] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[smoother_server-8] [INFO] [1796240250.039793397] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1796240250.039892003] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1796240250.039926212] [smoother_server]: Deactivating
+[smoother_server-8] [INFO] [1796240250.039940200] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796240250.041221174] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1796240250.041269737] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1796240250.041321738] [controller_server]: Deactivating
+[controller_server-7] [INFO] [1796240250.041351207] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796240250.041366894] [local_costmap.local_costmap]: Deactivating
+[waypoint_follower-13] [INFO] [1796240250.041585417] [waypoint_follower]: Cleaning up
+[collision_monitor-15] [INFO] [1796240250.041769670] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796240250.042535945] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1796240250.042602388] [lifecycle_manager_keepout]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_keepout)
+[lifecycle_manager-6] [INFO] [1796240250.042626992] [lifecycle_manager_keepout]: Terminating bond timer...
+[bt_navigator-12] [INFO] [1796240250.042971073] [bt_navigator]: Cleaning up
+[behavior_server-11] [INFO] [1796240250.044376062] [behavior_server]: Cleaning up
+[costmap_filter_info_server-5] [INFO] [1796240250.044791310] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[costmap_filter_info_server-5] [INFO] [1796240250.044860737] [costmap_filter_info_server]: Running Nav2 LifecycleNode rcl preshutdown (costmap_filter_info_server)
+[costmap_filter_info_server-5] [INFO] [1796240250.044892676] [costmap_filter_info_server]: Deactivating
+[costmap_filter_info_server-5] [INFO] [1796240250.044900439] [costmap_filter_info_server]: Destroying bond (costmap_filter_info_server) to lifecycle manager.
+[route_server-10] [INFO] [1796240250.046396522] [route_server]: Cleaning up
+[map_server-4] [INFO] [1796240250.047039208] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1796240250.047118388] [filter_mask_server]: Running Nav2 LifecycleNode rcl preshutdown (filter_mask_server)
+[map_server-4] [INFO] [1796240250.047166812] [filter_mask_server]: Deactivating
+[map_server-4] [INFO] [1796240250.047185565] [filter_mask_server]: Destroying bond (filter_mask_server) to lifecycle manager.
+[velocity_smoother-14] [INFO] [1796240250.048054499] [velocity_smoother]: Destroying
+[opennav_docking-16] [INFO] [1796240250.048362333] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1796240250.049179618] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-3] [INFO] [1796240250.049251439] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-3] [INFO] [1796240250.049277523] [lifecycle_manager_localization]: Terminating bond timer...
+[smoother_server-8] [INFO] [1796240250.050166021] [smoother_server]: Cleaning up
+[amcl-2] [INFO] [1796240250.051303150] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-2] [INFO] [1796240250.051392024] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-2] [INFO] [1796240250.051443785] [amcl]: Deactivating
+[amcl-2] [INFO] [1796240250.051467974] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1796240250.053607230] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1796240250.053697978] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1796240250.053754164] [map_server]: Deactivating
+[map_server-1] [INFO] [1796240250.053775603] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[costmap_filter_info_server-5] [INFO] [1796240250.055104456] [costmap_filter_info_server]: Cleaning up
+[costmap_filter_info_server-5] [INFO] [1796240250.055130739] [costmap_filter_info_server]: Destroying bond (costmap_filter_info_server) to lifecycle manager.
+[map_server-4] [INFO] [1796240250.057504668] [filter_mask_server]: Cleaning up
+[map_server-4] [INFO] [1796240250.057554514] [filter_mask_server]: Destroying bond (filter_mask_server) to lifecycle manager.
+[opennav_docking-16] [INFO] [1796240250.058651475] [docking_server]: Cleaning up docking_server
+[costmap_filter_info_server-5] [INFO] [1796240250.058729622] [costmap_filter_info_server]: Destroying
+[amcl-2] [INFO] [1796240250.061743039] [amcl]: Cleaning up
+[map_server-1] [INFO] [1796240250.064131182] [map_server]: Cleaning up
+[map_server-1] [INFO] [1796240250.064171304] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1796240250.067759124] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796240250.074115891] [lifecycle_manager_keepout]: Destroying lifecycle_manager_keepout
+[map_server-4] [INFO] [1796240250.075030384] [filter_mask_server]: Destroying
+[plc_bridge-19] Traceback (most recent call last):
+[plc_bridge-19]   File "/home/linux1/APEx-2.0/ros2_ws/install/apex_plc_bridge/lib/apex_plc_bridge/plc_bridge", line 33, in <module>
+[plc_bridge-19]     sys.exit(load_entry_point('apex-plc-bridge', 'console_scripts', 'plc_bridge')())
+[plc_bridge-19]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[plc_bridge-19]   File "/home/linux1/APEx-2.0/ros2_ws/build/apex_plc_bridge/apex_plc_bridge/bridge_node.py", line 151, in main
+[plc_bridge-19]     rclpy.spin(node)
+[plc_bridge-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[plc_bridge-19]     executor.spin_once()
+[plc_bridge-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[plc_bridge-19]     self._spin_once_impl(timeout_sec)
+[plc_bridge-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[plc_bridge-19]     handler, entity, node = self.wait_for_ready_callbacks(
+[plc_bridge-19]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[plc_bridge-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[plc_bridge-19]     return next(self._cb_iter)
+[plc_bridge-19]            ^^^^^^^^^^^^^^^^^^^
+[plc_bridge-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 765, in _wait_for_ready_callbacks
+[plc_bridge-19]     wait_set = _rclpy.WaitSet(
+[plc_bridge-19]                ^^^^^^^^^^^^^^^
+[plc_bridge-19] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[map_server-1] [INFO] [1796240250.085705161] [map_server]: Destroying
+[collision_monitor-15] [INFO] [1796240250.091498386] [collision_monitor]: Destroying
+[smoother_server-8] [INFO] [1796240250.093247477] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1796240250.093942089] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[behavior_server-11] [INFO] [1796240250.138512711] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1796240250.150451212] [smoother_server]: Destroying
+[amcl-2] [INFO] [1796240250.155389581] [amcl]: Destroying
+[waypoint_follower-13] [INFO] [1796240250.161434016] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[opennav_docking-16] [INFO] [1796240250.162493356] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796240250.162699876] [waypoint_follower]: Destroying
+[route_server-10] [INFO] [1796240250.182495025] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[opennav_docking-16] [INFO] [1796240250.210815510] [docking_server]: Destroying
+[route_server-10] [INFO] [1796240250.212823757] [route_server]: Destroying
+[ERROR] [plc_bridge-19]: process has died [pid 2652471, exit code 1, cmd '/home/linux1/APEx-2.0/ros2_ws/install/apex_plc_bridge/lib/apex_plc_bridge/plc_bridge --ros-args -r __node:=apex_plc_bridge --params-file /tmp/launch_params_3lx99woe'].
+[controller_server-7] [INFO] [1796240250.225644648] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [velocity_smoother-14]: process has finished cleanly [pid 2652251]
+[controller_server-7] [INFO] [1796240250.255923531] [controller_server]: Cleaning up
+[planner_server-9] [INFO] [1796240250.257479261] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796240250.257507641] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796240250.258875068] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796240250.259035368] [local_costmap.local_costmap]: Cleaning up
+[planner_server-9] [INFO] [1796240250.267644968] [planner_server]: Cleaning up
+[INFO] [costmap_filter_info_server-5]: process has finished cleanly [pid 2652191]
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 2652192]
+[INFO] [map_server-4]: process has finished cleanly [pid 2652190]
+[INFO] [map_server-1]: process has finished cleanly [pid 2652129]
+[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 2652131]
+[INFO] [collision_monitor-15]: process has finished cleanly [pid 2652252]
+[behavior_server-11] [INFO] [1796240250.311175915] [behavior_server]: Destroying
+[lifecycle_manager-17] [INFO] [1796240250.317734805] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[planner_server-9] [INFO] [1796240250.323652034] [global_costmap.global_costmap]: Cleaning up
+[INFO] [smoother_server-8]: process has finished cleanly [pid 2652245]
+[INFO] [amcl-2]: process has finished cleanly [pid 2652130]
+[INFO] [waypoint_follower-13]: process has finished cleanly [pid 2652250]
+[planner_server-9] [INFO] [1796240250.349241547] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796240250.349422919] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [route_server-10]: process has finished cleanly [pid 2652247]
+[INFO] [opennav_docking-16]: process has finished cleanly [pid 2652253]
+[planner_server-9] [INFO] [1796240250.426308699] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796240250.427690329] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796240250.462375007] [global_costmap.global_costmap]: Destroying
+[controller_server-7] [INFO] [1796240250.462549262] [local_costmap.local_costmap]: Destroying
+[INFO] [lifecycle_manager-17]: process has finished cleanly [pid 2652254]
+[INFO] [behavior_server-11]: process has finished cleanly [pid 2652248]
+[controller_server-7] [INFO] [1796240250.496945378] [controller_server]: Destroying
+[planner_server-9] [INFO] [1796240250.497361775] [planner_server]: Destroying
+[bt_navigator-12] [INFO] [1796240250.642183670] [bt_navigator]: Completed Cleaning up
+[bt_navigator-12] [INFO] [1796240250.642217083] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796240250.645787774] [bt_navigator]: Destroying
+[INFO] [controller_server-7]: process has finished cleanly [pid 2652244]
+[INFO] [planner_server-9]: process has finished cleanly [pid 2652246]
+[orchestrator-20] Traceback (most recent call last):
+[orchestrator-20]   File "/home/linux1/APEx-2.0/ros2_ws/install/apex_orchestrator/lib/apex_orchestrator/orchestrator", line 33, in <module>
+[orchestrator-20]     sys.exit(load_entry_point('apex-orchestrator', 'console_scripts', 'orchestrator')())
+[orchestrator-20]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[orchestrator-20]   File "/home/linux1/APEx-2.0/ros2_ws/build/apex_orchestrator/apex_orchestrator/orchestrator_node.py", line 261, in main
+[orchestrator-20]     executor.spin()
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 367, in spin
+[orchestrator-20]     self._spin_once_impl()
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[orchestrator-20]     handler, entity, node = self.wait_for_ready_callbacks(
+[orchestrator-20]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[orchestrator-20]     return next(self._cb_iter)
+[orchestrator-20]            ^^^^^^^^^^^^^^^^^^^
+[orchestrator-20]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[orchestrator-20]     raise ExternalShutdownException()
+[orchestrator-20] rclpy.executors.ExternalShutdownException
+[INFO] [bt_navigator-12]: process has finished cleanly [pid 2652249]
+[ERROR] [orchestrator-20]: process has died [pid 2652472, exit code 1, cmd '/home/linux1/APEx-2.0/ros2_ws/install/apex_orchestrator/lib/apex_orchestrator/orchestrator --ros-args -r __node:=apex_orchestrator --params-file /tmp/launch_params_9c8ympu4'].

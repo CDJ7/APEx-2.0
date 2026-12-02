@@ -1,0 +1,18 @@
+12:48:04 goal accepted -> (17.35, 2.30, 180 deg)
+  t=  3.0s  at (17.33, 2.31)  remaining 0.00 m  recoveries 0  /cmd_vel msgs 60 (moving 60)  gap ahead 142 cm side 137 cm
+  t=  6.0s  at (17.39, 2.25)  remaining 0.00 m  recoveries 0  /cmd_vel msgs 120 (moving 120)  gap ahead 163 cm side 107 cm
+12:48:11 result: SUCCEEDED after 6.7 s; /cmd_vel msgs 135 (moving 135)
+12:48:16 goal accepted -> (17.00, 2.26, 0 deg)
+  t=  3.0s  at (16.99, 2.26)  remaining 0.00 m  recoveries 0  /cmd_vel msgs 60 (moving 60)  gap ahead 115 cm side 85 cm
+  t=  6.0s  at (16.95, 2.21)  remaining 0.01 m  recoveries 0  /cmd_vel msgs 120 (moving 120)  gap ahead 146 cm side 137 cm
+12:48:23 result: SUCCEEDED after 6.7 s; /cmd_vel msgs 133 (moving 133)
+12:48:27 goal accepted -> (16.60, 2.26, 0 deg)
+  t=  3.0s  at (16.91, 2.27)  remaining 0.31 m  recoveries 0  /cmd_vel msgs 59 (moving 59)  gap ahead 139 cm side 86 cm
+  t=  6.0s  at (16.96, 2.28)  remaining 0.36 m  recoveries 0  /cmd_vel msgs 120 (moving 120)  gap ahead 86 cm side 131 cm
+  t=  9.0s  at (16.88, 2.35)  remaining 0.29 m  recoveries 0  /cmd_vel msgs 180 (moving 180)  gap ahead 78 cm side 131 cm
+  t= 12.0s  at (16.62, 2.16)  remaining 0.11 m  recoveries 0  /cmd_vel msgs 240 (moving 240)  gap ahead 150 cm side 120 cm
+12:48:41 result: SUCCEEDED after 13.7 s; /cmd_vel msgs 272 (moving 272)
+12:48:45 goal accepted -> (17.20, 2.30, 180 deg)
+  t=  3.0s  at (17.14, 2.22)  remaining 0.10 m  recoveries 0  /cmd_vel msgs 60 (moving 60)  gap ahead 139 cm side 92 cm
+  t=  6.0s  at (17.23, 2.31)  remaining 0.05 m  recoveries 0  /cmd_vel msgs 120 (moving 120)  gap ahead 92 cm side 126 cm
+12:48:52 result: SUCCEEDED after 6.9 s; /cmd_vel msgs 138 (moving 138)

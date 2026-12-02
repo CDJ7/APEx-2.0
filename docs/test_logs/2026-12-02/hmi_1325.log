@@ -1,0 +1,36 @@
+2026-12-02 13:24:57,188 INFO    station.db: database ready path=/home/linux1/APEx-2.0/station/data/station.db
+2026-12-02 13:24:58,106 INFO    station.link.ros: ROS 2 link started (node apex_station)
+2026-12-02 13:24:58,109 INFO    station.rest: REST API on http://0.0.0.0:8000 (docs at /docs)
+2026-12-02 13:24:58,109 INFO    station.app: main station started (link=ros, sensors=off, db=/home/linux1/APEx-2.0/station/data/station.db)
+2026-12-02 13:25:49,105 INFO    station.orders: order created id=1 dest=Station 2 lines=1 units=1 source=gui
+2026-12-02 13:25:49,144 INFO    station.core: order 1 queued as job 1
+2026-12-02 13:29:07,047 INFO    station.orders: order created id=2 dest=Station 1 lines=1 units=1 source=gui
+2026-12-02 13:29:07,085 INFO    station.core: order 2 queued as job 2
+2026-12-02 13:32:34,461 INFO    station.orders: order created id=3 dest=Station 3 lines=1 units=1 source=gui
+2026-12-02 13:32:34,500 INFO    station.core: order 3 queued as job 3
+Exception in thread ros-link:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/linux1/APEx-2.0/station/apex_station/links/ros_link.py", line 80, in _spin
+    rclpy.spin_once(self.node, timeout_sec=0.1)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
+Traceback (most recent call last):
+  File "/home/linux1/APEx-2.0/station/apex_station/ui/main_window.py", line 161, in _tick
+    def _tick(self) -> None:
+
+KeyboardInterrupt

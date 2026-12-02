@@ -1,0 +1,442 @@
+[INFO] [launch]: All log files can be found below /home/linux1/.ros/log/2026-12-01-01-16-55-876631-linux1-Precision-7680-440639
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [440643]
+[INFO] [amcl-2]: process started with pid [440644]
+[INFO] [lifecycle_manager-3]: process started with pid [440645]
+[amcl-2] [INFO] [1796109416.026009360] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1796109416.026244960] [amcl]: Creating
+[lifecycle_manager-3] [INFO] [1796109416.026454977] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1796109416.028402933] [lifecycle_manager_localization]: Creating and initializing lifecycle service clients
+[map_server-1] [INFO] [1796109416.031746210] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796109416.031795663] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1796109416.132358028] [lifecycle_manager_localization]: Starting managed nodes bringup...
+[lifecycle_manager-3] [INFO] [1796109416.132483782] [lifecycle_manager_localization]: Configuring map_server
+[map_server-1] [INFO] [1796109416.548253439] [map_server]: Configuring
+[map_server-1] [INFO] [1796109416.548351195] [map_io]: Loading yaml file: /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.yaml
+[map_server-1] [INFO] [1796109416.548807880] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796109416.548820712] [map_io]: origin[0]: -0.5
+[map_server-1] [INFO] [1796109416.548825364] [map_io]: origin[1]: -0.5
+[map_server-1] [INFO] [1796109416.548831576] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796109416.548836227] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1796109416.548840489] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796109416.548846535] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796109416.548852184] [map_io]: negate: 0
+[map_server-1] [INFO] [1796109416.549071135] [map_io]: Loading image_file: /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.pgm
+[map_server-1] [INFO] [1796109416.551727640] [map_io]: Read map /home/linux1/APEx-2.0/ros2_ws/install/apex_mapping/share/apex_mapping/Connor_Room101/maps/room101_merged.pgm: 413 X 219 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1796109416.561968356] [lifecycle_manager_localization]: Configuring amcl
+[amcl-2] [INFO] [1796109416.562351035] [amcl]: Configuring
+[amcl-2] [INFO] [1796109416.562443124] [amcl]: initTransforms
+[amcl-2] [INFO] [1796109416.571003619] [amcl]: initPubSub
+[amcl-2] [INFO] [1796109416.581401124] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1796109416.585343881] [lifecycle_manager_localization]: Activating map_server
+[map_server-1] [INFO] [1796109416.585697259] [map_server]: Activating
+[map_server-1] [INFO] [1796109416.585931694] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1796109416.586331955] [amcl]: Received a 413 X 219 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1796109416.690203324] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1796109416.690292298] [lifecycle_manager_localization]: Activating amcl
+[amcl-2] [INFO] [1796109416.690764654] [amcl]: Activating
+[amcl-2] [INFO] [1796109416.690827378] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796109416.690952429] [amcl]: Setting pose (1796109416.690952): 19.000 2.310 -0.094
+[amcl-2] [INFO] [1796109416.691874323] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1796109416.798389924] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1796109416.798422768] [lifecycle_manager_localization]: Managed nodes are active
+[lifecycle_manager-3] [INFO] [1796109416.798433165] [lifecycle_manager_localization]: Creating bond timer...
+[amcl-2] [INFO] [1796109418.900892000] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109417.833 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-2] [INFO] [1796109418.923162565] [amcl]: createLaserObject
+[INFO] [map_server-4]: process started with pid [440693]
+[INFO] [costmap_filter_info_server-5]: process started with pid [440694]
+[INFO] [lifecycle_manager-6]: process started with pid [440695]
+[costmap_filter_info_server-5] [INFO] [1796109420.042503219] [costmap_filter_info_server]: This is costmap filter info publisher
+[lifecycle_manager-6] [INFO] [1796109420.051059374] [lifecycle_manager_keepout]: Creating
+[lifecycle_manager-6] [INFO] [1796109420.053202264] [lifecycle_manager_keepout]: Creating and initializing lifecycle service clients
+[map_server-4] [INFO] [1796109420.064073686] [filter_mask_server]: 
+[map_server-4] 	filter_mask_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796109420.064143746] [filter_mask_server]: Creating
+[costmap_filter_info_server-5] [INFO] [1796109420.064516058] [costmap_filter_info_server]: 
+[costmap_filter_info_server-5] 	costmap_filter_info_server lifecycle node launched. 
+[costmap_filter_info_server-5] 	Waiting on external lifecycle transitions to activate
+[costmap_filter_info_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796109420.064915544] [lifecycle_manager_keepout]: Starting managed nodes bringup...
+[lifecycle_manager-6] [INFO] [1796109420.064946497] [lifecycle_manager_keepout]: Configuring filter_mask_server
+[INFO] [controller_server-7]: process started with pid [440741]
+[INFO] [smoother_server-8]: process started with pid [440742]
+[INFO] [planner_server-9]: process started with pid [440743]
+[INFO] [route_server-10]: process started with pid [440744]
+[INFO] [behavior_server-11]: process started with pid [440745]
+[INFO] [bt_navigator-12]: process started with pid [440746]
+[INFO] [waypoint_follower-13]: process started with pid [440747]
+[INFO] [velocity_smoother-14]: process started with pid [440748]
+[INFO] [collision_monitor-15]: process started with pid [440749]
+[INFO] [opennav_docking-16]: process started with pid [440750]
+[INFO] [lifecycle_manager-17]: process started with pid [440751]
+[lifecycle_manager-17] [INFO] [1796109421.125468528] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-17] [INFO] [1796109421.128639562] [lifecycle_manager_navigation]: Creating and initializing lifecycle service clients
+[collision_monitor-15] [INFO] [1796109421.139044716] [collision_monitor]: 
+[collision_monitor-15] 	collision_monitor lifecycle node launched. 
+[collision_monitor-15] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-14] [INFO] [1796109421.139352504] [velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796109421.139420045] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[route_server-10] [INFO] [1796109421.140490737] [route_server]: 
+[route_server-10] 	route_server lifecycle node launched. 
+[route_server-10] 	Waiting on external lifecycle transitions to activate
+[route_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796109421.140535061] [planner_server]: Creating
+[opennav_docking-16] [INFO] [1796109421.145982143] [docking_server]: 
+[opennav_docking-16] 	docking_server lifecycle node launched. 
+[opennav_docking-16] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-16] [INFO] [1796109421.146061988] [docking_server]: Creating docking_server
+[waypoint_follower-13] [INFO] [1796109421.149179255] [waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796109421.149450265] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796109421.149933416] [waypoint_follower]: Creating
+[behavior_server-11] [INFO] [1796109421.150459915] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796109421.151878509] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796109421.152237630] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-7] [INFO] [1796109421.152245213] [controller_server]: Creating controller server
+[bt_navigator-12] [INFO] [1796109421.152607465] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796109421.153651820] [bt_navigator]: Creating
+[controller_server-7] [INFO] [1796109421.156264749] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796109421.156565004] [local_costmap.local_costmap]: Creating Costmap
+[smoother_server-8] [INFO] [1796109421.156916430] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796109421.158004739] [smoother_server]: Creating smoother server
+[map_server-4] [INFO] [1796109421.242152395] [filter_mask_server]: Configuring
+[map_server-4] [INFO] [1796109421.242272396] [map_io]: Loading yaml file: /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.yaml
+[map_server-4] [INFO] [1796109421.242820990] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796109421.242837243] [map_io]: origin[0]: -0.5
+[map_server-4] [INFO] [1796109421.242842904] [map_io]: origin[1]: -0.5
+[map_server-4] [INFO] [1796109421.242850339] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796109421.242855250] [map_io]: free_thresh: 0
+[map_server-4] [INFO] [1796109421.242862870] [map_io]: occupied_thresh: 1
+[map_server-4] [INFO] [1796109421.242872930] [map_io]: mode: scale
+[map_server-4] [INFO] [1796109421.242881072] [map_io]: negate: 0
+[map_server-4] [INFO] [1796109421.243429180] [map_io]: Loading image_file: /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.pgm
+[map_server-4] [INFO] [1796109421.249472251] [map_io]: Read map /home/linux1/APEx-2.0/ros2_ws/install/apex_bringup/share/apex_bringup/maps/apex_lab/preferred_path_mask.pgm: 413 X 219 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1796109421.263570765] [lifecycle_manager_keepout]: Configuring costmap_filter_info_server
+[costmap_filter_info_server-5] [INFO] [1796109421.263820101] [costmap_filter_info_server]: Configuring
+[lifecycle_manager-6] [INFO] [1796109421.271252358] [lifecycle_manager_keepout]: Activating filter_mask_server
+[map_server-4] [INFO] [1796109421.271413279] [filter_mask_server]: Activating
+[map_server-4] [INFO] [1796109421.271612308] [filter_mask_server]: Creating bond (filter_mask_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796109421.363670396] [lifecycle_manager_navigation]: Starting managed nodes bringup...
+[lifecycle_manager-17] [INFO] [1796109421.363787108] [lifecycle_manager_navigation]: Configuring controller_server
+[lifecycle_manager-6] [INFO] [1796109421.380179494] [lifecycle_manager_keepout]: Server filter_mask_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796109421.380271185] [lifecycle_manager_keepout]: Activating costmap_filter_info_server
+[costmap_filter_info_server-5] [INFO] [1796109421.380956316] [costmap_filter_info_server]: Activating
+[costmap_filter_info_server-5] [INFO] [1796109421.381204246] [costmap_filter_info_server]: Creating bond (costmap_filter_info_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796109421.476345326] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796109421.476369603] [controller_server]: getting progress checker plugins..
+[controller_server-7] [INFO] [1796109421.476447305] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796109421.476483341] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796109421.476499017] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796109421.481389714] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-7] [INFO] [1796109421.484522330] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[controller_server-7] [INFO] [1796109421.485959038] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-7] [INFO] [1796109421.485975558] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-7] [INFO] [1796109421.486250178] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[lifecycle_manager-6] [INFO] [1796109421.492873806] [lifecycle_manager_keepout]: Server costmap_filter_info_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796109421.492915446] [lifecycle_manager_keepout]: Managed nodes are active
+[lifecycle_manager-6] [INFO] [1796109421.492922092] [lifecycle_manager_keepout]: Creating bond timer...
+[controller_server-7] [INFO] [1796109421.494956713] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1796109421.494973248] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796109421.495224846] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796109421.495230390] [local_costmap.local_costmap]: Using costmap filter "keepout_filter"
+[controller_server-7] [INFO] [1796109421.497275230] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter"
+[controller_server-7] [INFO] [1796109421.507871064] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796109421.508034290] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-7] [INFO] [1796109421.508440215] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796109421.508637577] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796109421.509720406] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-7] [INFO] [1796109421.510606736] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-7] [INFO] [1796109421.511611282] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-7] [INFO] [1796109421.511627442] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-7] [INFO] [1796109421.511993251] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-7] [INFO] [1796109421.512002117] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-7] [INFO] [1796109421.512129775] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796109421.512134154] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-7] [INFO] [1796109421.512294953] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-7] [INFO] [1796109421.512300771] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-7] [INFO] [1796109421.512548544] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-7] [INFO] [1796109421.512554040] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-7] [INFO] [1796109421.512709660] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-7] [INFO] [1796109421.512944901] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-7] [INFO] [1796109421.512970179] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-7] [INFO] [1796109421.513111507] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796109421.513115850] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-7] [INFO] [1796109421.514939392] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796109421.517209037] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796109421.517222163] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-17] [INFO] [1796109421.522737846] [lifecycle_manager_navigation]: Configuring smoother_server
+[smoother_server-8] [INFO] [1796109421.522969106] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796109421.539600870] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796109421.540429087] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-17] [INFO] [1796109421.550481555] [lifecycle_manager_navigation]: Configuring planner_server
+[planner_server-9] [INFO] [1796109421.550671191] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796109421.550696352] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796109421.555194160] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796109421.558280736] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796109421.561022096] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796109421.561064356] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796109421.561797099] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796109421.566082714] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796109421.566109071] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796109421.566913300] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796109421.566953029] [global_costmap.global_costmap]: Using costmap filter "keepout_filter"
+[planner_server-9] [INFO] [1796109421.570343788] [global_costmap.global_costmap]: Initialized costmap filter "keepout_filter"
+[planner_server-9] [INFO] [1796109421.603508341] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 413 X 219 at 0.050000 m/pix
+[planner_server-9] [INFO] [1796109421.604045365] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-9] [INFO] [1796109421.604095390] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796109421.604843174] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-17] [INFO] [1796109421.617800222] [lifecycle_manager_navigation]: Configuring route_server
+[route_server-10] [INFO] [1796109421.618192243] [route_server]: Configuring
+[route_server-10] [INFO] [1796109421.664726257] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-10] [INFO] [1796109421.664785268] [route_server]: Configuring geojson graph file loader
+[route_server-10] [INFO] [1796109421.664801581] [route_server]: No graph file provided to load yet.
+[route_server-10] [INFO] [1796109421.669992101] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-10] [INFO] [1796109421.670063969] [route_server]: Configuring distance scorer.
+[route_server-10] [INFO] [1796109421.670511918] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-10] [INFO] [1796109421.670539686] [route_server]: Configuring adjust edges scorer.
+[route_server-10] [INFO] [1796109421.676932496] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-10] [INFO] [1796109421.676990693] [route_server]: Configuring Adjust speed limit operation.
+[route_server-10] [INFO] [1796109421.678558616] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-10] [INFO] [1796109421.678600313] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-17] [INFO] [1796109421.682584443] [lifecycle_manager_navigation]: Configuring behavior_server
+[behavior_server-11] [INFO] [1796109421.682905270] [behavior_server]: Configuring
+[behavior_server-11] [INFO] [1796109421.689274653] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-11] [INFO] [1796109421.691455157] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-11] [INFO] [1796109421.693280328] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-11] [INFO] [1796109421.695078466] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-11] [INFO] [1796109421.698869573] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-11] [INFO] [1796109421.709848003] [behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1796109421.713596886] [behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1796109421.719034869] [behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1796109421.724899227] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1796109421.730078049] [behavior_server]: Configuring wait
+[lifecycle_manager-17] [INFO] [1796109421.736763549] [lifecycle_manager_navigation]: Configuring velocity_smoother
+[velocity_smoother-14] [INFO] [1796109421.737043523] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-17] [INFO] [1796109421.743525972] [lifecycle_manager_navigation]: Configuring collision_monitor
+[collision_monitor-15] [INFO] [1796109421.743851366] [collision_monitor]: Configuring
+[collision_monitor-15] [INFO] [1796109421.752194941] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-15] [INFO] [1796109421.755613522] [collision_monitor]: [depth]: Creating PointCloud
+[collision_monitor-15] [INFO] [1796109421.758218768] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-15] [INFO] [1796109421.758264096] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[collision_monitor-15] [INFO] [1796109421.762813836] [collision_monitor]: [SlowZone]: Creating Polygon
+[collision_monitor-15] [INFO] [1796109421.762862743] [collision_monitor]: [SlowZone]: Creating Circle
+[collision_monitor-15] [INFO] [1796109421.765257454] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-15] [INFO] [1796109421.765460759] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-15] [INFO] [1796109421.766735198] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[lifecycle_manager-17] [INFO] [1796109421.783096646] [lifecycle_manager_navigation]: Configuring bt_navigator
+[bt_navigator-12] [INFO] [1796109421.783354572] [bt_navigator]: Configuring
+[bt_navigator-12] [INFO] [1796109421.791553465] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-12] [INFO] [1796109421.851931132] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-17] [INFO] [1796109421.884353744] [lifecycle_manager_navigation]: Configuring waypoint_follower
+[waypoint_follower-13] [INFO] [1796109421.884968227] [waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1796109421.920014133] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-17] [INFO] [1796109421.920792408] [lifecycle_manager_navigation]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796109421.921210632] [docking_server]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796109421.921263748] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-16] [INFO] [1796109421.944832087] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-16] [WARN] [1796109421.948316679] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-16] [INFO] [1796109421.948346865] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-17] [INFO] [1796109421.949932542] [lifecycle_manager_navigation]: Activating controller_server
+[controller_server-7] [INFO] [1796109421.950143396] [controller_server]: Activating
+[controller_server-7] [INFO] [1796109421.950180805] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796109421.950202281] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796109421.950245609] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796109422.450496117] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796109422.950340795] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796109423.107299880] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 413 X 219 at 0.050000 m/pix
+[controller_server-7] [INFO] [1796109423.450339597] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796109423.950302326] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109424.450446335] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109424.950451870] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109425.450426299] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109425.950318414] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[INFO] [cell_sim-18]: process started with pid [440933]
+[INFO] [plc_bridge-19]: process started with pid [440934]
+[INFO] [orchestrator-20]: process started with pid [440935]
+[cell_sim-18] 2026-12-01 01:17:06,092 INFO apex.cell_sim: apex_cell_sim serving on port 44818 (transfer mode D, x1.0)
+[plc_bridge-19] [INFO] [1796109426.323065514] [apex_plc_bridge]: profile=lab backend=sim host=127.0.0.1 writable=['Station_Heartbeat', 'Job_ID', 'Job_Request', 'Job_LineCount', 'Job_PartCodes', 'Job_PartQty', 'AGV_AtTransfer', 'Load_Request', 'Return_Request', 'Job_Cancel', 'Fault_Reset_Request', 'Job_Fault_Station']
+[plc_bridge-19] [INFO] [1796109426.427080469] [apex_plc_bridge]: connected to PLC backend
+[controller_server-7] [INFO] [1796109426.450288893] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [WARN] [1796109426.725723549] [rcl.logging_rosout]: Publisher already registered for node name: 'apex_orchestrator'. If this is due to multiple nodes with the same name then all logs for the logger named 'apex_orchestrator' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[orchestrator-20] return_mode 'tilt' but no tilt tray connected - using the manual return
+[controller_server-7] [INFO] [1796109426.950312392] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109426.978188412] [apex_orchestrator]: orchestrator up: site=room101, nav_backend=nav2, receipt=auto, poses=['dock', 'dock_approach', 'dock_pose', 'dropoff', 'dropoff_approach', 'station_1', 'station_1_approach', 'station_2', 'station_2_approach', 'station_3', 'station_3_approach', 'transfer', 'transfer_staging']
+[orchestrator-20] [INFO] [1796109427.049470100] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109427.450316314] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109427.462461611] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109425.850 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109427.950319101] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109427.957505416] [apex_orchestrator]: amcl/get_state service not available, waiting...
+[controller_server-7] [INFO] [1796109428.450326859] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109428.950315021] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109429.450318311] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109429.950500639] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109430.450415697] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109430.950307429] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109431.450423079] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109431.950424861] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109432.077760005] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109430.915 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[orchestrator-20] [INFO] [1796109432.149234041] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109432.450426364] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109432.950421712] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109433.450422709] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109433.950305146] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109434.450305022] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109434.950314505] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109435.450286329] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109435.950314460] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109436.450306329] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109436.950319469] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109437.149416027] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109437.450313603] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109437.656332317] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109436.172 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109437.950421869] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109438.450424057] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109438.950312172] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109439.450310392] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109439.950425381] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109440.370390108] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109438.515 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109440.450314700] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109440.950358538] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109441.450326029] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109441.950344861] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109442.248452631] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109442.450309141] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109442.950418299] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109443.082558661] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109441.247 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109443.450304122] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109443.950306370] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109444.450422399] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109444.950421700] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109445.450412384] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109445.950425323] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109446.450318174] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109446.899102866] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109444.860 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109446.950319166] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109447.249462489] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109447.450313501] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109447.950327272] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109448.450314605] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109448.950310795] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109449.450326334] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109449.950311928] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109450.450409145] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109450.950307465] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109451.450419108] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109451.950301524] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109452.348824925] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109452.450317312] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109452.950440064] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109453.450287797] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109453.832963850] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109452.234 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109453.950423474] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109454.450318847] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109454.950308317] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109455.450317682] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109455.950327140] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109456.450288957] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109456.950332429] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109457.448636092] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109457.450315955] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109457.950333105] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109458.450328519] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109458.950335558] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109459.450356200] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109459.950462737] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109460.450463493] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109460.950406287] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109461.012783620] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109459.321 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109461.450339642] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109461.950444732] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[orchestrator-20] [INFO] [1796109462.449082497] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109462.450326169] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109462.950470516] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109463.450316694] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109463.950423046] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-2] [INFO] [1796109464.303900226] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109462.723 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109464.450324103] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-7] [INFO] [1796109464.950346714] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109465.450325598] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109465.950319096] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109466.450316325] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109466.950331857] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-2] [INFO] [1796109467.440682065] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109466.127 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109467.450311448] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[orchestrator-20] [INFO] [1796109467.550061737] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109467.950431083] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109468.450320287] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109468.950319727] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109469.450313053] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109469.950317511] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109470.450325001] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-2] [INFO] [1796109470.635387316] [amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1796109469.528 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796109470.950415825] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109471.450328628] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109471.950424591] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109472.450331947] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[orchestrator-20] [INFO] [1796109472.649347323] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109472.950434190] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109473.450330102] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109473.950422004] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109474.450331014] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109474.950323665] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109475.450320176] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109475.950411743] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109476.450426285] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109476.950436669] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109477.450323482] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[orchestrator-20] [INFO] [1796109477.749792928] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[controller_server-7] [INFO] [1796109477.950430530] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109478.450324808] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109478.950471394] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109479.450318212] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109479.950427697] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109480.450317018] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109480.950324939] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109481.450325753] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [INFO] [1796109481.950435192] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-7] [ERROR] [1796109481.950550673] [local_costmap.local_costmap]: Failed to activate local_costmap because transform from base_link to odom did not become available before timeout
+[lifecycle_manager-17] [ERROR] [1796109481.952098046] [lifecycle_manager_navigation]: Failed to change state for node: controller_server
+[lifecycle_manager-17] [ERROR] [1796109481.964592714] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[orchestrator-20] [INFO] [1796109482.849532786] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[orchestrator-20] [INFO] [1796109487.949446257] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[orchestrator-20] [INFO] [1796109492.949502384] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[orchestrator-20] [INFO] [1796109498.049472933] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[orchestrator-20] [INFO] [1796109503.049522290] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[orchestrator-20] [INFO] [1796109508.049726100] [apex_orchestrator]: waiting for PLC tags and Nav2...
+[orchestrator-20] [INFO] [1796109513.149505398] [apex_orchestrator]: waiting for PLC tags and Nav2...

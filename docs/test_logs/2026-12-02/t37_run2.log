@@ -1,0 +1,12 @@
+13:18:49 goal accepted -> (17.00, 2.26, 0 deg)
+  t=  3.0s  at (12.68, 2.21)  remaining 4.36 m  recoveries 0  /cmd_vel msgs 60 (moving 60)  gap ahead 81 cm side 67 cm
+  t=  6.0s  at (13.45, 2.20)  remaining 3.61 m  recoveries 0  /cmd_vel msgs 120 (moving 120)  gap ahead 75 cm side 66 cm
+  t=  9.0s  at (14.32, 2.31)  remaining 2.76 m  recoveries 0  /cmd_vel msgs 180 (moving 180)  gap ahead 55 cm side 55 cm
+  [13:18:59] Collision Monitor: LIMIT SlowZone  (gap ahead 41 cm, side 46 cm)
+  t= 12.0s  at (14.83, 2.42)  remaining 2.21 m  recoveries 0  /cmd_vel msgs 240 (moving 240)  gap ahead 36 cm side 24 cm
+  t= 15.0s  at (15.22, 2.49)  remaining 1.83 m  recoveries 0  /cmd_vel msgs 300 (moving 300)  gap ahead 52 cm side 26 cm
+  [13:19:07] Collision Monitor: normal   (gap ahead 55 cm, side 40 cm)
+  t= 18.0s  at (15.73, 2.50)  remaining 1.33 m  recoveries 0  /cmd_vel msgs 360 (moving 360)  gap ahead 58 cm side 44 cm
+  t= 21.0s  at (16.60, 2.44)  remaining 0.44 m  recoveries 0  /cmd_vel msgs 421 (moving 421)  gap ahead 176 cm side 52 cm
+  t= 24.0s  at (17.02, 2.35)  remaining 0.09 m  recoveries 0  /cmd_vel msgs 481 (moving 481)  gap ahead 150 cm side 111 cm
+13:19:14 result: SUCCEEDED after 24.2 s; /cmd_vel msgs 484 (moving 484)

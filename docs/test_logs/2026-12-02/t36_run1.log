@@ -1,0 +1,25 @@
+12:54:55 goal accepted -> (11.00, 2.26, 180 deg)
+  [12:54:57] Collision Monitor: LIMIT SlowZone  (gap ahead 144 cm, side 39 cm)
+  [12:54:57] Collision Monitor: normal   (gap ahead 134 cm, side 40 cm)
+  t=  3.0s  at (16.76, 2.22)  remaining 5.76 m  recoveries 0  /cmd_vel msgs 60 (moving 60)  gap ahead 98 cm side 47 cm
+  [12:55:00] Collision Monitor: LIMIT SlowZone  (gap ahead 93 cm, side 40 cm)
+  [12:55:01] Collision Monitor: normal   (gap ahead 92 cm, side 50 cm)
+  t=  6.0s  at (16.08, 2.22)  remaining 5.11 m  recoveries 0  /cmd_vel msgs 120 (moving 120)  gap ahead 92 cm side 50 cm
+  [12:55:04] Collision Monitor: LIMIT SlowZone  (gap ahead 90 cm, side 34 cm)
+  t=  9.0s  at (15.38, 2.20)  remaining 4.41 m  recoveries 0  /cmd_vel msgs 180 (moving 180)  gap ahead 88 cm side 33 cm
+  t= 12.0s  at (14.90, 2.20)  remaining 3.93 m  recoveries 0  /cmd_vel msgs 240 (moving 240)  gap ahead 97 cm side 33 cm
+  t= 15.0s  at (14.48, 2.23)  remaining 3.51 m  recoveries 0  /cmd_vel msgs 300 (moving 300)  gap ahead 97 cm side 29 cm
+  t= 18.0s  at (14.03, 2.29)  remaining 3.04 m  recoveries 0  /cmd_vel msgs 361 (moving 361)  gap ahead 101 cm side 31 cm
+  t= 21.0s  at (13.60, 2.26)  remaining 2.61 m  recoveries 0  /cmd_vel msgs 421 (moving 421)  gap ahead 106 cm side 36 cm
+  [12:55:18] Collision Monitor: normal   (gap ahead 108 cm, side 43 cm)
+  [12:55:19] Collision Monitor: LIMIT SlowZone  (gap ahead 132 cm, side 40 cm)
+  t= 24.0s  at (13.07, 2.25)  remaining 2.09 m  recoveries 0  /cmd_vel msgs 481 (moving 481)  gap ahead 124 cm side 40 cm
+  [12:55:20] Collision Monitor: normal   (gap ahead 116 cm, side 41 cm)
+  t= 27.0s  at (12.41, 2.18)  remaining 1.43 m  recoveries 0  /cmd_vel msgs 541 (moving 541)  gap ahead 101 cm side 41 cm
+  [12:55:24] Collision Monitor: LIMIT SlowZone  (gap ahead 102 cm, side 39 cm)
+  t= 30.0s  at (11.66, 2.20)  remaining 0.68 m  recoveries 0  /cmd_vel msgs 601 (moving 601)  gap ahead 103 cm side 40 cm
+  [12:55:25] Collision Monitor: normal   (gap ahead 104 cm, side 40 cm)
+  [12:55:25] Collision Monitor: LIMIT SlowZone  (gap ahead 104 cm, side 39 cm)
+  [12:55:26] Collision Monitor: normal   (gap ahead 104 cm, side 42 cm)
+  t= 33.0s  at (11.02, 2.17)  remaining 0.13 m  recoveries 0  /cmd_vel msgs 661 (moving 661)  gap ahead 146 cm side 67 cm
+12:55:30 result: SUCCEEDED after 34.4 s; /cmd_vel msgs 688 (moving 688)

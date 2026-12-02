@@ -1,0 +1,28 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+[INFO] [1796240118.006307447] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796240118.006354306] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796240118.012416383] [rosbag2_recorder]: Starting recording to 'test_1335'
+[INFO] [1796240118.013890056] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796240118.013908558] [rosbag2_recorder]: Recording...
+[INFO] [1796240118.013969117] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796240118.534499516] [rosbag2_recorder]: Subscribed to topic '/apex/job_status'
+[INFO] [1796240118.536473999] [rosbag2_recorder]: Subscribed to topic '/apex/job_events'
+[INFO] [1796240118.573618990] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1796240118.588099048] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796240118.591082018] [rosbag2_recorder]: Subscribed to topic '/collision_monitor/slow_zone'
+[INFO] [1796240118.592100867] [rosbag2_recorder]: Subscribed to topic '/collision_monitor/stop_zone'
+[INFO] [1796240118.595216561] [rosbag2_recorder]: Subscribed to topic '/amcl_pose'
+[INFO] [1796240118.597399847] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796240118.605200269] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796240118.606796428] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796240119.788377920] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796240119.861593501] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796240120.584338907] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796240120.590095573] [rosbag2_recorder]: Subscribed to topic '/dock_status'
+[INFO] [1796240120.593685683] [rosbag2_recorder]: Subscribed to topic '/battery_state'
+[INFO] [1796240244.927677787] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796240244.927879934] [rosbag2_recorder]: Pausing recording.
+[INFO] [1796240244.927925619] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796240244.934647094] [rosbag2_recorder]: Recording stopped
+[WARN] [1796240244.934663061] [rosbag2_recorder]: Number of messages lost on the transport layer: 9
+[INFO] [1796240244.959402301] [rosbag2_recorder]: Event publisher thread: Exited

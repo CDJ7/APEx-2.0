@@ -1,0 +1,62 @@
+12:28:05 goal accepted -> (17.00, 2.26, 0 deg)
+  t=  3.0s  at (11.02, 2.27)  remaining 5.96 m  recoveries 0  /cmd_vel msgs 60 (moving 60)  gap ahead 59 cm side 92 cm
+  t=  6.0s  at (11.22, 2.31)  remaining 5.79 m  recoveries 0  /cmd_vel msgs 120 (moving 120)  gap ahead 84 cm side 54 cm
+  t=  9.0s  at (11.98, 2.25)  remaining 5.03 m  recoveries 0  /cmd_vel msgs 180 (moving 180)  gap ahead 85 cm side 67 cm
+  t= 12.0s  at (12.72, 2.25)  remaining 4.31 m  recoveries 0  /cmd_vel msgs 240 (moving 240)  gap ahead 65 cm side 71 cm
+  [12:28:19] Collision Monitor: LIMIT SlowZone  (gap ahead 40 cm, side 77 cm)
+  t= 15.0s  at (13.05, 2.18)  remaining 4.23 m  recoveries 0  /cmd_vel msgs 300 (moving 300)  gap ahead 34 cm side 35 cm
+  t= 18.0s  at (13.40, 1.90)  remaining 3.71 m  recoveries 0  /cmd_vel msgs 361 (moving 361)  gap ahead 107 cm side 24 cm
+  t= 21.0s  at (13.89, 1.80)  remaining 3.21 m  recoveries 0  /cmd_vel msgs 421 (moving 421)  gap ahead 65 cm side 31 cm
+  [12:28:27] Collision Monitor: normal   (gap ahead 47 cm, side 43 cm)
+  [12:28:29] Collision Monitor: LIMIT SlowZone  (gap ahead 61 cm, side 38 cm)
+  t= 24.0s  at (14.44, 1.91)  remaining 2.63 m  recoveries 0  /cmd_vel msgs 481 (moving 481)  gap ahead 61 cm side 37 cm
+  [12:28:30] Collision Monitor: normal   (gap ahead 60 cm, side 41 cm)
+  t= 27.0s  at (15.03, 1.94)  remaining 2.03 m  recoveries 0  /cmd_vel msgs 541 (moving 541)  gap ahead 129 cm side 47 cm
+  [12:28:34] Collision Monitor: LIMIT SlowZone  (gap ahead 39 cm, side 50 cm)
+  [12:28:34] Collision Monitor: normal   (gap ahead 28 cm, side 50 cm)
+  t= 30.1s  at (15.64, 1.93)  remaining 1.87 m  recoveries 0  /cmd_vel msgs 601 (moving 601)  gap ahead 23 cm side 106 cm
+  t= 33.1s  at (15.63, 1.93)  remaining 1.91 m  recoveries 0  /cmd_vel msgs 661 (moving 661)  gap ahead 23 cm side 29 cm
+  [12:28:39] Collision Monitor: LIMIT SlowZone  (gap ahead 102 cm, side 22 cm)
+  [12:28:39] Collision Monitor: normal   (gap ahead 101 cm, side 22 cm)
+  [12:28:40] Collision Monitor: LIMIT SlowZone  (gap ahead 101 cm, side 22 cm)
+  [12:28:40] Collision Monitor: normal   (gap ahead 100 cm, side 21 cm)
+  t= 36.1s  at (15.57, 2.04)  remaining 1.80 m  recoveries 0  /cmd_vel msgs 721 (moving 721)  gap ahead 93 cm side 66 cm
+  [12:28:43] Collision Monitor: LIMIT SlowZone  (gap ahead 93 cm, side 28 cm)
+  [12:28:43] Collision Monitor: normal   (gap ahead 92 cm, side 28 cm)
+  [12:28:43] Collision Monitor: LIMIT SlowZone  (gap ahead 92 cm, side 28 cm)
+  [12:28:43] Collision Monitor: normal   (gap ahead 92 cm, side 28 cm)
+  [12:28:43] Collision Monitor: LIMIT SlowZone  (gap ahead 91 cm, side 29 cm)
+  t= 39.1s  at (15.55, 2.08)  remaining 1.64 m  recoveries 0  /cmd_vel msgs 781 (moving 781)  gap ahead 90 cm side 28 cm
+  t= 42.1s  at (15.84, 2.39)  remaining 1.23 m  recoveries 0  /cmd_vel msgs 841 (moving 841)  gap ahead 57 cm side 24 cm
+  t= 45.1s  at (16.28, 2.48)  remaining 0.76 m  recoveries 0  /cmd_vel msgs 901 (moving 901)  gap ahead 122 cm side 29 cm
+  [12:28:50] Collision Monitor: normal   (gap ahead 187 cm, side 43 cm)
+  [12:28:51] Collision Monitor: LIMIT SlowZone  (gap ahead 31 cm, side 48 cm)
+  [12:28:51] Collision Monitor: STOP StopZone  (gap ahead 22 cm, side 47 cm)
+  [12:28:52] Collision Monitor: normal   (gap ahead 24 cm, side 50 cm)
+  t= 48.1s  at (16.66, 2.44)  remaining 0.00 m  recoveries 3  /cmd_vel msgs 961 (moving 940)  gap ahead 22 cm side 52 cm
+  [12:28:55] Collision Monitor: LIMIT SlowZone  (gap ahead 22 cm, side 53 cm)
+  t= 51.1s  at (16.67, 2.44)  remaining 0.00 m  recoveries 5  /cmd_vel msgs 1002 (moving 966)  gap ahead 21 cm side 53 cm
+  [12:28:57] Collision Monitor: normal   (gap ahead 53 cm, side 21 cm)
+  t= 54.1s  at (16.69, 2.48)  remaining 0.00 m  recoveries 7  /cmd_vel msgs 1054 (moving 1000)  gap ahead 53 cm side 22 cm
+  t= 57.1s  at (16.69, 2.48)  remaining 0.00 m  recoveries 7  /cmd_vel msgs 1054 (moving 1000)  gap ahead 53 cm side 61 cm
+  t= 60.1s  at (16.69, 2.49)  remaining 0.38 m  recoveries 7  /cmd_vel msgs 1099 (moving 1045)  gap ahead 104 cm side 53 cm
+  t= 63.1s  at (17.01, 2.47)  remaining 0.19 m  recoveries 7  /cmd_vel msgs 1159 (moving 1105)  gap ahead 139 cm side 97 cm
+  t= 66.1s  at (17.06, 2.46)  remaining 0.21 m  recoveries 7  /cmd_vel msgs 1219 (moving 1165)  gap ahead 135 cm side 71 cm
+  t= 69.1s  at (17.09, 2.47)  remaining 0.22 m  recoveries 7  /cmd_vel msgs 1279 (moving 1225)  gap ahead 69 cm side 74 cm
+  t= 72.1s  at (17.15, 2.50)  remaining 0.29 m  recoveries 7  /cmd_vel msgs 1339 (moving 1285)  gap ahead 71 cm side 134 cm
+  t= 75.1s  at (17.12, 2.53)  remaining 0.34 m  recoveries 7  /cmd_vel msgs 1399 (moving 1345)  gap ahead 70 cm side 108 cm
+  t= 78.1s  at (17.15, 2.54)  remaining 0.32 m  recoveries 7  /cmd_vel msgs 1459 (moving 1405)  gap ahead 97 cm side 69 cm
+  t= 81.1s  at (17.14, 2.55)  remaining 0.34 m  recoveries 8  /cmd_vel msgs 1519 (moving 1465)  gap ahead 142 cm side 102 cm
+  t= 84.1s  at (17.19, 2.52)  remaining 0.31 m  recoveries 8  /cmd_vel msgs 1580 (moving 1526)  gap ahead 152 cm side 110 cm
+  t= 87.1s  at (17.19, 2.53)  remaining 0.31 m  recoveries 8  /cmd_vel msgs 1640 (moving 1586)  gap ahead 135 cm side 74 cm
+  t= 90.1s  at (17.20, 2.52)  remaining 0.31 m  recoveries 8  /cmd_vel msgs 1700 (moving 1646)  gap ahead 72 cm side 76 cm
+  t= 93.1s  at (17.27, 2.55)  remaining 0.39 m  recoveries 8  /cmd_vel msgs 1760 (moving 1706)  gap ahead 74 cm side 134 cm
+  t= 96.2s  at (17.26, 2.55)  remaining 0.39 m  recoveries 9  /cmd_vel msgs 1814 (moving 1720)  gap ahead 74 cm side 134 cm
+  t= 99.2s  at (17.26, 2.55)  remaining 0.39 m  recoveries 9  /cmd_vel msgs 1814 (moving 1720)  gap ahead 74 cm side 133 cm
+  t=102.2s  at (17.26, 2.55)  remaining 0.39 m  recoveries 9  /cmd_vel msgs 1814 (moving 1720)  gap ahead 74 cm side 134 cm
+  t=105.2s  at (17.26, 2.55)  remaining 0.39 m  recoveries 11  /cmd_vel msgs 1821 (moving 1727)  gap ahead 74 cm side 134 cm
+  t=108.2s  at (17.24, 2.54)  remaining 0.39 m  recoveries 11  /cmd_vel msgs 1881 (moving 1787)  gap ahead 135 cm side 74 cm
+  t=111.2s  at (17.24, 2.56)  remaining 0.39 m  recoveries 11  /cmd_vel msgs 1942 (moving 1848)  gap ahead 166 cm side 134 cm
+  t=114.2s  at (17.24, 2.51)  remaining 0.35 m  recoveries 11  /cmd_vel msgs 2002 (moving 1908)  gap ahead 163 cm side 134 cm
+  t=117.2s  at (17.24, 2.48)  remaining 0.35 m  recoveries 11  /cmd_vel msgs 2062 (moving 1968)  gap ahead 134 cm side 79 cm
+time limit 120 s - CANCELLING
