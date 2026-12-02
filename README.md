@@ -34,6 +34,8 @@ rules, safety rules, where everything is, how to check a change, current state a
 > Stages ([roadmap](docs/ROADMAP.md)): Audit & Architecture ✅ → Simulation Bring-up ✅ →
 > **Station HMI Upgrade** ✅ → Learning-Based Navigation → Integration Documentation.
 
+**Mechanical development (2026-12-01).** The team has archived the SolidWorks platform assembly and parts, print meshes, Bambu Studio plates, and original sketches. The selected transfer design uses one 165 mm chute section. The full FLEXBASE assembly and physical transfer tests are the next mechanical milestones. [Explore the mechanical design](#32-mechanical-system-design)
+
 ![Station HMI dashboard](docs/img/station_1_dashboard.png)
 
 **Team decisions so far:** KUKA drops parts into a gravity chute + funnel onto the
@@ -56,6 +58,12 @@ receiving, and the network command interface) are carried over.
 1. [How a delivery works](#1-how-a-delivery-works)
 2. [System architecture](#2-system-architecture)
 3. [Hardware](#3-hardware)
+   - [3.1 Physical hardware and equipment](#31-physical-hardware-and-equipment)
+   - [3.2 Mechanical system design](#32-mechanical-system-design)
+   - [3.3 SolidWorks CAD design](#33-solidworks-cad-design)
+   - [3.4 Additive manufacturing and print optimization](#34-additive-manufacturing-and-print-optimization)
+   - [3.5 Engineering sketches and measurements](#35-engineering-sketches-and-measurements)
+   - [3.6 Mechanical development status](#36-mechanical-development-status)
 4. [Safety principles](#4-safety-principles)
 5. [Lab layout](#5-lab-layout)
 6. [Networking](#6-networking)
@@ -121,16 +129,75 @@ Diagram and details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## 3. Hardware
 
+### 3.1 Physical hardware and equipment
+
 | Item | Key facts | Source |
 |---|---|---|
 | **KUKA KR 6 R900-2** | 6 axes, 901 mm reach, 6.5 kg max payload (3 kg rated), ±0.02 mm repeatability, 208 × 208 mm footprint, ~55 kg | KUKA data sheet |
 | **KR C4 compact** | Operating modes T1 (≤ 250 mm/s), T2, AUT, **AUT EXT** (PLC control). Safety via **X11** (discrete, dual-channel) **or** **X66** Ethernet safety (CIP Safety / PROFIsafe), never both. X66 = KLI to the plant network; X69 = KSI for the WorkVisual laptop. | KUKA KR C4 compact specification V10 |
 | **Automation NTH FlexBase, 6 ft** | 72" × 40" (1.83 × 1.02 m), max height 7'6". Compact GuardLogix 5380, 1734 POINT I/O, PLd safety circuit, managed Ethernet switch, IFM IO-Link master, SMC EtherNet/IP valve bank, 3-segment stack light, optional Quickdraw conveyor with stop stations | FlexBase brochure |
 | **TurtleBot 4 (standard)** | Create® 3 base, Raspberry Pi 4B, RPLIDAR A1M8, OAK-D Pro, display. 342 × 339 × 351 mm, 3.9 kg, **max payload 9 kg**, 0.31 m/s (safe mode), 2.5–4 h runtime. Top plate 270 × 250 mm acrylic, 4 × M4 | TurtleBot 4 user manual, hardware repo |
-| **Gravity chute + funnel** (to build) | **Transfer mode D (chosen 2026-11-19):** the KUKA drops each part into the chute inlet inside the guarding; the chute leaves through the east guard panel; a funnel puts the part on the robot's tray; a photoeye at the funnel outlet counts it. No conveyor. | Team decision, [`TRANSFER_AND_RETURN.md`](docs/TRANSFER_AND_RETURN.md) |
-| **Tilting return tray** (to build) | Tray on the TurtleBot, motor + two limit switches + microcontroller; tilts ≈ 35° beside the return bin so damaged parts slide off. Robot never drives unless the tray is flat. | Team decision, [`TRANSFER_AND_RETURN.md`](docs/TRANSFER_AND_RETURN.md) |
+| **Gravity chute + funnel** (modeled, print files prepared) | **Transfer mode D (chosen 2026-11-19):** the KUKA drops each part into the chute inlet inside the guarding; the proposed transfer crosses the guard panel subject to laboratory review; a funnel guides the part onto the elevated platform; a photoeye at the funnel outlet counts it. No conveyor. | Team decision, [`TRANSFER_AND_RETURN.md`](docs/TRANSFER_AND_RETURN.md) |
+| **Motor-driven return mechanism** (plate and support modeled) | The proposed motor, two limit switches and microcontroller operate the tipping section on the TurtleBot. The return-control concept uses an approximately 35° tilt beside the bin to unload damaged parts. Robot never drives unless the tray is flat. | Team decision, [`TRANSFER_AND_RETURN.md`](docs/TRANSFER_AND_RETURN.md) |
 
 Manuals are kept locally (copyright); see [`docs/manuals/README.md`](docs/manuals/README.md).
+
+### 3.2 Mechanical system design
+
+A delivery crosses the cell boundary in two stages. First, the TurtleBot parks outside the FLEXBASE guarding with its elevated receiving platform under the funnel. The PLC confirms the robot's position with its own sensor before initiating the KUKA pick. The arm retrieves one part from storage and places it in the short chute. Gravity carries the part to the funnel, whose mounting clip holds it at the outlet. A photoeye counts parts as they pass. The station software uses the PLC's load-complete signal before dispatching the delivery.
+
+The platform frame raises the receiving surface toward the outlet. The fixed section receives good parts. The adjacent rejected-part plate rides back to the return bin, where a motor and shaft tip it while the robot is stationary. A rounded support carries the tipping plate's load. The return sequence requires the mechanism to reach its flat position before the robot drives again.
+
+| Physical design decision | Current status |
+|---|---|
+| Chute and funnel | **One nominal 165 mm chute section** supersedes the earlier three-section, 495 mm concept. The current funnel master uses a **10 mm gap**. |
+| Chute support and arm placement | The planned support uses 2020 aluminum extrusion (20 × 20 mm nominal). The shorter chute calls for a closer KUKA placement. Chute inclination, extrusion lengths, brackets, connector quantities, mounting points and arm release pose still require assembly work. |
+| Panel and receiving pose | The proposed opening is **100 mm wide × 150 mm tall**, subject to laboratory guarding and safety review. The TurtleBot stands clear of the panel. Its horizontal standoff still needs measurement. |
+| Vertical drop | **Approximately 180 mm** from outlet to receiving surface is a planning estimate. Measure it at the final receiving pose and test representative parts for bounce-out and damage. |
+
+Revision 2 governs physical design intent. The inlet, outlet and support coordinates in the software lab model describe the simulation. [Mechanical measurement reference](hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md) · [Simulation geometry](ros2_ws/src/apex_bringup/config/lab.yaml)
+
+### 3.3 SolidWorks CAD design
+
+SolidWorks part files (`.SLDPRT`) hold editable component geometry. An assembly (`.SLDASM`) brings referenced components together to study their fit and relative position. STL exports capture the surfaces as triangles for printing. Keep the native files together when resolving assembly references. [Browse the native CAD directory](hardware/mechanical/CAD/)
+
+| Subsystem | Native models | Engineering purpose |
+|---|---|---|
+| TurtleBot assembly | [APEx2.0+.SLDASM](hardware/mechanical/CAD/APEx2.0%2B.SLDASM) | Preliminary assembly that brings the TurtleBot and custom platform components together. The complete FLEXBASE cell assembly is upcoming. |
+| Receiving platform frame | [Base Turtlebot Frame 1.SLDPRT](hardware/mechanical/CAD/Base%20Turtlebot%20Frame%201.SLDPRT) and [Base Turtlebot Frame 2.SLDPRT](hardware/mechanical/CAD/Base%20Turtlebot%20Frame%202.SLDPRT) | Two modeled frame components for the elevated platform. |
+| Receiving and return plates | [Plate Base Turtle.SLDPRT](hardware/mechanical/CAD/Plate%20Base%20Turtle.SLDPRT), [Bad Plate.SLDPRT](hardware/mechanical/CAD/Bad%20Plate.SLDPRT) and [Bad Plate Tipping Support.SLDPRT](hardware/mechanical/CAD/Bad%20Plate%20Tipping%20Support.SLDPRT) | The plate base supports the receiving assembly. The rejected-part plate tips for unloading, and its dedicated support carries it through that motion. |
+| Gravity chute | [APEx_Chute_Section_ORIGINAL.SLDPRT](hardware/mechanical/CAD/APEx_Chute_Section_ORIGINAL.SLDPRT) and [APEx_Chute_Connector.SLDPRT](hardware/mechanical/CAD/APEx_Chute_Connector.SLDPRT) | The section defines the original editable channel, and the connector models the interface at the chute ends. The section predates the gussets in the optimized print mesh. |
+| Funnel | [APEx_Funnel_Master.SLDPRT](hardware/mechanical/CAD/APEx_Funnel_Master.SLDPRT), [APEx_Funnel_Body.SLDPRT](hardware/mechanical/CAD/APEx_Funnel_Body.SLDPRT) and [APEx_Funnel_Clip.SLDPRT](hardware/mechanical/CAD/APEx_Funnel_Clip.SLDPRT) | The master drives the design. The body guides the part and the clip mounts the funnel. Both now reference the 10 mm gap master, which superseded the 5.5 mm version. |
+
+The saved APEx assembly references the original manufacturer TurtleBot assembly by filename. The team resolved that assembly's STEP reference locally. The standalone manufacturer files are excluded from the public CAD directory. A fresh checkout still requires the local dependencies and a full SolidWorks open and rebuild. See the mechanical guide for filenames, STEP provenance and the redistribution considerations for embedded manufacturer geometry. [CAD dependencies and provenance](hardware/mechanical/README.md)
+
+### 3.4 Additive manufacturing and print optimization
+
+The workflow starts with an editable SolidWorks part. The team exports an STL, revises the print mesh where needed, and arranges the parts on a build plate in Bambu Studio. Slicing produces printer-specific instructions. Fabrication, fit checks and physical transfer tests are separate steps.
+
+| Record | How to use it |
+|---|---|
+| [Original chute and funnel STLs](hardware/mechanical/STL/Chute_Funnel/Original/) and [TurtleBot STLs](hardware/mechanical/STL/TurtleBot/) | CAD exports preserve the starting geometry. The supplied Frame 1 mesh has a known non-watertight condition to review before reuse. |
+| [Optimized chute section](hardware/mechanical/STL/Chute_Funnel/Optimized/Chute_Section_P1S.stl) | Four 45° gussets under the mounting tabs reinforce the fins and reduce the need for slicer-generated supports. The source handoff records the before-and-after geometry and per-part print settings. [Optimization handoff](https://github.com/CDJ7/APEx-2.0/blob/3ccccf73fb128a5ed89513fa7dac803f69ad5357/hardware/chute_set_p1s/HANDOFF.md) |
+| [As-printed reference STLs](hardware/mechanical/STL/Chute_Funnel/Reference_As_Printed/) | Historical reconstructions from earlier sliced geometry preserve the shapes used for comparison during optimization. |
+| Editable 3MF projects | The [original chute and funnel plate](hardware/mechanical/3MF/Chute_Funnel/Original/APEx_Chute_Funnel_Original_Plate.3mf) preserves the original arrangement. The [optimized P1S plate](hardware/mechanical/3MF/Chute_Funnel/Optimized/APEx_chute_plate_P1S.3mf) and [X1E PETG project](hardware/mechanical/3MF/Chute_Funnel/Optimized/Chute_Section_X1E.3mf) retain configured plates. The X1E project prepared two extra sections before the design change. If printed, they can serve as spares. |
+| Sliced G-code 3MF files | The [H2S sliced frame files](hardware/mechanical/3MF/TurtleBot/Sliced/) contain printer instructions and recorded bed-temperature warnings to review before reuse. The [editable Frame 2 project](hardware/mechanical/3MF/TurtleBot/Projects/Base%20Turtlebot%20Frame%202.3mf) retains its arrangement and settings. |
+
+### 3.5 Engineering sketches and measurements
+
+| Original sketch | What to look for |
+|---|---|
+| [TurtleBot receiving plate and tipping mechanism](hardware/mechanical/SKETCHES/TurtleBot/TurtleBot_Receiving_Plate_and_Tipping_Mechanism.jpeg) | Fixed receiving section, motor holder, shaft and rounded tipping support. |
+| [FLEXBASE layout and drop-off zone](hardware/mechanical/SKETCHES/FLEXBASE/FLEXBASE_Layout_and_Dropoff_Zone.jpeg) | Station views, end elevators, proposed robot position and the datums used in early drop estimates. |
+| [Chute and funnel integration](hardware/mechanical/SKETCHES/Chute_Funnel/APEx_Chute_Funnel_FLEXBASE_Integration.jpeg) | Arm mounting area, panel opening, clip and earlier long-chute support concept. |
+
+The measurement reference separates current decisions from historical concepts, preliminary readings and physical checks still required. Several handwritten dimensions need their endpoints confirmed before use in detailed CAD. [Read the Revision 2 measurements](hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md)
+
+### 3.6 Mechanical development status
+
+**Completed and archived on main.** The team has organized the custom SolidWorks parts and preliminary assembly, original and optimized STL exports, historical reference meshes, available editable and sliced print files, original sketch photographs and the measurement reference. The print archive is partial. Additional SD card records remain to be recovered.
+
+**Next assembly and test work.** Obtain the exact FLEXBASE and KUKA models and build the complete cell assembly. Integrate the single chute section, funnel and clip, revised extrusion supports, brackets and fasteners, and TurtleBot receiving platform. Use that assembly to establish the KUKA mount and release pose and check reach, interference, clearances and transfer alignment. Then measure the physical drop at the receiving pose and test part travel, landing and unloading. Full-cell fit and transfer performance remain unverified.
 
 ## 4. Safety principles
 
@@ -361,6 +428,8 @@ python3 tools/draw_lab_layout.py    # needs matplotlib; regenerates docs/img/lab
 | Document | What's in it |
 |---|---|
 | [DEV_NOTES](docs/DEV_NOTES.md) | **Start here when picking the project up:** working + safety rules, where everything is, how to check a change, current state, open items |
+| [Mechanical engineering guide](hardware/mechanical/README.md) | CAD dependencies, print revisions, source provenance and upcoming assembly work |
+| [Mechanical measurement reference](hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md) | Revision 2 physical baseline, sketch measurements, historical concepts and verification items |
 | [ROADMAP](docs/ROADMAP.md) | The stages, what each delivers, the calendar, the Learning-Based Navigation plan |
 | [SIMULATION](docs/SIMULATION.md) | Running the tests, headless demos and Gazebo + Nav2 demos; how the simulation is built; what still needs testing |
 | [TURTLEBOT_STATUS](docs/TURTLEBOT_STATUS.md) | **What is done and what still needs to be done for the TurtleBot**, in order |
