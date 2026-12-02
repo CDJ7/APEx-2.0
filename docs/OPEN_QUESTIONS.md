@@ -7,6 +7,8 @@ moves to the *Answered* table at the bottom.
 
 ## Simulation Bring-up (Q-S)
 
+Mode D remains selected. The physical chute uses one nominal 165 mm section. Q-S5 and Q-K4 remain open for chute slope, support geometry, mounting points, KUKA reach, panel-opening safety, robot clearance and outlet-to-platform drop. See the [mechanical measurement reference](../hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md).
+
 | ID | Question | Current assumption |
 |---|---|---|
 | Q-S1 | **ROS 2 distro on our TurtleBot 4.** Run `echo $ROS_DISTRO` or `cat /etc/os-release` on the robot's Raspberry Pi. | **Jazzy** (Ubuntu 24.04). All TurtleBot repos on the `jazzy` branch. |
@@ -45,7 +47,7 @@ moves to the *Answered* table at the bottom.
 | Q-K1 | **KSS version** and **installed options** (smartPAD: *Help → Info → Options*): KUKA.EtherNet/IP? CIP Safety? PROFIsafe? | KUKA.EtherNet/IP present. CIP Safety unknown. |
 | Q-K2 | Is the safety interface today **X11 discrete** or **X66 Ethernet safety**? (Never both.) | Recommend CIP Safety if installed, else X11 to GuardLogix safety I/O. |
 | Q-K3 | **Gripper:** model, actuation (pneumatic via the SMC valve bank? electric?), and whether it needs a part-present sensor. | Pneumatic gripper on the SMC valve bank; PLC controls it through the KRL handshake. |
-| Q-K4 | Where is the arm mounted inside the FlexBase, and can its **danger zone (workspace + stopping distance)** reach the chute's opening in the guarding, and does it reach the chute inlet? Do we need software workspace limits (SafeOperation) or mechanical limits? | Danger zone stays inside the guarding; the conveyor opening is too small for a person to reach through. **⚠ RA** |
+| Q-K4 | Where is the arm mounted inside the FlexBase, and can its **danger zone (workspace + stopping distance)** reach the chute's opening in the guarding, and does it reach the chute inlet? Do we need software workspace limits (SafeOperation) or mechanical limits? | The danger zone must stay inside the guarding. Review reach through the proposed panel opening with responsible laboratory personnel. **⚠ RA** |
 | Q-K5 | Is a smartPAD with a key switch available, and who on the team is trained to operate the KUKA (T1 teaching)? | — |
 
 ## TurtleBot 4 (Q-T)

@@ -293,6 +293,8 @@ point of control* principle and needs its own risk assessment. **⚠ RA**
 
 Full design: [`TRANSFER_AND_RETURN.md`](TRANSFER_AND_RETURN.md).
 
+The physical design uses one nominal 165 mm chute section. The coordinates, slope and funnel dimensions below come from the software lab model. Consult the [mechanical measurement reference](../hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md) for the revised mounting and support decisions still to verify.
+
 - **Chosen 2026-11-19: transfer mode D - direct to the chute.** The KUKA drops
   each part into the chute inlet inside the guarding; the chute crosses the
   east guard panel; a funnel at the exit puts the part on the same spot of the

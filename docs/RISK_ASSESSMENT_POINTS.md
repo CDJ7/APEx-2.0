@@ -14,6 +14,8 @@ ISO 13849-1 (safety-related control systems, PL), ISO 13850 (E-stop),
 ISO 14120 (guards), ISO 3691-4 (driverless trucks) and ANSI/A3 R15.08
 (industrial mobile robots).
 
+**⚠ RA — single-section chute review.** Reassess RA-01 and RA-20 with the revised KUKA mounting and release positions, including the arm envelope, stopping distance and access through the proposed opening. Reassess RA-08 and RA-18 at the revised outlet and receiving pose for falling parts, bounce-out, pinch points and hand access. Physical modification of the guarding requires separate laboratory review and authorization. See the [mechanical measurement reference](../hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md).
+
 | ID | Hazard area | Why it needs assessment | Where it is referenced |
 |---|---|---|---|
 | RA-01 | **Arm danger zone vs the chute's opening in the guarding** | The guarding must contain workspace + stopping distance (KUKA §5.3). The chute passes through the east guard panel: the opening must not let a hand reach the danger zone (ISO 13857 opening size vs distance; hood / tunnel). | ARCHITECTURE §3.6, TRANSFER_AND_RETURN §1.2 |

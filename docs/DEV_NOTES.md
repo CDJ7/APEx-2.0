@@ -144,6 +144,10 @@ map is a Git LFS pointer.
   started on the laptop (ROBOT_TEST_PLAN §6). New helper `tools/robot_test/relocalise.py` (pose from a rough
   position by fitting the scan).
 
+### Mechanical organization and chute revision (2026-12-01)
+
+The centralized inventory contains 11 SolidWorks files, 17 STL models, six print files, three sketch photographs and one measurement reference. The physical installation now calls for one nominal 165 mm chute section. Position the KUKA closer and redesign the 2020 extrusion supports around that section. Confirm reach, release pose, inclination, mounting geometry, guarding and robot clearance in the assembled layout. Revalidate the estimated 180 mm vertical drop at the actual receiving pose. Assembly rebuild and manufacturer redistribution review remain open. [Mechanical guide](../hardware/mechanical/README.md) · [mechanical measurement reference](../hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md)
+
 ### Earlier state (2026-11-27)
 
 **Built and tested in software:** lab model + Gazebo worlds with Room 101's CAD walls; job

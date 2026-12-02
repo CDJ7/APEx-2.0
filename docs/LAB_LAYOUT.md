@@ -105,6 +105,8 @@ outlet for the dock.
 
 ## 2. Named poses
 
+The transfer and staging coordinates below belong to the lab model. Verify the final receiving pose and robot-to-support clearance in physical CAD with the shortened, single-section chute and revised supports. Measure the robot-to-panel standoff separately at the actual pose. See the [mechanical measurement reference](../hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md).
+
 | Name | x (m) | y (m) | yaw (°) | Purpose / why here |
 |---|---|---|---|---|
 | `transfer` | 1.65 | 0.00 | 90 | Tray centre directly under the **funnel** at the end of the gravity chute, **outside the guarding**. The robot faces along the east corridor, so it can leave either way. Its body (radius 0.189 m in Nav2's footprint) clears the chute support (x = 1.36) by about 10 cm. Reached via the staging pose plus a precise final approach (± 3 cm). |
@@ -175,7 +177,7 @@ The team decided to model the lab in Gazebo for the TurtleBot's benefit:
 ## 6. Things to measure in the real room
 
 1. ~~Room dimensions, door positions, columns~~ - from CAD now. Benches and tables: in the team's map; `layout_check` lists what is in the way.
-2. FlexBase position and orientation **in the room frame** (tape from the room's (0, 0) corner → `room.flexbase_in_room`); **where the chute can pass through the guarding**, the height the KUKA can drop parts in (sets the chute length and slope), and space for the return bin.
+2. FlexBase position and orientation **in the room frame** (tape from the room's (0, 0) corner → `room.flexbase_in_room`); **where the chute can pass through the guarding**, the height the KUKA can drop parts in (constrains the release pose and inclination of the selected section), and space for the return bin.
 3. Where the operator stands, where the pushbutton / acknowledge box is, and which side the Lexan doors open.
 4. Wall outlet for the charging dock.
 5. Floor: flat, no thresholds; the TurtleBot has 4.5 mm ground clearance.

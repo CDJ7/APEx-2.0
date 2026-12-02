@@ -176,10 +176,13 @@ Details: [`docs/ARCHITECTURE.md` §7](docs/ARCHITECTURE.md#7-network). Connectin
 
 ## 7. Repository layout
 
+The physical transfer design uses one nominal 165 mm chute section. The mechanical guide identifies the models and print records, and Revision 2 records the physical design decisions and measurements still to verify. [Mechanical guide](hardware/mechanical/README.md) · [Measurement reference](hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md)
+
 ```
 apex-2.0/
 ├── README.md                    ← you are here
 ├── CLAUDE.md                    pointer for Claude Code sessions → docs/DEV_NOTES.md
+├── hardware/mechanical/         CAD, STL, 3MF, SKETCHES and MEASUREMENTS
 ├── docs/
 │   ├── DEV_NOTES.md             START HERE when picking the project up: rules, state, open items
 │   ├── ROUTE_LAYOUT.md          main path + zones in Room 101 (team drawing → route graph), checkpoints

@@ -10,7 +10,9 @@
    the FlexBase**. A **motor on the robot tilts its tray from flat into a ramp**, the parts slide
    off into the bin, and the tray goes back flat.
 
-Every dimension below comes from
+**Physical design, Revision 2.** The selected installation uses one nominal 165 mm chute section. The slope, inlet and exit coordinates, support-post location and funnel dimensions shown below describe the existing simulation. Physical KUKA reach, outlet position and robot clearance still require verification. See the [mechanical measurement reference](../hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md).
+
+The simulation dimensions below come from
 [`ros2_ws/src/apex_bringup/config/lab.yaml`](../ros2_ws/src/apex_bringup/config/lab.yaml)
 (simulation values, `[TBD]` until built and measured). The layout figure, the Gazebo worlds and
 the Nav2 map are generated from that file.
@@ -58,7 +60,7 @@ pick → drop → count.
 
 | Item | Value in `lab.yaml` | Why / what to check |
 |---|---|---|
-| Chute inlet | x 0.80 (inside the guarding), z 1.10 | Within the KR 6 R900-2's reach (901 mm) from where it is mounted (Q-K4). The KUKA releases the part **just above** the inlet: a short, repeatable drop. |
+| Chute inlet | x 0.80 (inside the guarding), z 1.10 | Simulation assumes access to this inlet. Verify reach from the revised physical mounting pose (Q-K4). The KUKA releases the part **just above** the inlet: a short, repeatable drop. |
 | Chute slope | ≈ 30° (1.10 → 0.62 m over 0.85 m) | Steep enough for the part to slide **every time**. Measure the friction angle of each part on the chute material and add 5-10°. Use a low-friction liner (UHMW-PE). |
 | Chute section | 0.20 m wide, side walls | Wider than the largest part (Q-S4), and side walls high enough that parts cannot jump out. |
 | Guard opening | where the chute crosses the east panel (x 0.9145) | **Must not let a hand reach the robot's danger zone** (ISO 13857 opening size vs distance). Make it no bigger than the chute section, add a tunnel/hood if needed. **⚠ RA-20** |
