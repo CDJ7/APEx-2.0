@@ -37,6 +37,36 @@ A team-selected dimension describes design intent. For an as-built value, record
 
 `APEx_Funnel_Master.SLDPRT` contains the current 10 mm gap design and supersedes the 5.5 mm design. The saved references in the funnel body and clip now point to this master in place of the temporary `APEx_Funnel_MasterEXPER.SLDPRT`. The repository also includes `Bad Plate.SLDPRT`, a component referenced by `APEx2.0+.SLDASM`. A full SolidWorks assembly open and rebuild with the local dependencies still requires validation.
 
+### Native chute reinforcement parameters
+
+The native SolidWorks revision adds material at the mounting saddles. The gussets brace the mounting tabs and the wedges reinforce the saddle base plates. Their sloped faces reduce unsupported overhangs during printing. The original native chute channel, pin bores, connector interfaces and overall dimensions are retained.
+
+| Parameter | Value |
+|---|---|
+| Nominal chute length | 165 mm |
+| Reinforcement gussets | 4 |
+| Gusset thickness | 3 mm |
+| Gusset triangular legs | Approximately 19.519 × 19.519 mm |
+| Gusset slope | 45° |
+| Base plate reinforcement wedges | 2 |
+| Wedge cross-section | 3 × 3 mm |
+| Wedge slope | 45° |
+| Wedge extrusion width | 20.5 mm |
+| Longitudinal pattern spacing | 105 mm |
+| Pattern instances | 2, including the seed features |
+| Added solid volume | 2,470.378 mm³ |
+| Increase in solid volume | 2.87% |
+
+| SolidWorks feature name used during development | Purpose |
+|---|---|
+| `Gusset_1` | Adds the first reinforcement gusset. |
+| `Gusset_2` | Adds the opposite gusset on the same saddle. |
+| `Gusset_Pattern` | Replicates both gussets onto the second saddle. |
+| `Base_Plate_Wedge` | Adds the small wedge beneath the first saddle base plate. |
+| `Base_Plate_Wedge_Pattern` | Replicates the wedge onto the second saddle. |
+
+The parameters describe the native CAD revision. The feature names come from the team's modeling workflow. The saved native feature tree and sketch constraints have not been independently parsed. The team reports that the independently examined STL matches the repository export by Git blob ID. Actual mounting compatibility and print performance still require physical verification. [Optimized native CAD](CAD/APEx_Chute_Section_OPTIMIZED.SLDPRT) · [Corresponding STL](STL/Chute_Funnel/Optimized/APEx_Chute_Section_OPTIMIZED.STL) · [Earlier reconstructed print geometry and optimization handoff](https://github.com/CDJ7/APEx-2.0/blob/3ccccf73fb128a5ed89513fa7dac803f69ad5357/hardware/chute_set_p1s/HANDOFF.md)
+
 ## Manufacturer TurtleBot CAD dependencies
 
 The APEx assembly references the original local `025620-OS-GEO_4.SLDASM` by name. Keep that filename unless the dependent SolidWorks references are updated and verified. The team used SolidWorks Find References to confirm that the assembly resolves `025620-OS-GEO_4.STEP` locally. The official download supplies the STEP package. The SolidWorks assembly is a separate local dependency. [Official TurtleBot STEP package](https://github.com/turtlebot/turtlebot4-hardware/blob/master/TurtleBot%204/025620-OS-GEO_4.zip)
