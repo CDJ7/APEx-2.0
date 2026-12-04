@@ -165,6 +165,10 @@ map is a Git LFS pointer.
   started on the laptop (ROBOT_TEST_PLAN §6). New helper `tools/robot_test/relocalise.py` (pose from a rough
   position by fitting the scan).
 
+### Mechanical integration (2026-12-04)
+
+The preferred editable chute now includes four gussets and two base-plate wedges. The team reports a successful SolidWorks rebuild and geometry check. Check the 5.5 mm native bore against the pin and verify orientation and slicing of the accompanying STL. The single 165 mm section baseline stands. The manufacturer KUKA assembly opened and articulated locally. Confirm the physical nameplate and joint travel. The FLEXBASE survey records eight views, existing conveyor and elevator obstructions, and controls. Exact station CAD is pending. [Mechanical guide](../hardware/mechanical/README.md) · [KUKA references](../hardware/mechanical/REFERENCES/KUKA/) · [FLEXBASE references](../hardware/mechanical/REFERENCES/FLEXBASE/)
+
 ### Mechanical organization and chute revision (2026-12-01)
 
 The centralized inventory contains 11 SolidWorks files, 17 STL models, six print files, three sketch photographs and one measurement reference. The physical installation now calls for one nominal 165 mm chute section. Position the KUKA closer and redesign the 2020 extrusion supports around that section. Confirm reach, release pose, inclination, mounting geometry, guarding and robot clearance in the assembled layout. Revalidate the estimated 180 mm vertical drop at the actual receiving pose. Assembly rebuild and manufacturer redistribution review remain open. [Mechanical guide](../hardware/mechanical/README.md) · [mechanical measurement reference](../hardware/mechanical/MEASUREMENTS/APEx_Mechanical_Measurements.md)

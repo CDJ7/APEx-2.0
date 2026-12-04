@@ -28,10 +28,12 @@ A team-selected dimension describes design intent. For an as-built value, record
 | [3MF](3MF/) | `TurtleBot/Projects/` holds editable projects and `TurtleBot/Sliced/` holds printer instructions. `Chute_Funnel/Original/` and `Chute_Funnel/Optimized/` preserve the corresponding plate projects. |
 | [SKETCHES](SKETCHES/) | Original photographs grouped under `TurtleBot/`, `FLEXBASE/` and `Chute_Funnel/`. Use these to trace a measurement to its source. |
 | [MEASUREMENTS](MEASUREMENTS/) | The revision-controlled physical design baseline, annotated sketch dimensions and outstanding verification items. |
+| [KUKA references](REFERENCES/KUKA/) and [FLEXBASE references](REFERENCES/FLEXBASE/) | Equipment identification, manufacturer acquisition routes, model specifications and open checks. Original KUKA files and validation screenshots are catalogued for authorized local use. |
+| [FLEXBASE photos](PHOTOS/FLEXBASE/) | Index of eight local survey photographs, with engineering use and publication status. |
 
 ## CAD revisions and dependencies
 
-`APEx_Chute_Section_ORIGINAL.SLDPRT` is the editable chute design before print optimization. The optimized STL incorporates later geometry changes, including gussets beneath the mounting tabs.
+`APEx_Chute_Section_ORIGINAL.SLDPRT` is the editable chute design before print optimization. Use the [optimized SolidWorks part](CAD/APEx_Chute_Section_OPTIMIZED.SLDPRT) as the preferred editable chute for the cell assembly. The team reports a successful native rebuild and geometry check with four reinforcement gussets and two smaller base-plate wedges. The installation still calls for one nominal 165 mm section.
 
 `APEx_Funnel_Master.SLDPRT` contains the current 10 mm gap design and supersedes the 5.5 mm design. The saved references in the funnel body and clip now point to this master in place of the temporary `APEx_Funnel_MasterEXPER.SLDPRT`. The repository also includes `Bad Plate.SLDPRT`, a component referenced by `APEx2.0+.SLDASM`. A full SolidWorks assembly open and rebuild with the local dependencies still requires validation.
 
@@ -43,7 +45,19 @@ Both manufacturer files are excluded from this repository pending redistribution
 
 ## STL revision guidance
 
-Original files are exports of the editable CAD designs. Optimized files incorporate the chute-set print revisions. Use the [optimized individual chute](STL/Chute_Funnel/Optimized/Chute_Section_P1S.stl) for the current optimized section geometry. Reference_As_Printed files are historical reconstructions of previously printed models. Preserve the supplied TurtleBot Frame 1 STL for traceability and review its known non-watertight mesh before future use.
+Original files are exports of the editable CAD designs. Optimized files incorporate the chute-set print revisions. The earlier [optimized print mesh](STL/Chute_Funnel/Optimized/Chute_Section_P1S.stl) records the P1S print geometry. Reference_As_Printed files are historical reconstructions of previously printed models. Preserve the supplied TurtleBot Frame 1 STL for traceability and review its known non-watertight mesh before future use.
+
+### Chute mesh comparison
+
+The team's local mesh analysis compared the original export, the [new native export](STL/Chute_Funnel/Optimized/APEx_Chute_Section_OPTIMIZED.STL) and the earlier optimized print mesh. The original and new exports each had one connected component, consistent winding and a watertight surface.
+
+| Mesh | Overall extents (mm) | Volume (mm³) | Triangles |
+|---|---|---:|---:|
+| Original export | 165 × 102 × 53.019 | 86,151.344 | 684 |
+| Optimized native export | 165 × 102 × 53.019 | 88,621.722 | 724 |
+| Earlier optimized print mesh | 165.002 × 102.040 × 53.078 | 89,010.090 | 16,224 |
+
+The native revision adds 2,470.378 mm³ (2.87%) over the original. The reported native pin bore is 5.5 mm versus 5.7 mm previously reported for the reconstructed mesh. Verify fit against the actual pin and mating hardware. Verify print orientation and slicing for this new STL before manufacturing.
 
 ## 3MF and printing guidance
 
@@ -57,4 +71,4 @@ The P1S source directory records the revisions, print settings and historical re
 
 ## Upcoming mechanical work
 
-Build the complete SolidWorks assembly with the exact FLEXBASE structure and KUKA arm, the single chute section, funnel and clip, revised 2020 supports, brackets and fasteners, and the TurtleBot with its elevated receiving platform. Use the assembly to check reach, mounting locations, clearances, interference, transfer alignment and outlet-to-platform drop geometry. Confirm the drop at the actual receiving pose and test representative parts for bounce-out or damage.
+The team demonstrated articulation of the manufacturer arm locally. Exact FLEXBASE CAD is pending. Build the complete SolidWorks assembly with the verified station structure and arm, the single chute section, funnel and clip, revised 2020 supports, brackets and fasteners, and the TurtleBot with its elevated receiving platform. Use the assembly to check reach, mounting locations, clearances, interference, transfer alignment and outlet-to-platform drop geometry. Confirm the drop at the actual receiving pose and test representative parts for bounce-out or damage.
