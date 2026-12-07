@@ -97,10 +97,10 @@ Mode D remains selected. The physical chute uses one nominal 165 mm section. Q-S
 
 | ID | Question | Working assumption |
 |---|---|---|
-| Q-R4 | Is the motorised tilting platform **on the TurtleBot** (the robot tips the parts into the bin) or **at the bin** (a platform the robot unloads onto)? | On the TurtleBot; one tray for delivery and return (`TRANSFER_AND_RETURN.md` §2.2). |
+| Q-R4 | Is the motorised tilting platform **on the TurtleBot** (the robot tips the parts into the bin) or **at the bin** (a platform the robot unloads onto)? | December 6 design places a fixed receiving platform and a separate hinged return plate on the TurtleBot. The earlier single-tray proposal is in §2.2. |
 | Q-R5 | Tray mock-up: can the tilted tray's lip reach over the return-bin rim (≈ 0.29 m from the robot centre), or does the bin need a catch-ramp above robot height? | Mock up with real parts first. |
 | Q-R6 | Should the return bin count the parts (photoeye → PLC) so the quarantine booking is verified? | Not counted; the reported damaged quantity is booked as "not verified". |
-| Q-R7 | Tilt motor and its power: motor type, stall current, supply (the TurtleBot 4 user rails are 300-500 mA). | Servo or geared motor + driver on a separately fused battery feed, microcontroller on USB. |
+| Q-R7 | Tilt motor and its power: motor type, stall current, supply (the TurtleBot 4 user rails are 300-500 mA). | Reversible 12 V actuator with independent imuto power and USB-powered controller. Confirm actuator sizing, PD negotiation, driver protection and feedback. Earlier servo option retired. |
 
 ## Learning-Based Navigation (Q-R)
 

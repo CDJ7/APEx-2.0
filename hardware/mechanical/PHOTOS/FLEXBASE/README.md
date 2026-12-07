@@ -1,5 +1,7 @@
 # FLEXBASE photo survey
 
+**December 6 CAD views (local handoff).** The three original WebP files in the handoff folder `03_FLEXBASE_Screenshots` show the preliminary layout: `flexbase_integrated_end_elevation.webp` shows the cell from the end, `flexbase_integrated_side_elevation.webp` shows the KUKA installation from the side, and `flexbase_chute_funnel_detail.webp` shows the release and transfer region. These are CAD views. The survey entries below are photographs of the installed station. Screenshot redistribution permission remains unconfirmed.
+
 Eight original JPEGs are retained in the team's local survey package. Publication clearance is outstanding for all eight. The filenames identify local sources. No geometry was dimensioned from these photographs.
 
 | Local original | Engineering use | Publication review |

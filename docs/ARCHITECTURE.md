@@ -14,10 +14,10 @@ individually and **drops it into a gravity chute** that leads out through the
 guarding. A **funnel** at the chute exit puts the part straight onto a fixed
 spot on the tray of a **TurtleBot 4** parked underneath, and a photoeye at the
 funnel outlet counts every part. The TurtleBot drives around the loop corridor
-to one of two **delivery stations**, and the worker confirms each line as
-OK / damaged / missing. The damaged parts stay on the tray; the TurtleBot
+to the requested **delivery station** (Room 101 routes to Stations 1–3), and the worker confirms each line as
+OK / damaged / missing. Workers place damaged parts on the separate hinged plate. The TurtleBot
 carries them to the **return bin next to the FlexBase**, where a motor tilts
-its tray into a ramp and the parts slide into the bin. Inventory, quarantine
+the damaged-parts plate toward the bin and the parts slide into the bin. Inventory, quarantine
 (damaged) and discrepancies (missing, not loaded) are updated at every step.
 Design details: [`TRANSFER_AND_RETURN.md`](TRANSFER_AND_RETURN.md).
 
@@ -304,7 +304,7 @@ The physical design uses one nominal 165 mm chute section. The coordinates, slop
   x 1.65 / z 0.62 (≈ 30°), 0.20 m wide; funnel 0.20 → 0.08 m, outlet 0.48 m
   above the floor - clear of the TurtleBot (0.351 m) plus the tray.
 - **Damaged-part return:** the robot parks at `return_drop` beside the return
-  bin and a motor tilts its tray (≈ 35°) so the damaged parts slide in; two
+  bin. The simulation assumes a tray angle of ≈ 35°. The December 6 physical design uses a 12 V linear actuator to tilt a separate plate through 45–60° so the damaged parts slide in; two
   limit switches, a microcontroller with its own stop logic, and the
   `apex_tilt` node on the robot. The robot never drives unless the tray is
   flat; the tray never tilts unless the robot is still.

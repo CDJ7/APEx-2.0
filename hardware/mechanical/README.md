@@ -1,10 +1,35 @@
 # APEx 2.0 mechanical engineering
 
+## December 6 integrated design
+
+Mohammad Haj-Hussein completed the preliminary **APEx_Master_Assembly.SLDASM** layout using the manufacturer FLEXBASE assembly. The team reports suppressing or removing the Epson, its old mounting plate and associated fasteners, placing the KUKA KR 6 R900-2 for direct mounting, and positioning the optimized chute, funnel and clip. Three local CAD views record the end elevation, side elevation and transfer detail. The filename and views are confirmed. Final mates, datum edges, clearances and robot motion still require native CAD and installed-cell checks.
+
+| Interface | December 6 design | Verification needed |
+|---|---|---|
+| Guard panel | 100 × 150 mm CAD opening with reported 150 mm horizontal and vertical offsets | Confirm datum edges, axis directions and panel material. Obtain instructor/lab approval and guarding review before physical modification. An approved replacement panel or alternate outlet may be required. |
+| Gravity chute | One 165 mm U-channel, 96 × 33 mm outer profile, 3 mm walls and approximately 90 × 30 mm clear channel | Measure bag dimensions, mass, friction and slope. Verify support stiffness, release pose and clearance. |
+| Funnel | 100 × 150 mm to 70 × 60 mm loft, 3 mm shell, separate M3-clearance clip. Approximate 64 × 54 mm clear outlet is inferred. | Measure clear outlet, docking offset and outlet-to-platform drop. Target at most approximately 100 mm. Test for catching, bridging and bounce. |
+| TurtleBot upper structure | Kerollos Awad's aluminum extrusion frame carries a fixed receiving surface on a 508 × 558.8 mm platform and a separate 152.4 × 203.2 mm hinged plate. Damaged payload target 1.5 kg, tilt target 45–60°. | Measure bracket pivots, plate mass, loaded center of gravity, tip margin, frame deflection and disposal-bin alignment. Sprint 2's 509 × 968 × 449 mm bounding box belongs to its earlier assembly. |
+
+For sliding onset, the simplified model requires tan(θ) > μs. Sprint 2 Appendix C assumes μs of 0.20, 0.30, 0.40, 0.50 and 0.60, giving threshold slopes of 11.3°, 16.7°, 21.8°, 26.6° and 31.0°. Flexible bags require measured trials. The earlier modular connector measured 30 × 18 × 6 mm with approximately 8.1 × 12.1 × 3.2 mm pockets and 8 × 12 × 3 mm tabs. Printed fit remains to be measured.
+
+## Sprint 2 prototype evidence
+
+Appendix G of the team's Sprint 2 Rev6 submission documents manufactured parts. Each link preserves the original embedded photograph. G1 shows the earlier modular configuration. G2–G5 document separate parts awaiting fit and integration tests.
+
+- [G1. Modular chute](PHOTOS/Sprint2/modular-chute.jpg)
+- [G2. Funnel interface](PHOTOS/Sprint2/funnel-interface.jpg)
+- [G3. Vertical support](PHOTOS/Sprint2/vertical-support.jpg)
+- [G4. Receiving tray front](PHOTOS/Sprint2/receiving-tray-front.jpg)
+- [G5. Receiving tray rear](PHOTOS/Sprint2/receiving-tray-rear.jpg)
+
+The P1S handoff reconstructed sliced toolpaths, added four 45° gussets and two chamfers, and reoriented the funnel. Its seven-part plate uses four STL component types. Estimated filament changed from 282.6 to 274.0 g, supports from about 83 to 31.5 g, print time from 10 h 38 min to 13 h 52 min and funnel bed contact from about 154 to 8,644 mm². The separate X1E PETG project carries two chute sections. Check orientation or segment oversized parts against the P1S 256 mm cube. Export inch-modeled parts in millimeters and check a known dimension to catch a 25.4× scale error.
+
 ## Mechanical system overview
 
 In transfer mode D, the KUKA retrieves individual parts from storage and places them into a short gravity chute. The funnel guides each part onto the elevated receiving platform of the TurtleBot parked outside the FLEXBASE guarding. The good-part section is fixed. A motor tips the rejected-part section for unloading. Gravity transfer supersedes the earlier conveyor concept.
 
-## Current mechanical design baseline
+## December 1 mechanical baseline (historical)
 
 Revision 2 records the team's physical design decisions and identifies the sketch measurements that still need verification. Use millimeters for mechanical linear dimensions. The software uses its own lab geometry for simulation. [Mechanical measurement reference](MEASUREMENTS/APEx_Mechanical_Measurements.md) · [Software lab geometry](../../ros2_ws/src/apex_bringup/config/lab.yaml)
 
@@ -14,7 +39,7 @@ Revision 2 records the team's physical design decisions and identifies the sketc
 | Historical | Three joined sections previously gave a nominal 495 mm before interfaces. Print quantities document that earlier work. |
 | Proposed | The panel opening is 100 mm wide × 150 mm tall. Location, panel material and guarding require review with responsible laboratory personnel before any physical change. |
 | Estimated | The vertical part drop is approximately 180 mm. Revalidate it at the actual receiving pose. The TurtleBot stands clear of the panel with a horizontal standoff still to be measured. |
-| To establish in CAD | Position the KUKA closer to the shortened chute. Determine mounting coordinates, orientation, release pose, reach, clearances and motion path from the assembly. The 330 mm change in nominal chute length does not determine arm displacement. |
+| To establish at the time | Position the KUKA closer to the shortened chute. Determine mounting coordinates, orientation, release pose, reach, clearances and motion path from the assembly. The 330 mm change in nominal chute length does not determine arm displacement. |
 | To design | The planned support material is 2020 aluminum extrusion, nominally 20 × 20 mm. Chute inclination, member count and lengths, elevations, brackets, connector quantities and attachment locations remain open. |
 
 A team-selected dimension describes design intent. For an as-built value, record the physical measurement and its endpoints. The sketch transcription retains provisional readings and historical concepts, including the earlier support elevations. Section 8 of the measurement reference lists the checks required before fabrication decisions.
@@ -101,4 +126,4 @@ The P1S source directory records the revisions, print settings and historical re
 
 ## Upcoming mechanical work
 
-The team demonstrated articulation of the manufacturer arm locally. Exact FLEXBASE CAD is pending. Build the complete SolidWorks assembly with the verified station structure and arm, the single chute section, funnel and clip, revised 2020 supports, brackets and fasteners, and the TurtleBot with its elevated receiving platform. Use the assembly to check reach, mounting locations, clearances, interference, transfer alignment and outlet-to-platform drop geometry. Confirm the drop at the actual receiving pose and test representative parts for bounce-out or damage.
+The team demonstrated articulation of the manufacturer arm locally. The December 6 preliminary layout is available locally. Verify the fit of the verified station structure and arm, the single chute section, funnel and clip, revised 2020 supports, brackets and fasteners, and the TurtleBot with its elevated receiving platform. Use the assembly to check reach, mounting locations, clearances, interference, transfer alignment and outlet-to-platform drop geometry. Confirm the drop at the actual receiving pose and test representative parts for bounce-out or damage.

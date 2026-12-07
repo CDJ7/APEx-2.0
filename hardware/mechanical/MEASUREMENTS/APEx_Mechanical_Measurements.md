@@ -1,5 +1,7 @@
 # APEx 2.0 — Mechanical measurement reference
 
+**Revision 2 is the December 1 measurement record.** The December 6 layout uses a target drop of at most approximately 100 mm. The 180 mm estimate below remains historical. See the [current mechanical baseline](../README.md) for panel offsets, plate dimensions and outstanding measurements.
+
 **Status:** Current mechanical design baseline (team decisions) and draft measurement transcription for review. Not a released fabrication drawing.
 
 **Revision:** 2 — single-section chute update, communicated by the team on December 1, 2026. This revision supersedes the previous three-section chute concept. Historical sketch records, CAD, STL and print files remain preserved.

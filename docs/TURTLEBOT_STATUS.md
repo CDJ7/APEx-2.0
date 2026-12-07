@@ -1,5 +1,7 @@
 # APEx 2.0 — TurtleBot 4: what is done and what still needs to be done
 
+**December 6 update.** Use the [physical run records](ROBOT_TEST_PLAN.md) for December 1–2, including successful station jobs and the chair contact. The physical upper structure now has separate receiving and damaged-parts plates. The dated table below retains earlier simulation and planning evidence.
+
 Status on **2026-11-30** (S rows; the rest 2026-11-19), from the repository (code, tests, docs) and the team's lab bring-up
 ([`TURTLEBOT_NETWORK.md`](TURTLEBOT_NETWORK.md)).
 
@@ -69,9 +71,9 @@ Ordered roughly by when the work can start. Each row says what blocks it and whe
 
 | # | Task | Done when | Notes |
 |---|---|---|---|
-| P1 | Decide: one tilting tray for delivery + return (recommended) or a separate return compartment; tray on the robot vs a platform at the bin (**Q-R4**) | design frozen | [`TRANSFER_AND_RETURN.md`](TRANSFER_AND_RETURN.md) §2.2 |
+| P1 | Validate the separate hinged damaged-parts plate alongside the fixed receiving platform on the robot (**Q-R4**) | design frozen | [`TRANSFER_AND_RETURN.md`](TRANSFER_AND_RETURN.md) §2.2 |
 | P2 | Mock up the tray: funnel nest in the centre, left lip, ramp reach over the return bin (≈ 0.29 m from robot centre) | parts land in the nest and slide into the bin by hand-tilting | Q-R5 |
-| P3 | Motor + two limit switches + motor driver + microcontroller; measure stall current; fused supply | tray tilts to the ramp switch and back in ≤ 2 s each way | Q-R7; the TurtleBot 4 user rails are only 300-500 mA |
+| P3 | Motor + two limit switches + motor driver + microcontroller; measure stall current; fused supply | verify loaded stroke, cycle time and both endpoint signals (earlier goal ≤ 2 s each way) | Q-R7; the TurtleBot 4 user rails are only 300-500 mA |
 | P4 | Microcontroller firmware: `M+`/`M-`/`M0`, `S <flat> <ramp>`, stop at switches, 0.3 s watchdog | bench test with the Pi | protocol in `apex_tilt/tilt_core.py` |
 | P5 | Install `apex_tilt` on the robot's Pi; run `tilt_platform --ros-args -p backend:=serial` (systemd service) | `/apex/tilt/state` from the robot; dump / home work | `SerialTiltBackend` is untested |
 | P6 | Mount: mass ≤ 9 kg incl. parts, low centre of gravity, top plate 4 × M4 | drives the loop loaded without tipping | |

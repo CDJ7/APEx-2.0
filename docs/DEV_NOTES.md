@@ -5,7 +5,7 @@ assistant (Claude Code loads it through [`CLAUDE.md`](../CLAUDE.md)). It collect
 rules, the decisions that are easy to forget, how to check a change, and the open items.
 Details live in the linked documents; keep this page short and current.
 
-*Last updated: 2026-12-02 (second real-robot run: Nav2 heartbeat resets gone; block 3 done - 3.5 / 3.6 pass, 3.7 pass after an AMCL fix; goal-finishing fix; first full APEx jobs on the real robot - 4.1 / 4.2 pass, but the robot touched a chair below the lidar (RA-23); next: 4.3; results in `ROBOT_TEST_PLAN.md` §5.2).*
+*Previous software update: 2026-12-02 (second real-robot run: Nav2 heartbeat resets gone; block 3 done - 3.5 / 3.6 pass, 3.7 pass after an AMCL fix; goal-finishing fix; first full APEx jobs on the real robot - 4.1 / 4.2 pass, but the robot touched a chair below the lidar (RA-23); next: 4.3; results in `ROBOT_TEST_PLAN.md` §5.2).*
 
 ---
 
@@ -95,6 +95,27 @@ everywhere - anchor edits on exact text; `lab.yaml` keys can appear twice (`map:
 `real_map:`); numpy floats break `yaml.safe_dump` (cast to `float`); the Nav2 docs host is
 blocked in the cloud sandbox (read Nav2 source on GitHub instead); the TourBot repo's level-1
 map is a Git LFS pointer.
+
+## December 6 engineering handoff
+
+Mohammad Haj-Hussein led the preliminary FLEXBASE/KUKA assembly, chute, funnel and clip integration. Kerollos Awad led the extrusion platform, fixed receiving surface and hinged damaged-parts mechanism. Connor Jarrett contributed networking, Room 101 mapping, ROS 2 simulation and navigation testing. Tyler O'Donnell coordinated documentation, manufacturing evidence, Sprint 2 reporting and handoff. The November 10–12 transition to the TurtleBot followed instructor feedback. It retired the custom chassis, drivetrain, motor controls and height adjustment. The custom PCB and conveyor transfer left active scope. Station sensing and controls remain part of the design.
+
+**Evidence by date.** Sprint 2 Rev6 covers November 10–December 1. Appendices A–C contain the architecture, SolidWorks views and calculation assumptions. D–F cover the schedule, validation gaps and pinned software/print evidence. Appendix G shows manufactured modular chute sections, funnel interface, tower and receiving tray. The photos establish prototype fabrication. The December 6 CAD incorporates a single chute and a different upper-platform layout. [Mechanical record and original photographs](../hardware/mechanical/README.md)
+
+| Date and environment | Result and limitation |
+|---|---|
+| Nov 27, mapping and learning pipeline | Team recorded the Room 101 map with dock-anchored CAD/SLAM alignment. Network bring-up supported manual driving and live LiDAR/camera feeds in the HMI. At 300,000 PPO training steps the experimental policy achieved 100% success in empty layouts, 79% success and 21% collisions in clutter. Nav2 remains the operational navigation stack. [Mapping](../ros2_ws/src/apex_mapping/Connor_Room101/maps/) · [RL evidence](RL_NAVIGATION.md) |
+| Nov 30, Gazebo/Nav2 | Seven scenarios met expected outcomes. Normal delivered three orders and confirmed charging (1050 s). Top/bottom blockages rerouted to Stations 2/1 (1011/790 s). Both routes blocked and blocked spur produced the expected stop/fault (287/662 s). Person completed without reroute (270 s). Stop-distance completed after reroute (959 s), with 0.23 m head-on and 0.165 m side clearance. [Scenario records](ROUTE_LAYOUT.md) |
+| Dec 1, physical TurtleBot | Reached all five goal areas and dock staging. Docking failed. Station 2 error was 9–10 cm against 6 cm target, followed by a roughly 22 cm localization shift. At 0.15 m/s, clearances were 19.5, 21.0 and 20.0 cm against a 20 cm minimum. Two of three met target. Another run measured 20.1 cm after slowing from 0.25 m/s. LiDAR missed a 13 cm object with no depth feed, and Nav2 heartbeat resets ended testing. [Run 1 and raw logs](test_logs/README.md) |
+| Dec 2, physical TurtleBot with simulated cell | Section 5.2 records station jobs, docking and charging, goal-finishing and localization fixes. Heartbeat resets did not recur in this session. The robot contacted a chair at Station 3. Low-obstacle coverage, stop margin, precision parking and repeatable charging remain acceptance items. Physical KUKA/PLC loading and damaged-parts unloading remain untested. [Run 2 results](ROBOT_TEST_PLAN.md) |
+
+**Sprint 2 BOM and budget.** The project ceiling was $1,200. Connor's Uno R3-compatible board carried forward at an estimated $18.99. MTSU supplied the TurtleBot 4 Standard, filament and M3/M5 fasteners at $0 team cost. Tyler supplied the imuto X-30 PRO at $0 team cost. The recorded cumulative subtotal was **$18.99 estimated**. No subsequent confirmed expense was identified in the tracked records reviewed. The Justech actuator, PD trigger, H-bridge, feedback switches and optical sensors remain candidates. The archived custom AGV budget is a separate historical estimate.
+
+**Schedule snapshot at December 1.** The revised Fall window was November 14–December 2, with Spring planned for January 19–April 23, 2027. The end-of-sprint Gantt checked 21 of 29 Fall leaf tasks (72.4% by unweighted count). Tag List, Lab Network and IP Plan, and Motor Wiring Plan were unchecked past their planned finish. Ignition HMI, Start Construction, Stage 1 Review, Final Demo Video and Top Adapter Plate Construction were still scheduled for December 2. The original start PDF, end PDF and native MPP remain in the local Sprint 2 submission. Actual closure requires task-specific evidence.
+
+**Integration priorities.** Verify plate force, stroke, loaded stability, electrical protection, supply negotiation and sensing coverage before integrating the actuator. Confirm mounting, guarding authorization, release pose, docking tolerance and transfer reliability before the physical loading trial. The final wiring, empty/home feedback, fault handling and supervised end-to-end demonstration remain open. [Return design and interface checks](TRANSFER_AND_RETURN.md)
+
+**Evidence versions.** Appendix F identifies the [Sprint 2 software baseline](https://github.com/CDJ7/APEx-2.0/tree/6cc92fb889899104e2912b387cdfd261ce2b8241), the [custom CAD inventory](https://github.com/CDJ7/APEx-2.0/tree/04cac1879b7cb938973e80c3befd3ae43668b193/hardware/mechanical/CAD) and the [P1S handoff at the X1E branch commit](https://github.com/CDJ7/APEx-2.0/blob/d30d3b7e9d4f7ac0925a4b60e9091e15507a36e7/hardware/chute_set_p1s/HANDOFF.md). The revised start-of-sprint Gantt was exported December 1. The raw run logs on main include the later December 2 session.
 
 ## 5. State on 2026-12-02
 

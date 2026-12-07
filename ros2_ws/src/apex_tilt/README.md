@@ -1,5 +1,7 @@
 # apex_tilt
 
+**Hardware integration, December 6.** The approximately 35° tray described below is the earlier simulation geometry. The intended hardware uses a reversible linear actuator on a separate damaged-parts plate with a 45–60° target. The serial backend awaits physical validation. [Power, feedback and fault requirements](../../../docs/TRANSFER_AND_RETURN.md)
+
 The **tilting return tray** on the TurtleBot 4. At the return pose beside the return bin by
 the FlexBase, a motor turns the tray from flat into a ramp (~35°), the damaged parts slide off
 into the bin, and the tray goes back flat. Design, dimensions and hardware:

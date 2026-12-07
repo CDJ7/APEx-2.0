@@ -1,5 +1,22 @@
 # APEx 2.0 — Transfer to the TurtleBot and damaged-part return
 
+## December 6 physical return design
+
+A fixed plate receives good parts. Workers place damaged material on a separate hinged plate. At the disposal position the TurtleBot must stop and authorize unloading. The Arduino should extend the reversible actuator, confirm the dump position, check the plate is empty, retract and confirm horizontal home before acknowledging completion. Inhibit travel while dumping or whenever position is unknown. A jam, timeout, missing feedback, unexpected motion or communication loss requires a stopped mechanism and controlled recovery.
+
+| Circuit or interface | Proposed implementation | Checks before hardware use |
+|---|---|---|
+| Motor power | Tyler's imuto X-30 PRO (27,000 mAh, advertised 65 W) → Seloky SY070 PD trigger → HiLetgo BTS7960 / IBT-2 H-bridge → Justech 12 V actuator | Verify the actual 12 V profile and available current (up to 3 A proposed), two-wire polarity reversal, start/stall current, logic compatibility, fuse and conductor sizing. Keep positive rails separate. Verify the required common reference. |
+| Controller | TurtleBot Pi 4 → USB serial and logic power → Uno-compatible controller. Proposed D5/D6 to RPWM/LPWM, D7/D8 to R_EN/L_EN, 5 V to VCC, GND to GND. | Confirm board and driver pinout, startup inhibit, limit switches at both ends, timeout, lost-power recovery and motion authorization. |
+| Actuator | Pivoting brackets on frame and plate. Preferred Justech 100 mm stroke over the 2-inch alternative. Candidate advertises 30 N and 30 mm/s. | Compare required hinge torque from plate and payload weights with actuator force × perpendicular moment arm across 45–60° travel, including near horizontal. Measure masses, pivots, friction, load position and dynamic margin. Compute stroke from pivot separation at each endpoint and bench-test under load. |
+| Material detection | VL53L1X samples one region. VL53L5CX offers up to 8 × 8 zones. A laser photoeye detects along its beam. A break-beam can register passage at the outlet. | Test coverage at the edges and center with representative bags, including a partially emptied plate. A passage event alone cannot confirm an empty plate. Sensor selection is open. [ST multizone sensor](https://www.st.com/en/imaging-and-photonics-solutions/vl53l5cx.html) |
+
+Estimate runtime from verified pack energy in Wh, conversion efficiency, measured electrical power and duty cycle. The advertised mAh rating uses the cell voltage. Determine actual cycle time under load. The earlier ZOSKAY 40 kg-rated servo, ZTW UBEC regulator, servo wiring adapters and shared-tray architecture are historical.
+
+The Pi owns navigation, disposal authorization and travel inhibition. The Arduino is intended to own motion, local feedback, watchdogs and fault reporting. The existing ROS tilt node, orchestrator interlock and untested serial backend are described in §2.4. Empty-plate feedback, compatible Arduino firmware and physical integration remain open.
+
+## November transfer decision and simulation geometry
+
 **Team decision 2026-11-19.** This replaces the conveyor design.
 
 1. **Transfer (transfer mode D):** the KUKA picks each part and **drops it into a gravity
@@ -95,7 +112,7 @@ there, a part would fall to the floor.
    └──────────┘                                   └───────┘
 ```
 
-### 2.1 Sequence
+### 2.1 Implemented simulation sequence
 
 | # | Who | What |
 |---|---|---|
@@ -106,7 +123,7 @@ there, a part would fall to the floor.
 | 5 | Orchestrator | `return_dumped` event, `Return_Request` = 0, next job or dock |
 | 6 | Station | books the reported damaged quantity into **quarantine** automatically. The note "count not verified" is kept until a sensor counts the bin (Q-R6). |
 
-### 2.2 Tray design (recommendation)
+### 2.2 Historical single-tray proposal
 
 **One tray does both jobs:** parts land on it from the funnel, the worker takes the good ones
 at the station, and the damaged ones ride back and are tilted off. This means only one fixture
@@ -124,7 +141,7 @@ on the 270 × 250 mm top plate. The tray:
 Alternative: a separate, smaller tilting compartment for returns next to a fixed delivery
 nest. That means more parts and more mass, but good and damaged parts never share a surface.
 
-### 2.3 Motor, switches, controller (hardware not chosen yet)
+### 2.3 Historical motor and power options
 
 | Item | Suggestion | Notes |
 |---|---|---|
