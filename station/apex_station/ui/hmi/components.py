@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Callable, Iterable, Sequence
 
-from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QEasingCurve, QPointF, QPropertyAnimation, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (
     QButtonGroup, QFrame, QGraphicsOpacityEffect, QHBoxLayout, QLabel, QLayout, QPushButton, QSizePolicy,
@@ -380,6 +380,41 @@ class Stepper(QFrame):
         self.plus.setEnabled(v < self._max)
         if changed and emit:
             self.changed.emit(v)
+
+
+class Sparkline(QWidget):
+    """A small trend line (telemetry): the last ``n`` values, min / max scaled, latest value as a dot."""
+
+    def __init__(self, color: str = P.accent, n: int = 120, height: int = 36, lo: float | None = None,
+                 hi: float | None = None, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.color, self.n, self.lo, self.hi = color, n, lo, hi
+        self.values: list[float] = []
+        self.setFixedHeight(height)
+
+    def add(self, v: float) -> None:
+        self.values.append(float(v))
+        del self.values[:-self.n]
+        self.update()
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        if len(self.values) < 2:
+            return
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        w, h = self.width(), self.height()
+        lo = self.lo if self.lo is not None else min(self.values)
+        hi = self.hi if self.hi is not None else max(self.values)
+        span = (hi - lo) or 1.0
+        pts = [QPointF(w * i / (self.n - 1), h - 3 - (h - 6) * (v - lo) / span)
+               for i, v in enumerate(self.values[-self.n:], start=self.n - len(self.values[-self.n:]))]
+        p.setPen(QPen(QColor(P.border), 1))
+        p.drawLine(0, h - 1, w, h - 1)
+        p.setPen(QPen(QColor(self.color), 1.6))
+        p.drawPolyline(pts)
+        p.setBrush(QColor(self.color))
+        p.drawEllipse(pts[-1], 2.5, 2.5)
+        p.end()
 
 
 # ----------------------------------------------------------------- motion

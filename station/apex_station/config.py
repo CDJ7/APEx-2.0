@@ -11,14 +11,15 @@ DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "config" / "station.yaml"
 
 
 class Config:
-    def __init__(self, data: dict[str, Any], base_dir: Path):
+    def __init__(self, data: dict[str, Any], base_dir: Path, path: Path | None = None):
         self.data = data
         self.base_dir = base_dir
+        self.path = path                     # the station.yaml this came from (station editor writes destinations)
 
     @classmethod
     def load(cls, path: str | Path | None = None, overrides: dict[str, Any] | None = None) -> "Config":
         p = Path(path or DEFAULT_CONFIG)
-        cfg = cls(yaml.safe_load(p.read_text()) or {}, p.resolve().parent)
+        cfg = cls(yaml.safe_load(p.read_text()) or {}, p.resolve().parent, p.resolve())
         for k, v in (overrides or {}).items():
             cfg.set(k, v)
         return cfg

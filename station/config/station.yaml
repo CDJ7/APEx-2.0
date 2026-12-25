@@ -24,6 +24,7 @@ ui:
 hmi:
   admin_pin: "2580"                    # unlocks part icons + station editing (accident lock, not security) - CHANGE IT
   default_destination: ""              # e.g. "Station 2" on a station's own laptop; "" = last one used here
+  station_history: ../data/station_history   # station editor: a copy of the 3 site files before every save (undo)
   wait:
     speed_mps: 0.22                    # nominal robot speed incl. slow zones (real robot; sim uses its own)
     load_s_per_part: 8.0               # KUKA pick + chute drop per part [TBD at commissioning]

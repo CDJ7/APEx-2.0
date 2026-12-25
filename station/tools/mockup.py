@@ -117,18 +117,14 @@ def build(app: QApplication):
     tm.set_robot(14.6, 5.5, 0.0)
     tm.set_path([(14.6, 5.5), (17.3, 5.5), (17.3, 4.0)])
     tm.set_obstacles([{"x": 11.4, "y": 5.5, "kind": "static", "size": (0.35, 0.7), "label": "Test box · top path"}])
-    tst.logs.log.setPlainText("\n".join([
-        "14:31:52.104  JOB   #1042 LOADING → TRANSIT (3 / 3 loaded)",
-        "14:31:52.380  NAV   goal station_2 via [drop_W, BR, BL, TL, top_M]",
-        "14:32:07.912  NAV   edge top_e blocked (static object, 0.42 m ahead)",
-        "14:32:08.015  ROUTE replan: bottom path → station_2 (+3.1 m)",
-        "14:32:08.120  NAV   goal accepted",
-        "14:32:31.660  CELL  PLC heartbeat ok (mock)",
-    ]))
-    tst.logs.tele.setPlainText("robot.x        11.204 m\nrobot.y         2.261 m\nrobot.yaw     180.0 °\n"
-                               "robot.v         0.241 m/s\nrobot.battery  78.4 %\nrobot.docked   false\n"
-                               "job.step       TRANSIT\njob.id         1042\ncell.mode      AUTO\n"
-                               "cell.safety_ok true   (read-only)\narm.ready      true\narm.program    3")
+    tele = tst.logs.tele
+    for k, v in (("rate", "20.0 /s"), ("age", "live"), ("step", "NAV_TO_STATION"), ("pose", "x 14.60  y 5.50  0°"),
+                 ("speed", "0.24 m/s"), ("battery", "78.4 %"), ("odo", "41.3 m"), ("dock", "off the dock"),
+                 ("route", "Right → top"), ("blocked", "none")):
+        tele.kv[k].set(v)
+    for i in range(120):
+        tele.speed.add(0.24 if 20 < i < 90 else 0.0)
+        tele.battery.add(80 - i * 0.01)
     stack.addWidget(tst)
     return win, tabs, stack, orr, tst
 

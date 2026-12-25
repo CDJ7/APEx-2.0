@@ -1,8 +1,9 @@
 """The restyled station window: fixed top bar, three tabs (Home · Order / Receive · Testing).
 
 Home and Order / Receive (Order · Receive · History) are the new views; Inventory and Quarantine stay the
-existing pages as sub-views of Order / Receive. Until its new views are built, Testing hosts the existing
-pages (robot & cell, sensors, drive & map, logs) - nothing the old window could do is lost.
+existing pages as sub-views of Order / Receive. Testing has the new Nav2 & map, Scenarios, Mock cell and
+Logs & telemetry views plus the existing Sensors, Drive & Map and Robot & cell pages - nothing the old window
+could do is lost. (``PagesTab`` is kept for grouping existing pages.)
 
 The user chip switches admin mode (PIN ``hmi.admin_pin`` in station.yaml): part icons now, station editing later.
 """
@@ -23,11 +24,13 @@ from apex_station.ui.hmi.home_controller import HomeController
 from apex_station.ui.hmi.live_model import Alarm, robot_text
 from apex_station.ui.hmi.order_controller import OrderController
 from apex_station.ui.hmi.order_receive import OrderReceiveTab, SubNav
+from apex_station.ui.hmi.testing import TestingTab
+from apex_station.ui.hmi.testing_controller import TestingController
 from apex_station.ui.hmi.tokens import P
 from apex_station.ui.hmi.toast import ToastStack
 from apex_station.ui.hmi.topbar import TabStrip, TopBar
 from apex_station.ui.pages.base import AppContext, Page
-from apex_station.ui.widgets import error
+from apex_station.ui.widgets import confirm, error
 
 TABS = [("Home", "home"), ("Order / Receive", "cart"), ("Testing", "flask")]
 
@@ -90,8 +93,7 @@ class HmiWindow(QMainWindow):
 
         # ---- Home (new, live)
         self.home = HomeTab()
-        self.home.edit_btn.setEnabled(False)
-        self.home.edit_btn.setToolTip("Station editing (admin) - coming with the Testing / station-editing step")
+        self.home.edit_btn.setToolTip("Add, move, rename, recolour or remove stations (admin PIN)")
         self.stack.addWidget(self.home)
 
         # ---- existing pages, grouped
@@ -103,18 +105,19 @@ class HmiWindow(QMainWindow):
         from apex_station.ui.pages.sensors import SensorsPage
         self.admin = AdminSession(str(self.ctx.cfg.get("hmi.admin_pin", DEFAULT_PIN)), self)
         self.order_tab = OrderReceiveTab(InventoryPage(self.ctx), QuarantinePage(self.ctx))
-        self.test_tab = PagesTab([("Robot & cell", RobotCellPage(self.ctx, self.open_receive)),
-                                  ("Sensors", SensorsPage(self.ctx)), ("Drive & Map", DrivePage(self.ctx)),
-                                  ("Logs", LogsPage(self.ctx))])
+        self.test_tab = TestingTab(LogsPage(self.ctx), SensorsPage(self.ctx), DrivePage(self.ctx),
+                                   RobotCellPage(self.ctx, self.open_receive))
         self.stack.addWidget(self.order_tab)
         self.stack.addWidget(self.test_tab)
 
         self.home_ctl = HomeController(self.ctx, self.home, self.open_receive, self._notify, self._set_alarms)
         self.order_ctl = OrderController(self.ctx, self.order_tab, self.home.map.site, self.admin, self._notify)
+        self.test_ctl = TestingController(self.ctx, self.test_tab, self._notify)
         self.tabs.changed.connect(self.show_tab)
         self.top.stop_pressed.connect(self._stop)
         self.top.alarms_clicked.connect(self._show_alarms)
         self.top.user_clicked.connect(lambda: self.admin.toggle(self))
+        self.home.edit_stations.connect(self.edit_stations)
         self.admin.changed.connect(self._admin_changed)
         self.ctx.bridge.notify.connect(self._notify)
         self._timer = QTimer(self)
@@ -136,8 +139,53 @@ class HmiWindow(QMainWindow):
 
     def _admin_changed(self, on: bool) -> None:
         self.top.user.set_user("Operator", on)
-        self.toasts.show("info", "Admin mode on - part icons can be changed (pencil on a part card); press the "
-                         "user chip again to leave" if on else "Admin mode off")
+        self.toasts.show("info", "Admin mode on - part icons and stations (Home · Edit stations) can be changed; "
+                         "press the user chip again to leave" if on else "Admin mode off")
+
+    # ------------------------------------------------------------------ station editing (admin)
+    def open_orders_for(self, zone: str) -> int:
+        """Deliveries not yet closed / cancelled for the station with this zone."""
+        names = [n for n, z in self.ctx.core.destinations.items() if z == zone]
+        if not names:
+            return 0
+        rows = self.ctx.core.orders.list(status=["Pending", "Approved", "Queued", "Loading", "InTransit",
+                                                 "Delivered"], limit=500)
+        return sum(1 for o in rows if o["destination"] in names)
+
+    def make_site_editor(self):
+        from apex_station.core.site_editor import SiteEditor
+        cfg = self.ctx.cfg
+        station_yaml = cfg.path or (cfg.base_dir / "station.yaml")
+        hist = cfg.path_of("hmi.station_history") if cfg.get("hmi.station_history") else \
+            cfg.base_dir.parent / "data" / "station_history"
+        return SiteEditor(station_yaml, hist, who="admin")
+
+    def edit_stations(self) -> None:
+        if not self.admin.active and not self.admin.unlock(self):
+            return
+        from apex_station.core.site_editor import EditError, regenerate_outputs
+        from apex_station.ui.hmi.station_editor import StationEditorDialog
+        try:
+            ed = self.make_site_editor()
+        except (EditError, OSError, KeyError) as exc:
+            error(self, "Station editor", f"Cannot open the site files: {exc}")
+            return
+
+        def regen() -> None:
+            run_in_background(regenerate_outputs, lambda _r: None,
+                              lambda msg: self._notify("warning", f"Generated route files not refreshed: {msg}"))
+
+        dlg = StationEditorDialog(ed, self.open_orders_for, regen, self)
+        dlg.saved.connect(lambda text: self._notify("success", text))
+        dlg.exec()
+        if dlg.changed:
+            self.layout_changed = True
+            self._notify("warning", "Station layout changed - restart the station (and apex.launch.py on the robot) "
+                         "to use it")
+            why = self.test_ctl.busy_reason()
+            if not why and confirm(self, "Restart now?", "The new station layout is used after a restart. Restart "
+                                   "the station now?", danger=False):
+                self.test_ctl.restart("sim" if self.ctx.core.simulation else "ros")
 
     # ------------------------------------------------------------------ top bar
     def _tick(self) -> None:
@@ -190,7 +238,7 @@ class HmiWindow(QMainWindow):
         self.toasts.show(level, text)
 
     def _stop(self) -> None:
-        drive = next((p for p in self.test_tab.pages if hasattr(p, "stop_now")), None)
+        drive = self.test_tab.drive if hasattr(self.test_tab.drive, "stop_now") else None
         if drive is not None:
             drive.stop_now()
         elif self.ctx.sensors is not None:

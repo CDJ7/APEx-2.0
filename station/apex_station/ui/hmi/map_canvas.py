@@ -411,6 +411,107 @@ class MapCanvas(QGraphicsView):
         if self.overlay:
             self.overlay.banner.hide()
 
+    # ------------------------------------------------------------------ Testing / station editor layers
+    STOP_FORWARD = [(0.39, 0.25), (0.39, -0.25), (-0.10, -0.25), (-0.10, 0.25)]   # nav2_room101.yaml StopZone
+    SLOW_RADIUS = 0.60                                                             # SlowZone [PROPOSED]
+
+    def set_pick(self, xy: tuple[float, float] | None) -> None:
+        """Crosshair at the point picked by a double-click (None = hide)."""
+        for it in getattr(self, "_pick_items", []):
+            self.scene().removeItem(it)
+        self._pick_items = []
+        if xy is None:
+            return
+        x, y = xy
+        cross = QPainterPath(QPointF(x - 0.25, y))
+        cross.lineTo(QPointF(x + 0.25, y))
+        cross.moveTo(QPointF(x, y - 0.25))
+        cross.lineTo(QPointF(x, y + 0.25))
+        c = QGraphicsPathItem(cross)
+        c.setPen(_cosmetic(P.text, 1.4))
+        ring = QGraphicsEllipseItem(x - 0.12, y - 0.12, 0.24, 0.24)
+        ring.setPen(_cosmetic(P.text, 1.4))
+        for it in (c, ring):
+            it.setZValue(Z_MARK)
+            self.scene().addItem(it)
+            self._pick_items.append(it)
+
+    def set_safety_zones(self, pose: tuple[float, float, float] | None) -> None:
+        """Simulation overlay: the configured stop box (ahead) and slow circle round the robot."""
+        for it in getattr(self, "_zone_items", []):
+            self.scene().removeItem(it)
+        self._zone_items = []
+        if pose is None:
+            return
+        x, y, yaw = pose
+        c, s = math.cos(yaw), math.sin(yaw)
+        slow = QGraphicsEllipseItem(x - self.SLOW_RADIUS, y - self.SLOW_RADIUS, 2 * self.SLOW_RADIUS,
+                                    2 * self.SLOW_RADIUS)
+        slow.setPen(_cosmetic(alpha(P.warn, 0.7), 1.2, Qt.DashLine))
+        slow.setBrush(alpha(P.warn, 0.05))
+        stop = QGraphicsPathItem()
+        pp = QPainterPath()
+        pp.addPolygon(_poly([(x + px * c - py * s, y + px * s + py * c) for px, py in self.STOP_FORWARD]))
+        pp.closeSubpath()
+        stop.setPath(pp)
+        stop.setPen(_cosmetic(alpha(P.alarm, 0.85), 1.3))
+        stop.setBrush(alpha(P.alarm, 0.10))
+        for it in (slow, stop):
+            it.setZValue(Z_PATH - 0.2)
+            self.scene().addItem(it)
+            self._zone_items.append(it)
+
+    def set_preview(self, shapes: list[dict[str, Any]]) -> None:
+        """Station editor preview: ``{"kind": poly|line|dot, "pts": [...], "color", "dashed", "fill"}``."""
+        for it in getattr(self, "_preview_items", []):
+            self.scene().removeItem(it)
+        self._preview_items = []
+        for sh in shapes:
+            col = sh.get("color", P.accent)
+            pen = _cosmetic(col, sh.get("width", 2.0), Qt.DashLine if sh.get("dashed") else Qt.SolidLine)
+            pts = sh["pts"]
+            if sh["kind"] == "dot":
+                r = sh.get("r", 0.08)
+                it = QGraphicsEllipseItem(pts[0][0] - r, pts[0][1] - r, 2 * r, 2 * r)
+                it.setBrush(QColor(col))
+                it.setPen(Qt.NoPen)
+            else:
+                path = QPainterPath()
+                if sh["kind"] == "poly":
+                    path.addPolygon(_poly(pts))
+                    path.closeSubpath()
+                else:
+                    path.moveTo(QPointF(*pts[0]))
+                    for q in pts[1:]:
+                        path.lineTo(QPointF(*q))
+                it = QGraphicsPathItem(path)
+                it.setPen(pen)
+                if sh.get("fill"):
+                    it.setBrush(alpha(col, sh["fill"]))
+            it.setZValue(Z_MARK - 0.5)
+            self.scene().addItem(it)
+            self._preview_items.append(it)
+        for sh in shapes:
+            if sh.get("label"):
+                tag = _Tag(sh["label"], tuple(sh["pts"][0]), sh.get("color", P.accent), None, P.surface, (0, -16))
+                tag.setZValue(Z_LABEL)
+                self.scene().addItem(tag)
+                self._preview_items.append(tag)
+
+    def rebuild(self, site: Site) -> None:
+        """Redraw the static layers for a changed site (station editor); live layers stay."""
+        hidden = {k for k, items in self._layers.items() if items and not items[0].isVisible()}
+        for items in self._layers.values():
+            for it in items:
+                self.scene().removeItem(it)
+        self._layers = {}
+        self.site = site
+        self._build_static()
+        for k in hidden:
+            self.set_layer_visible(k, False)
+        if self.overlay is not None and hasattr(self.overlay, "rebuild_legend"):
+            self.overlay.rebuild_legend()
+
     def set_layer_visible(self, layer: str, on: bool) -> None:
         for it in self._layers.get(layer, []):
             it.setVisible(on)
@@ -582,6 +683,13 @@ class _Overlays:
             b.toggled.connect(lambda on, k=key: view.set_layer_visible(k, on))
             self.layer_buttons[key] = b
             ll.addWidget(b)
+
+    def rebuild_legend(self) -> None:
+        self.legend.hide()
+        self.legend.deleteLater()
+        self.legend = _Legend(self.view.viewport(), self.view.site)
+        self.legend.show()
+        self.place()
 
     def show_history(self) -> None:
         """Reroute history (newest first, last 20) as a drop-down under the banner."""

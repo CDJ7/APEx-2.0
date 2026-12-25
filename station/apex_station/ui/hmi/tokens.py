@@ -193,6 +193,7 @@ QPushButton[variant="ghost"] {{ background: transparent; border-color: transpare
 QPushButton[variant="ghost"]:hover {{ background: {p.raised_2}; color: {p.text}; }}
 QPushButton[variant="danger"] {{ background: transparent; border-color: {rgba(p.alarm, .6)}; color: {p.alarm}; }}
 QPushButton[variant="danger"]:hover {{ background: {p.alarm}; color: white; }}
+QPushButton[variant="danger"]:disabled {{ border-color: {p.border}; color: {p.text_3}; background: transparent; }}
 QPushButton[variant="stop"] {{
     background: {p.alarm}; border: 1px solid #ff7b7b; color: white; font-weight: 800; letter-spacing: 2px;
     font-size: 10.5pt; padding: 8px 18px; border-radius: 8px;
