@@ -16,8 +16,8 @@ STEP_TEXT = {
     "NAV_TO_TRANSFER": "Driving to the drop-off", "FINAL_APPROACH": "Lining up under the chute",
     "WAIT_IN_POSITION": "In position at the drop-off", "LOADING": "Loading parts",
     "LOAD_SHORTFALL": "Load shortfall - operator needed", "NAV_TO_STATION": "Driving to {dest}",
-    "AWAIT_RECEIPT": "At {dest} - waiting for receipt", "NAV_TO_RETURN": "Driving to the return bin",
-    "RETURN_DUMP": "Emptying the return tray", "AWAIT_RETURN_CONFIRM": "Waiting: empty the return bin",
+    "AWAIT_RECEIPT": "At {dest} - waiting for receipt", "NAV_TO_RETURN": "Bringing damaged parts to {ret}",
+    "RETURN_DUMP": "Emptying the return tray", "AWAIT_RETURN_CONFIRM": "At {ret} - take the damaged parts off",
     "NAV_TO_DOCK": "Driving to the dock", "DOCKING": "Docking", "CHARGE_CHECK": "Checking it charges",
     "FAULT": "Stopped - fault", "RESUME_WAIT": "Fault cleared - waiting for Resume", "OFFLINE": "No status",
 }
@@ -67,11 +67,21 @@ def alarms(st: dict[str, Any], stale: bool = False) -> list[Alarm]:
     return out
 
 
-def robot_text(st: dict[str, Any], dest: str = "") -> tuple[str, str, str]:
-    """(headline, badge text, badge colour key) for the robot."""
+def return_place(site: Any) -> str:
+    """Where damaged parts are taken off, in words: the return spot's label (Room 101: "the drop-off")."""
+    name = getattr(site, "return_spot", None)
+    z = site.zones.get(name) if name and site is not None else None
+    if z is None:
+        return "the station"
+    text = z.label.split(" (")[0]
+    return f"the {text.lower()}" if z.kind in ("dropoff", "return_bin") else text
+
+
+def robot_text(st: dict[str, Any], dest: str = "", ret: str = "the return spot") -> tuple[str, str, str]:
+    """(headline, badge text, badge colour key) for the robot; ``ret`` = :func:`return_place`."""
     job = st.get("job", {}) or {}
     step = job.get("step", "OFFLINE") if st.get("connected") else "OFFLINE"
-    head = STEP_TEXT.get(step, step.replace("_", " ").title()).format(dest=dest or "the station")
+    head = STEP_TEXT.get(step, step.replace("_", " ").title()).format(dest=dest or "the station", ret=ret)
     badge, key = STEP_BADGE.get(step, ("Working", "accent"))
     return head, badge, key
 

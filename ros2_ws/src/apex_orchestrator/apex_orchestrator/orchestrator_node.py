@@ -128,7 +128,8 @@ class OrchestratorNode(Node):
             raise ValueError(f"tilt_backend must be ros, inprocess or none, not {tilt_backend!r}")
         self.machine = JobMachine(self.nav, self.plc, router, poses, timeouts, policy, on_event=self._on_event,
                                   tilt=self.tilt, in_zone=self.site.in_zone,
-                                  heartbeat_clock=time.monotonic if hb_clock == "wall" else None)
+                                  heartbeat_clock=time.monotonic if hb_clock == "wall" else None,
+                                  return_bin=self.site.return_is_bin)
         self._next_id = 0
         self._started = False
 

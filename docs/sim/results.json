@@ -151,5 +151,28 @@
       "via left-top-right"
     ],
     "pass": true
+  },
+  {
+    "scenario": "damaged_return",
+    "sim_time_s": 95.9,
+    "final_step": "IDLE",
+    "fault": "",
+    "delivered": 1,
+    "reroutes": 0,
+    "blocked": [],
+    "auto_receipts": 0,
+    "charging_checked": true,
+    "stop_gaps_m": [],
+    "returned": 1,
+    "returned_at": [
+      "dropoff"
+    ],
+    "routes": [
+      "via right",
+      "via right-top",
+      "via top-right",
+      "via right"
+    ],
+    "pass": true
   }
 ]

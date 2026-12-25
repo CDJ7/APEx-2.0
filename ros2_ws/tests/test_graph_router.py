@@ -27,8 +27,33 @@ def test_site_poses_and_aliases(site):
     assert site.stations() == ["station_1", "station_2", "station_3"]
     assert P["transfer"] == site.zones["dropoff"].stop and P["transfer_staging"] == site.zones["dropoff"].approach
     assert P["dock"] == site.zones["dock"].approach          # staging; the base docks itself from there
-    assert "return_drop" not in P                            # the team marks the return-bin spot later
+    assert site.return_spot == "dropoff"                     # damaged parts back to the drop-off (team 2026-12-25)
+    assert P["return_drop"] == site.zones["dropoff"].stop
+    assert site.zone_of_pose("return_drop") is site.zones["dropoff"]
     assert math.degrees(P["station_1"][2]) == pytest.approx(-90)
+
+
+def _zones_with(tmp_path, line):
+    from apex_bringup.site import SITE_DIR
+    text = (SITE_DIR / "zones.yaml").read_text().replace("return_spot: dropoff", line)
+    assert line in text
+    (tmp_path / "zones.yaml").write_text(text)
+    return Site.load(SITE_DIR / "route_graph.yaml", tmp_path / "zones.yaml")
+
+
+def test_return_spot_none_and_bad_names(tmp_path):
+    s = _zones_with(tmp_path, "return_spot: none")
+    assert s.return_spot is None and "return_drop" not in s.poses()
+    s = _zones_with(tmp_path, "return_spot: station_3")
+    assert s.poses()["return_drop"] == s.zones["station_3"].stop
+    for bad in ("return_spot: bin_somewhere", "return_spot: dock"):
+        with pytest.raises(ValueError):
+            _zones_with(tmp_path, bad)
+
+
+def test_room101_return_spot_has_no_bin_so_no_tilting():
+    from apex_orchestrator.site_setup import load_site
+    assert load_site("room101").return_is_bin is False
 
 
 def test_zone_arrival_counts_partly_inside(site):

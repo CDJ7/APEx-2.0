@@ -102,7 +102,7 @@ def test_dock_pose_is_the_measured_dock(site):
     assert math.degrees(z.stop[2]) == pytest.approx(dock["yaw_deg"], abs=0.1)
 
 
-@pytest.mark.parametrize("name", ["blocked_both", "stop_distance", "person"])
+@pytest.mark.parametrize("name", ["blocked_both", "stop_distance", "person", "damaged_return"])
 def test_headless_scenarios(name):
     from apex_orchestrator import demo_site
     sc = next(s for s in demo_site.SCENARIOS if s.name == name)

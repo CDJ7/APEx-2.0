@@ -119,12 +119,19 @@ def test_stops_20_cm_from_an_obstacle(sim_auto):
     assert sim.run_until(lambda: sim.order_status(o["id"]) == "Closed", limit=3000)   # rerouted the other way
 
 
-def test_damaged_parts_without_a_return_bin_are_taken_off_at_the_station(sim):
+def test_damaged_parts_go_back_to_the_drop_off(sim):
+    """Team 2026-12-25: after the receipt the robot brings damaged parts to the drop-off (return_spot) and waits,
+    tray flat, until the operator has taken them off and confirmed the count; then it docks."""
     o = sim.core.create_order("alice", "Station 1", [{"part_number": "BLT-M8x25", "quantity": 2}])
     assert sim.run_until(lambda: sim.order_status(o["id"]) == "Delivered")
     line = sim.core.orders.get(o["id"])["lines"][0]
     sim.core.receive_order(o["id"], [{"line_id": line["id"], "ok": 1, "damaged": 1}])
-    assert sim.run_until(lambda: sim.job_step() == "AWAIT_RETURN_CONFIRM")
+    assert sim.run_until(lambda: sim.job_step() == "NAV_TO_RETURN")
+    assert sim.run_until(lambda: sim.job_step() == "AWAIT_RETURN_CONFIRM", limit=600)
     x, y, _ = sim.link.nav.pose()
-    assert sim.link.site.in_zone("station_1", x, y)                   # did not drive anywhere
-    assert any("no return-bin spot" in t for _, t in sim.notes)
+    assert sim.link.site.in_zone("dropoff", x, y)
+    assert sim.link.tilt.is_flat()
+    assert any("back with the damaged part" in t for _, t in sim.notes)
+    sim.core.confirm_return(o["id"], 1, "op")
+    assert sim.run_until(lambda: sim.idle_docked(), limit=600)
+    assert sim.order_status(o["id"]) == "Closed"

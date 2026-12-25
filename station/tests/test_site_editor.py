@@ -107,6 +107,14 @@ def test_failed_verification_restores_the_files(ed, tmp_path, monkeypatch):
     assert ed.history() == []
 
 
+def test_the_return_spot_cannot_be_removed(ed, tmp_path):
+    z = tmp_path / "zones.yaml"
+    z.write_text(z.read_text().replace("return_spot: dropoff", "return_spot: station_3"))
+    ed.reload()
+    with pytest.raises(EditError, match="damaged parts"):
+        ed.remove("station_3")
+
+
 def test_last_station_cannot_be_removed(ed):
     ed.remove("station_1")
     ed.remove("station_2")

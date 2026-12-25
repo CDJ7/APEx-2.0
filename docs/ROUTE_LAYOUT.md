@@ -12,7 +12,7 @@ map, main path, and obstacle / rerouting policies").
 | 3 | 20 cm stop policy (Collision Monitor, lidar + OAK-D depth), slowdown zone, inflation | ⚙️ **configured** (`nav2_room101.yaml`), checked by tests and in the headless sim; **not run with Nav2 yet** |
 | 4 | Vision: person / moving / static classification on the OAK-D | ⏳ not started (needs DepthAI on the robot); headless "person crosses" scenario only checks stop-and-wait |
 | 5 | Rerouting: blocked edges, replan, clean fault, expiry, log, GUI | ✅ graph replan / fault / expiry / log / GUI built. ⏳ off-path detour with the mask, operator "clear edge" button |
-| — | 7 Gazebo scenarios (checkpoint 2) | ✅ **7/7 pass headless**; **Gazebo + Nav2 + Collision Monitor runs pass** for normal, blocked top / bottom / both / spur, person, stop distance (2026-11-30, §8) - real robot next ([`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md)) |
+| — | 7 Gazebo scenarios (checkpoint 2) | ✅ **7/7 pass headless** (8/8 with `damaged_return`, 2026-12-25); **Gazebo + Nav2 + Collision Monitor runs pass** for normal, blocked top / bottom / both / spur, person, stop distance (2026-11-30, §8) - real robot next ([`ROBOT_TEST_PLAN.md`](ROBOT_TEST_PLAN.md)) |
 
 Everything below is in the frame of the map the robot localises on - the team's merged Room 101
 map `apex_mapping/Connor_Room101/maps/room101_merged.yaml` (**room frame**: origin at the floor's
@@ -62,7 +62,7 @@ mask: [`preferred_path_mask_preview.png`](../ros2_ws/src/apex_bringup/maps/apex_
 | Arrival at a station | The robot only has to get **in or partly in** the zone (depending on what stands in it) and **wait a little** - no laptops at the stations yet | zone polygons; `in_zone` arrival; `receipt_mode: auto`, **`receipt_auto_s: 15`** |
 | Left edge (drawn x 9.50, 0.55 m from the block) | **Move to x 9.00** (1.05 m clearance) | `route_graph.yaml` |
 | Wait time at a station | **15 s** | `job_timeouts.yaml` |
-| Damaged parts | **A separate bin spot**, marked later | no `return_bin` zone yet → damaged parts are taken off at the station and the operator confirms the count (`AWAIT_RETURN_CONFIRM` there) |
+| Damaged parts | **A separate bin spot**, marked later; **until then back to the drop-off** (team 2026-12-25) | `return_spot: dropoff` in `zones.yaml` → the robot brings damaged parts to the drop-off and waits (`AWAIT_RETURN_CONFIRM`, tray flat) until the operator has taken them off and confirmed the count; then it docks. Bin spot marked → add a zone, set `return_spot` to it. `return_spot: none` = taken off at the station (old behaviour). ⚠ RA-25 |
 | Simulation | Walls may be edited, the **map's dimensions must not change**; sim names should reflect the new map | Gazebo world `apex_room101` built from the map (same size / origin) |
 | Bottom edge | kept at y 2.26 as drawn (0.75 m clearance) | `route_graph.yaml` |
 
@@ -142,7 +142,9 @@ writes it where higher than the existing cost.
   needs a GeoJSON export of the same `route_graph.yaml`.
 * **Poses come from `zones.yaml`, never from code.** Aliases for the job machine: `transfer` /
   `transfer_staging` = drop-off stop / approach, `dock` = dock staging (the base docks itself from
-  there), `return_drop` = a `return_bin` zone once the team marks one.
+  there), `return_drop` = the zone named by `return_spot` (default: a `return_bin` zone if there is one, else the
+  drop-off; `none` = no return trip). The tilting tray is only used when the return spot is a `return_bin`
+  zone - at the drop-off the return is always manual (`SiteSetup.return_is_bin`, `JobMachine(return_bin=)`).
 * **The job** (`job_machine.py`, unchanged steps + two new ones):
   undock → drop-off (gravity chute loads, PLC handshake mode D) → station (shorter way) → **arrived when
   the footprint is in / partly in the zone** (also when Nav2 stopped short because of objects in it) →
@@ -297,7 +299,8 @@ world frame, so AMCL on `room101_merged.yaml` lines up 1:1.
 ## 9. Open items
 
 1. Drop-off line-up under the chute (team will specify) → stop pose + the < 20 cm docking exception **⚠ RA**.
-2. Return-bin spot (team will mark) → `return_bin` zone; until then damaged parts come off at the station.
+2. Return-bin spot (team will mark) → `return_bin` zone + `return_spot: <zone>`; until then damaged parts go
+   back to the drop-off and the operator takes them off there (2026-12-25, ⚠ RA-25).
 3. SlowZone size / ratio (proposed 0.60 m, 40 %).
 4. OAK-D: DepthAI topic names on the real robot; person detector model + frame rate on the camera (Part 4).
 5. Off-path detour with the mask; operator "clear edge" in the GUI (Part 5).

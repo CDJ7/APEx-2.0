@@ -66,7 +66,8 @@ class LocalJobLink(JobLink):
         self.poses = dict(self.site.poses)
         self.tilt = InProcessTilt()          # the motorised return tray on the robot (simulated)
         self.machine = JobMachine(self.nav, self.plc, self.site.router, self.poses, timeouts, policy,
-                                  on_event=self._on_machine_event, tilt=self.tilt, in_zone=self.site.in_zone)
+                                  on_event=self._on_machine_event, tilt=self.tilt, in_zone=self.site.in_zone,
+                                  return_bin=self.site.return_is_bin)
         self.time_scale = float(time_scale)
         self.period_s = period_s
         self._lock = threading.RLock()

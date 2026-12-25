@@ -9,7 +9,7 @@ APEx is the ENGR 4580 Senior Design I project in Mechatronics Engineering at Mid
 **TurtleBot integration checklist:** [`docs/TURTLEBOT_STATUS.md`](docs/TURTLEBOT_STATUS.md).
 **Room 101 - main path, three stations, routing, 20 cm stop, rerouting:** [`docs/ROUTE_LAYOUT.md`](docs/ROUTE_LAYOUT.md) -
 the team's drawing turned into a route graph + zones (checkpoint 1 approved); the robot now routes on it to
-**Station 1 / 2 / 3**, waits 15 s in the zone, docks and checks it is charging; seven scenarios pass headless
+**Station 1 / 2 / 3**, waits 15 s in the zone, docks and checks it is charging; eight scenarios pass headless (incl. damaged parts back to the drop-off)
 (animations in [`docs/sim/`](docs/sim/)) and **in Gazebo + Nav2** (2026-11-30, [`docs/sim/gazebo/`](docs/sim/gazebo/)).
 **Physical runs on December 1 and 2:** [test plan and results](docs/ROBOT_TEST_PLAN.md).
 **Picking the project up again?** Start with [`docs/DEV_NOTES.md`](docs/DEV_NOTES.md) - working

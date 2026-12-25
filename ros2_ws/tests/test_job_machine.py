@@ -18,7 +18,8 @@ DT = 0.1
 
 
 class Rig:
-    def __init__(self, faults=None, obstacles=(), timeouts=None, policy=None, tilt=True):
+    def __init__(self, faults=None, obstacles=(), timeouts=None, policy=None, tilt=True, return_bin=True,
+                 drop_poses=()):
         self.lab = LabModel.load()
         spec = TagSpec.load(CFG / "plc_tags.yaml")
         self.cell = CellModel(spec, "D", CellTiming(pick=2.0, convey=1.0), faults or FaultInjection())
@@ -26,12 +27,13 @@ class Rig:
         d = self.lab.poses["dock"]
         self.nav = KinematicNav(d.x, d.y, d.yaw, approach_s=2, dock_s=2,
                                 barriers=barriers_from_lab(self.lab, list(obstacles), self.lab.raw["corridor_width"]))
-        poses = {n: (p.x, p.y, p.yaw) for n, p in self.lab.poses.items()}
+        poses = {n: (p.x, p.y, p.yaw) for n, p in self.lab.poses.items() if n not in drop_poses}
         self.events = []
         self.tilt = InProcessTilt() if tilt else None
         self.m = JobMachine(self.nav, self.plc, LoopRouter(list(self.lab.corners.values())), poses,
                             timeouts or Timeouts(), policy or Policy(),
-                            on_event=lambda k, j, d: self.events.append((k, d)), tilt=self.tilt)
+                            on_event=lambda k, j, d: self.events.append((k, d)), tilt=self.tilt,
+                            return_bin=return_bin)
         self.now = 0.0
         self.writes = []
         orig = self.plc.write
@@ -166,6 +168,47 @@ def test_damaged_part_return_trip_manual_mode():
     assert r.cell.get("Return_Request") is False
     ret = [d for k, d in r.events if k == "return_confirmed"][0]
     assert ret["count"] == 2 and ret["discrepancy"] == 0
+
+
+def test_return_spot_without_a_bin_never_tilts_the_tray():
+    """Room 101 (team 2026-12-25): damaged parts go to the drop-off, which has no bin - with a tilt tray
+    connected the machine still uses the manual return, and the tray never leaves flat."""
+    r = Rig(policy=Policy(return_mode="tilt"), tilt=True, return_bin=False)
+    assert r.m.policy.return_mode == "manual"
+    r.m.submit(order(dest="station_b", lines=((10, 2),)))
+    tray = []
+
+    def worker(m):
+        tray.append(r.tilt.is_flat())
+        if m.step is Step.AWAIT_RECEIPT:
+            m.confirm_receipt(m.job.job_id, [{"ok": 1, "damaged": 1, "missing": 0}])
+        elif m.step is Step.AWAIT_RETURN_CONFIRM:
+            x, y, _ = r.nav.pose()
+            gx, gy, _ = r.m.poses["return_drop"]
+            assert abs(x - gx) < 0.3 and abs(y - gy) < 0.3       # waited at the return spot
+            m.confirm_return(m.job.job_id, 1)
+    assert r.run_until(done, worker)
+    assert all(tray) and "return_dump_started" not in r.kinds()
+
+
+def test_resume_without_a_return_spot_waits_where_the_robot_is():
+    """A fault while waiting for the return (no return spot) resumes into the return confirm, not a crash."""
+    r = Rig(policy=Policy(return_mode="manual"), tilt=False, drop_poses=("return_drop",))
+    r.m.submit(order(dest="station_b", lines=((10, 2),)))
+
+    def worker(m):
+        if m.step is Step.AWAIT_RECEIPT:
+            m.confirm_receipt(m.job.job_id, [{"ok": 1, "damaged": 1, "missing": 0}])
+    assert r.run_until(lambda m: m.step is Step.AWAIT_RETURN_CONFIRM, worker)
+    assert "return_at_station" in r.kinds()
+    r.m.stop("test")
+    assert r.m.step is Step.FAULT
+    r.m.reset_fault("test")
+    assert r.run_until(lambda m: m.step is Step.RESUME_WAIT, limit=r.now + 5)
+    r.m.resume("test")
+    assert r.m.step is Step.AWAIT_RETURN_CONFIRM
+    r.m.confirm_return(r.m.job.job_id, 1)
+    assert r.run_until(done)
 
 
 def test_receipt_must_add_up():

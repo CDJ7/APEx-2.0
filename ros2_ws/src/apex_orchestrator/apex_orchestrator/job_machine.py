@@ -168,7 +168,7 @@ class JobMachine:
                  timeouts: Timeouts | None = None, policy: Policy | None = None,
                  on_event: Callable[[str, Job | None, dict[str, Any]], None] | None = None,
                  tilt: Any = None, in_zone: Callable[[str, float, float], bool] | None = None,
-                 heartbeat_clock: Callable[[], float] | None = None):
+                 heartbeat_clock: Callable[[], float] | None = None, return_bin: bool = True):
         self.nav, self.plc, self.router, self.poses = nav, plc, router, poses
         self.t = timeouts or Timeouts()
         self.policy = policy or Policy()
@@ -180,6 +180,11 @@ class JobMachine:
         self.heartbeat_clock = heartbeat_clock
         if self.policy.return_mode == "tilt" and tilt is None:
             log.warning("return_mode 'tilt' but no tilt tray connected - using the manual return")
+            self.policy.return_mode = "manual"
+        if self.policy.return_mode == "tilt" and not return_bin:
+            # the return spot has no bin to tilt into (Room 101: the drop-off, team 2026-12-25) - never tip
+            # damaged parts onto the floor; the operator takes them off the flat tray and confirms
+            log.warning("return spot has no return bin - using the manual return (tray stays flat)")
             self.policy.return_mode = "manual"
         self.on_event = on_event or (lambda kind, job, data: None)
         self.queue: deque[Job] = deque()
@@ -232,8 +237,8 @@ class JobMachine:
             if "return_drop" in self.poses:
                 self._navigate("return_drop", self._return_step(), Step.NAV_TO_RETURN)
             else:
-                # no return-bin spot marked yet (team, 2026-11-29): the damaged parts are taken off here,
-                # at the station, and the operator confirms the count
+                # no return spot (zones.yaml ``return_spot: none``): the damaged parts are taken off here,
+                # at the station, and the operator confirms the count. Room 101 default: the drop-off.
                 self._write("Return_Request", True)
                 self._emit("return_at_station", job, damaged=job.damaged)
                 self._goto(Step.AWAIT_RETURN_CONFIRM)
@@ -294,10 +299,10 @@ class JobMachine:
             self._request_job()
         elif target is Step.NAV_TO_STATION and self.job:
             self._navigate(self.job.destination, Step.AWAIT_RECEIPT, Step.NAV_TO_STATION)
+        elif target is Step.NAV_TO_RETURN and "return_drop" not in self.poses:
+            self._goto(Step.AWAIT_RETURN_CONFIRM)           # no return spot: parts come off where the robot is
         elif target is Step.NAV_TO_RETURN:
             self._navigate("return_drop", self._return_step(), Step.NAV_TO_RETURN)
-        elif target is Step.NAV_TO_RETURN and "return_drop" not in self.poses:
-            self._goto(Step.AWAIT_RETURN_CONFIRM)
         elif target is Step.NAV_TO_DOCK:
             self._navigate("dock", Step.DOCKING, Step.NAV_TO_DOCK)
         else:

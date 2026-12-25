@@ -50,6 +50,7 @@ class Run:
     orders: list[str]
     expect: str                                   # "delivered" | "fault:<CODE>"
     person: bool = False
+    damaged: int = 0                              # > 0: the worker reports this many damaged (station receipt)
     frames: list[dict] = field(default_factory=list)
     events: list[tuple[float, str, dict]] = field(default_factory=list)
     result: dict = field(default_factory=dict)
@@ -66,13 +67,15 @@ SCENARIOS = [
         person=True),
     Run("stop_distance", "Wall across the bottom edge: stops 20 cm away, then reroutes", ["wall_test"], ["station_1"],
         "delivered"),
+    Run("damaged_return", "Damaged part: back to the drop-off, operator takes it off, then the dock", [],
+        ["station_2"], "delivered", damaged=1),
 ]
 
 
 def run(sc: Run, limit_s: float = 1500.0, record: bool = False) -> Run:
     spec = TagSpec.load(config_file("plc_tags.yaml"))
     timeouts, policy, router_cfg = load_job_config(config_file("job_timeouts.yaml"))
-    policy.receipt_mode = "auto"
+    policy.receipt_mode = "station" if sc.damaged else "auto"
     policy.return_mode = "manual"                     # no tilt tray in this run
     site = load_site("room101", router_cfg)
     stop_d = float(site.site.params.get("stop_distance", 0.20))
@@ -85,9 +88,11 @@ def run(sc: Run, limit_s: float = 1500.0, record: bool = False) -> Run:
     events: list[tuple[float, str, dict]] = []
     now = [0.0]
     machine = JobMachine(nav, plc, site.router, dict(site.poses), timeouts, policy,
-                         on_event=lambda k, j, d: events.append((now[0], k, dict(d))), in_zone=site.in_zone)
+                         on_event=lambda k, j, d: events.append((now[0], k, dict(d))), in_zone=site.in_zone,
+                         return_bin=site.return_is_bin)
     for i, dest in enumerate(sc.orders, 1):
-        machine.submit(Job(i, i, dest, [OrderLine("P-1001", 10, 1)]))
+        machine.submit(Job(i, i, dest, [OrderLine("P-1001", 10, 1 + sc.damaged)]))
+    returned_at: list[str] = []                  # zone the robot was in when the operator confirmed the return
     person = Barrier("person", 0, 0, 0, 0) if sc.person else None
     person_t0, py0 = None, 0.0
     stops: list[float] = []
@@ -114,6 +119,14 @@ def run(sc: Run, limit_s: float = 1500.0, record: bool = False) -> Run:
         elif nav.stop_gap is not None and stops:
             stops[-1] = (t, stops[-1][1])
         machine.tick(t)
+        if sc.damaged and machine.job is not None:
+            # the worker at the station reports the damaged part(s); the operator takes them off at the return spot
+            if machine.step is Step.AWAIT_RECEIPT:
+                machine.confirm_receipt(machine.job.job_id, [{"ok": 1, "damaged": sc.damaged, "missing": 0}])
+            elif machine.step is Step.AWAIT_RETURN_CONFIRM and t - machine.step_since > 5.0:
+                x, y, _ = nav.pose()
+                returned_at.append(next((n for n in site.site.zones if site.site.in_zone(x, y, n)), "nowhere"))
+                machine.confirm_return(machine.job.job_id, sc.damaged)
         if record and int(round(t * 10)) % 5 == 0:
             x, y, yaw = nav.pose()
             s = machine.snapshot()
@@ -131,11 +144,17 @@ def run(sc: Run, limit_s: float = 1500.0, record: bool = False) -> Run:
               "reroutes": kinds.count("rerouting"), "blocked": sorted(machine.snapshot().get("blocked_edges", {})),
               "auto_receipts": kinds.count("receipt_auto"), "charging_checked": "charging" in kinds,
               "stop_gaps_m": [round(g, 3) for _, g in stops][:6],
+              "returned": sum(e[2].get("count", 0) for e in events if e[1] == "return_confirmed"),
+              "returned_at": returned_at,
               "routes": [e[2].get("direction") for e in events if e[1] == "route"]}
     ok = (result["fault"] == sc.expect.split(":")[1]) if sc.expect.startswith("fault:") else \
         (result["delivered"] == len(sc.orders) and result["charging_checked"] and not result["fault"])
     if sc.name == "person":
         ok = ok and result["reroutes"] == 0 and bool(stops)
+    if sc.damaged:
+        rs = getattr(site.site, "return_spot", None) or "station"
+        ok = ok and result["returned"] == sc.damaged and returned_at == [rs] and \
+            "return_dump_started" not in kinds
     if sc.name == "stop_distance":
         ok = ok and bool(stops) and all(0.20 <= g <= 0.24 for _, g in stops)
     result["pass"] = bool(ok)

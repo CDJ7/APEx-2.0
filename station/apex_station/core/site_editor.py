@@ -621,6 +621,9 @@ class SiteEditor:
     def remove(self, zone: str) -> Version:
         if len(self.stations()) <= 1:
             raise EditError("The last station cannot be removed")
+        if zone == self.site.return_spot:
+            raise EditError(f"{self.name_of(zone)} is where damaged parts go back (return_spot in zones.yaml) - "
+                            "change return_spot first")
         return self._write(self._remove_texts(self.texts(), zone), "remove", zone, {"zone": zone, "removed": True})
 
     def rename(self, zone: str, name: str) -> Version:

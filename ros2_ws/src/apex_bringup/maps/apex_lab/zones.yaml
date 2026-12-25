@@ -15,7 +15,12 @@
 # zone) but its footprint overlaps the zone polygon, that counts as arrived.
 # At a station the robot waits receipt_auto_s (15 s, job_timeouts.yaml) and then counts the parts as
 # delivered - there are no laptops at the stations yet.
-# Damaged parts go to a separate return-bin spot the team will mark later (no return_bin zone yet).
+# Damaged parts (team, 2026-12-25): after the receipt the robot brings them to ``return_spot`` and waits
+# there until an operator has taken them off the tray and confirmed the count in the station HMI
+# (AWAIT_RETURN_CONFIRM, manual - no tilting tray yet). Default: the drop-off. When the team marks the
+# separate bin spot, add a zone for it and put its name here; ``none`` = taken off at the station.
+# ⚠ RA-25: the operator walks up to the drop-off beside the cell guarding (robot stopped, outside the guarding).
+return_spot: dropoff
 
 zones:
   dropoff:

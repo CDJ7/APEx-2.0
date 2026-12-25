@@ -601,7 +601,7 @@ class ReceiveView(QWidget):
                            "Muted", wrap=True)
         self.detail.body.addWidget(self.empty)
         self.detail.body.addStretch(1)
-        self.note = label("OK = loaded − damaged − missing. Damaged parts go back in the robot's return bin; missing "
+        self.note = label("OK = loaded − damaged − missing. Damaged parts ride back on the robot to the drop-off; missing "
                           "parts are recorded as a discrepancy. Stock and quarantine update automatically.",
                           "Faint", wrap=True)
         self.detail.body.addWidget(self.note)
@@ -677,7 +677,7 @@ class ReceiveView(QWidget):
         mis = sum(r.ln.missing for r in self._rows)
         bits = [f"{tot - dmg - mis} of {tot} OK"]
         if dmg:
-            bits.append(f"{dmg} damaged → return bin")
+            bits.append(f"{dmg} damaged → back to the drop-off")
         if mis:
             bits.append(f"{mis} missing → discrepancy")
         self.check.setText("  ·  ".join(bits))

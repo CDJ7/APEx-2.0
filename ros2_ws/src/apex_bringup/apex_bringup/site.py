@@ -40,6 +40,25 @@ def _resolve(entry: Any, base: Path) -> Path:
     return p if p.is_absolute() else base / p
 
 
+def _return_spot(raw: dict, zones: dict[str, "Zone"]) -> str | None:
+    """Where damaged parts go back (team 2026-12-25): ``return_spot: <zone>`` in zones.yaml (``none`` = taken off
+    at the station). Without the key: a ``kind: return_bin`` zone if there is one, else the drop-off."""
+    if "return_spot" in raw:
+        name = raw["return_spot"]
+        if name in (None, "none", "", False):
+            return None
+        if name not in zones:
+            raise ValueError(f"zones.yaml: return_spot '{name}' is not a zone ({', '.join(zones)})")
+        if zones[name].kind == "dock":
+            raise ValueError("zones.yaml: return_spot cannot be the dock")
+        return str(name)
+    for kind in ("return_bin", "dropoff"):
+        hit = next((n for n, z in zones.items() if z.kind == kind), None)
+        if hit:
+            return hit
+    return None
+
+
 def point_in_polygon(x: float, y: float, poly: list) -> bool:
     inside = False
     pts = [(float(p[0]), float(p[1])) for p in poly]
@@ -88,13 +107,15 @@ class Site:
     edge_kind: dict[str, str]
     zones: dict[str, Zone]
     keepout: list[dict]
+    return_spot: str | None = None          # zone where damaged parts are taken off (zones.yaml ``return_spot``)
 
     @classmethod
     def load(cls, graph: str | Path | None = None, zones: str | Path | None = None) -> "Site":
         gpath = Path(graph) if graph else SITE_DIR / "route_graph.yaml"
         zpath = Path(zones) if zones else gpath.parent / "zones.yaml"
         g = yaml.safe_load(gpath.read_text())
-        z = yaml.safe_load(zpath.read_text())["zones"]
+        zraw = yaml.safe_load(zpath.read_text())
+        z = zraw["zones"]
         nodes = {n: (float(v["xy"][0]), float(v["xy"][1])) for n, v in g["nodes"].items()}
         edges = {e: (v["from"], v["to"]) for e, v in g["edges"].items()}
         kinds = {e: v.get("kind", "loop") for e, v in g["edges"].items()}
@@ -107,7 +128,7 @@ class Site:
                           [tuple(p) for p in v.get("station_area", [])], v) for n, v in z.items()}
         params = g.get("params", {})
         return cls(g.get("frame", "map"), _resolve(g["map"], gpath.parent), params, nodes, edges, kinds, zones_,
-                   list(params.get("keepout", [])))
+                   list(params.get("keepout", [])), _return_spot(zraw, zones_))
 
     # ------------------------------------------------------------------ poses
     @property
@@ -130,14 +151,13 @@ class Site:
         if dock:
             out["dock"] = dock.approach            # staging: the base docks itself from here
             out["dock_pose"] = dock.stop
-        ret = next((z for z in self.zones.values() if z.kind == "return_bin"), None)
-        if ret:
-            out["return_drop"] = ret.stop
+        if self.return_spot:
+            out["return_drop"] = self.zones[self.return_spot].stop
         return out
 
     def zone_of_pose(self, pose_name: str) -> Zone | None:
         aliases = {"transfer": "dropoff", "transfer_staging": "dropoff", "dock": "dock", "dock_pose": "dock",
-                   "return_drop": "return_bin"}
+                   "return_drop": self.return_spot or "return_bin"}
         name = pose_name[:-len("_approach")] if pose_name.endswith("_approach") else pose_name
         name = aliases.get(name, name)
         if name in self.zones:

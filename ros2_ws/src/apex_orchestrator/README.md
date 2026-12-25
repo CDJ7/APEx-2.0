@@ -22,7 +22,7 @@ Full design, team decisions and results: [`docs/ROUTE_LAYOUT.md`](../../../docs/
 | `router.py` | no | `site:=lab`: two-direction routing round the loop corridor. Shorter direction first; a blockage is remembered as a **point in the corridor** for `blocked_ttl_s`, so every later route to any goal avoids it. |
 | `site_setup.py` | no | Builds router, poses (zones + aliases `transfer`, `transfer_staging`, `dock`, `return_drop`), zone-arrival test, dock pose and test obstacles for a site. One code path for the node, the HMI and the demos. |
 | `sim_nav.py` | no | `KinematicNav`: a headless robot that drives the waypoints at 0.31 m/s, **stops `stop_distance` (0.20 m) from an obstacle** (records the gap), reports BLOCKED after 20 s without progress, docks onto the dock pose and charges (`charger_ok` = False simulates a dead charger). |
-| `demo_site.py` | no | **Room 101 scenarios** (normal, blocked top / bottom / both / spur, person crossing, stop distance) - PASS/FAIL table, `--video <dir>` writes an animated GIF per scenario + `results.json` (`docs/sim/`). |
+| `demo_site.py` | no | **Room 101 scenarios** (normal, blocked top / bottom / both / spur, person crossing, stop distance, damaged return to the drop-off; 8/8 PASS 2026-12-25) - PASS/FAIL table, `--video <dir>` writes an animated GIF per scenario + `results.json` (`docs/sim/`). |
 | `config.py` | no | Loads `job_timeouts.yaml` into `Timeouts` / `Policy` / router settings. |
 | `demo.py` | no | Headless demos (full, reroute, return, shortfall) over the real PLC client + TCP cell simulator. |
 | `nav2_adapter.py` | yes | `NavPort` on TurtleBot4Navigator (Nav2 + Create 3 dock/undock). Uses only the **non-blocking** calls on its own worker thread so the 10 Hz job loop and the PLC heartbeat never stall. `obstacle_on_route()` looks up the latest global costmap (lethal / inscribed cells) along the rest of a route. Before every goal it waits (up to 15 s) for AMCL's `map -> odom` to be fresh again, so the first route after an undock does not go out while the lidar is still restarting (real robot 2026-12-01: that goal failed at once and faulted `NAV_BLOCKED`). |
@@ -47,8 +47,13 @@ NAV_TO_DOCK → DOCKING → CHARGE_CHECK → IDLE`, with `LOAD_SHORTFALL`, `FAUL
   `BatteryState` charging / full or positive current) up to `charge_check` (30 s) → re-dock up to
   `dock_retries` → fault `NOT_CHARGING`. Idle off the dock `idle_dock_s` (5 s) or battery below
   `battery_dock_pct` → back to the dock.
-* **No return-bin zone yet** (Room 101): damaged parts are taken off at the station
-  (`return_at_station`, `AWAIT_RETURN_CONFIRM` there) until the team marks a `return_bin` zone.
+* **Damaged parts go back to `return_spot`** (`zones.yaml`, Room 101: `dropoff`, team 2026-12-25): after the
+  receipt the robot drives there (`NAV_TO_RETURN`) and waits in `AWAIT_RETURN_CONFIRM` with `Return_Request`
+  set until the operator has taken them off and confirmed the count (`confirm_return`), then docks. The
+  drop-off has no bin, so `site_setup` sets `return_is_bin = False` and the job machine
+  (`JobMachine(return_bin=False)`) forces `return_mode: manual` even with a tilt tray connected - the tray
+  never tips parts onto the floor. `return_spot: none` = taken off at the station (`return_at_station`). A
+  fault while waiting resumes into the confirm at the same place. ⚠ RA-25
 In `RETURN_DUMP` the robot's tray tilts the damaged parts into the return bin
 (`AWAIT_RETURN_CONFIRM` replaces it only with `return_mode: manual`).
 

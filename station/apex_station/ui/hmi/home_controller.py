@@ -21,7 +21,7 @@ from apex_station.core.states import OrderStatus
 from apex_station.ui.bridge import run_in_background
 from apex_station.ui.hmi.home import HomeTab, QueueItem
 from apex_station.ui.hmi.live_model import (
-    alarms, obstacle_cause, obstacles_for_map, reroute_text, robot_text, route_steps,
+    alarms, obstacle_cause, obstacles_for_map, reroute_text, return_place, robot_text, route_steps,
 )
 from apex_station.ui.hmi.wait_estimate import (
     QueueEntry, SpeedMeter, WaitModel, estimate_queue, history_factor, path_remaining, polyline_length,
@@ -178,7 +178,8 @@ class HomeController(QObject):
         job, robot, cell, arm = (st.get(k, {}) or {} for k in ("job", "robot", "cell", "arm"))
         active = self.core.orders.by_job(job["job_id"]) if job.get("job_id") else None
         dest = active["destination"] if active else self.label_of.get(job.get("destination", ""), "")
-        head, badge, badge_key = robot_text(st if not stale else {}, dest)
+        ret = return_place(self.site) if self.site.return_spot else (dest or "the station")
+        head, badge, badge_key = robot_text(st if not stale else {}, dest, ret)
         detail = self._detail(job, robot, active)
         self.tab.status.set_robot(head, detail, badge, float(robot.get("battery", 0) or 0), bool(robot.get("docked")),
                                   (self.speed.value or 0.0) / max(self.model.time_scale, 1e-6)
@@ -288,7 +289,10 @@ class HomeController(QObject):
                            ("Cancel order", lambda: self._shortfall(oid, "cancel"), "danger")], "warn", "alert")
             return
         if step == "AWAIT_RETURN_CONFIRM" and oid:
-            a.show_action(f"Order #{oid}: empty the return bin", "Count the damaged parts you take out.",
+            where = return_place(self.site) if self.site.return_spot else (active["destination"] if active else
+                                                                            "the station")
+            a.show_action(f"Order #{oid}: damaged parts at {where}",
+                          "The robot is stopped. Take the damaged parts off its tray, then enter how many.",
                           [("Enter count…", lambda: self._return(oid), "primary")], "warn", "inbox")
             return
         delivered = self.core.orders.list(status=OrderStatus.DELIVERED.value, limit=10)
@@ -320,8 +324,8 @@ class HomeController(QObject):
 
     def _return(self, oid: int) -> None:
         expected = sum(d["quantity"] for d in self.core.orders.pending_returns(oid))
-        n, ok = QInputDialog.getInt(self.tab, "Return bin", f"Damaged parts reported: {expected}\n"
-                                    "How many did you take out of the return bin?", expected, 0, expected)
+        n, ok = QInputDialog.getInt(self.tab, "Damaged parts", f"Damaged parts reported: {expected}\n"
+                                    "How many did you take off the robot's tray?", expected, 0, expected)
         if ok:
             self._bg(lambda: self.core.confirm_return(oid, n, self.ctx.operator),
                      f"{n} damaged part(s) booked into quarantine")

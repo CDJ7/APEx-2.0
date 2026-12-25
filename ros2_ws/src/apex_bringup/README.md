@@ -165,7 +165,7 @@ open questions: [`docs/ROUTE_LAYOUT.md`](../../../docs/ROUTE_LAYOUT.md).
 | File | |
 |---|---|
 | `maps/apex_lab/route_graph.yaml` | main path: nodes + straight edges with ids (`kind: loop|spur`), robot radius 0.19, stop distance 0.20, mask settings - **hand-edited** |
-| `maps/apex_lab/zones.yaml` | drop-off, Station 1-3, dock: drawn station area, standing polygon, approach + stop pose - **hand-edited** |
+| `maps/apex_lab/zones.yaml` | drop-off, Station 1-3, dock: drawn station area, standing polygon, approach + stop pose; top-level `return_spot` (where damaged parts go back: `dropoff` / a `return_bin` zone / `none`) - **hand-edited** or with the station HMI's station editor |
 | `maps/apex_lab/scenarios.yaml` | test obstacles + which are present per scenario (Gazebo worlds, headless demos) - **hand-edited** |
 | `config/nav2_room101.yaml` | Collision Monitor StopZone (velocity polygon: footprint + 0.20 m in the direction of travel, small octagon when turning in place - ⚠ RA-23), SlowZone, lidar + OAK-D depth sources, inflation |
 | `maps/apex_lab/preferred_path_mask.{pgm,yaml}` | Nav2 KeepoutFilter mask, scale mode: 0 on the path → 35 % of lethal off it (never lethal) - generated |

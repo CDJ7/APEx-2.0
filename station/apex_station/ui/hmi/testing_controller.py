@@ -380,6 +380,9 @@ class TestingController(QObject):
                     bits.append(f"{res['reroutes']} reroute(s)")
                 if res["fault"]:
                     bits.append(res["fault"])
+                if res.get("returned"):
+                    at = ", ".join(res.get("returned_at") or [])
+                    bits.append(f"{res['returned']} damaged back at {at.replace('dropoff', 'drop-off')}")
                 if res["charging_checked"]:
                     bits.append("charging ✓")
                 if res["stop_gaps_m"]:

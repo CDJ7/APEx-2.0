@@ -157,3 +157,17 @@ def test_top_bar_shows_simulation_and_alarm_count(qapp, sim):
     win._set_alarms(alarms({"connected": False}))
     assert win.top.alarms.text().strip() == "1 alarm"
     win.close()
+
+
+def test_return_wording_names_the_drop_off():
+    """Team 2026-12-25: damaged parts go back to the drop-off - Home says where."""
+    from apex_bringup.site import Site
+    from apex_station.ui.hmi.live_model import return_place
+    site = Site.load()
+    assert return_place(site) == "the drop-off"
+    st = {"connected": True, "job": {"step": "AWAIT_RETURN_CONFIRM"}}
+    assert robot_text(st, "Station 2", return_place(site))[0] == "At the drop-off - take the damaged parts off"
+    st["job"]["step"] = "NAV_TO_RETURN"
+    assert robot_text(st, "Station 2", return_place(site))[0] == "Bringing damaged parts to the drop-off"
+    site.return_spot = None
+    assert return_place(site) == "the station"

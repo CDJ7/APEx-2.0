@@ -34,6 +34,7 @@ class SiteSetup:
     obstacles: dict[str, Barrier] = field(default_factory=dict)
     scenarios: dict[str, list[str]] = field(default_factory=dict)
     site: Any = None                                     # apex_bringup.site.Site (room101) or LabModel (lab)
+    return_is_bin: bool = True                           # return spot has a bin the tilt tray may tip into
 
     def barriers(self, names: list[str]) -> list[Barrier]:
         return [self.obstacles[n] for n in names]
@@ -64,8 +65,10 @@ def load_site(name: str = "room101", router_cfg: dict[str, Any] | None = None) -
                 (cx, cy), (sx, sy) = o["center"], o["size"][:2]
                 obstacles[n] = Barrier(n, cx - sx / 2, cx + sx / 2, cy - sy / 2, cy + sy / 2)
             scenarios = {k: list(v or []) for k, v in raw.get("scenarios", {}).items()}
+        rs = site.return_spot
         return SiteSetup("room101", router, poses, stations, labels, in_zone, dock.stop,
-                         (dock.approach[0], dock.approach[1]), obstacles, scenarios, site)
+                         (dock.approach[0], dock.approach[1]), obstacles, scenarios, site,
+                         return_is_bin=bool(rs) and site.zones[rs].kind == "return_bin")
     if name == "lab":
         from apex_bringup.lab_model import LabModel
         from apex_orchestrator.router import LoopRouter

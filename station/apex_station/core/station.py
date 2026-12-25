@@ -322,7 +322,10 @@ class StationCore:
                 self.bus.notify("success", f"Order #{oid} delivered to {order['destination']} (auto receipt)")
         elif kind == "return_at_station":
             self.bus.notify("info", f"Order #{oid}: take the damaged part(s) off the robot at {order['destination']} "
-                            "and confirm the count (no return-bin spot marked yet)")
+                            "and confirm the count (no return spot set)")
+        elif kind == "arrived" and data.get("target") == "return_drop":
+            self.bus.notify("warning", f"Order #{oid}: the robot is back with the damaged part(s) - take them off "
+                            "the tray and confirm the count")
         elif kind == "receipt_reminder":
             self.bus.notify("warning", f"Order #{oid} is still waiting for its receipt at {order['destination']}")
         elif kind == "job_cancelled":

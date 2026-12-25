@@ -73,7 +73,7 @@ python -m apex_station.app --db /tmp/hmi.db --no-rest --time-scale 8
    *Stop / slow zones*) the 0.39 m stop box and 0.60 m slow circle. Double-click + **Set start pose** puts
    the robot there (heading along the nearest path). **Box at picked point** adds a 0.4 m test box (this
    session only). **End manual test**: the job machine takes over again (sends the robot to the dock).
-8. **Testing → Scenarios → Run all**: the 7 headless Room 101 scenarios (real job machine + router,
+8. **Testing → Scenarios → Run all**: the 8 headless Room 101 scenarios (real job machine + router,
    kinematic robot) run in the background (~1 min); each row gets PASS / FAIL, what was measured (deliveries,
    reroutes, faults, stop gaps) and **Replay** (slider / Play on the map).
 9. **Testing → Mock cell**: the handshake LEDs and cell / KUKA tags (read-only; safety only shown).
@@ -183,7 +183,7 @@ SIMULATION / REAL ROBOT, the active-alarm count (click for the list), the user, 
 | **Home** | **new, live** | Vector map of Room 101 (CAD walls, faint furniture from the scan, FlexBase keepout, zones in their colours, route graph), robot with heading and its remaining path, blocked edges with the reason, test obstacles labelled (simulation: static / person; real robot: "not classified" until vision runs), reroute banner + history, pan / zoom / fit and layer toggles. Right: **needs you** strip, status (state, battery, dock, speed, job, connections, delivered today, quarantine, alarms), **order queue** (delivering now, next, later) with approximate waits |
 | **Order / Receive** | **new, live** | **Order**: searchable parts grid (Ctrl+F) with drawn icons, categories, stock bar (low / out of stock / manual pick), quantity steppers; cart with destination chips (defaults to `hmi.default_destination`, else the station used last here), PLC limits (`station.max_lines_per_order` lines, `max_units_per_order` parts per trip - Send is blocked over them), priority, requester (remembered), note; recent orders with **Reorder**. **Receive** (count on the tab): deliveries (robot here / waiting / on the way), OK = loaded − damaged − missing per line, **Part Received** (Ctrl+Enter; sent in the background - in ROS mode it is a service call). **History**: search, filters (open / closed / cancelled / discrepancies), lines, discrepancies, job timeline in plain words, Approve / Cancel / Reorder. **Inventory** and **Quarantine**: the existing pages |
 | *(admin)* | **new** | The user chip asks for the admin PIN (`hmi.admin_pin` in station.yaml; an accident lock, not security). Admin: change a part's icon and category (stored in `parts.icon` / `parts.category`; empty = guessed from the part number); **Home → Edit stations** (see "Station editing") |
-| **Testing** | **new, live** | MODE Simulation / Real robot (restart after a confirm). **Nav2 & map**: manual goals (zones, picked point), start pose, cancel, goal state + last stop gap, overlays (planned path, stop / slow zones; costmap not drawn yet), test obstacles (scenario barriers, a box at a picked point, remove all). **Scenarios**: the 7 Room 101 scenarios with results + replay. **Mock cell**: handshake LEDs, cell / KUKA tags, safety (read-only), fault injection, broken charger. **Logs & telemetry**: the Logs page + live telemetry and trends. **Sensors**, **Drive & Map**, **Robot & cell**: the existing pages |
+| **Testing** | **new, live** | MODE Simulation / Real robot (restart after a confirm). **Nav2 & map**: manual goals (zones, picked point), start pose, cancel, goal state + last stop gap, overlays (planned path, stop / slow zones; costmap not drawn yet), test obstacles (scenario barriers, a box at a picked point, remove all). **Scenarios**: the 8 Room 101 scenarios with results + replay. **Mock cell**: handshake LEDs, cell / KUKA tags, safety (read-only), fault injection, broken charger. **Logs & telemetry**: the Logs page + live telemetry and trends. **Sensors**, **Drive & Map**, **Robot & cell**: the existing pages |
 
 **Wait estimate** (`ui/hmi/wait_estimate.py`, shown as `≈`): route length along the route graph ÷ robot
 speed (measured while moving, else `hmi.wait.speed_mps`) + `load_s_per_part` × parts still to load +
@@ -400,6 +400,9 @@ python -m pytest station/tests -q        # 90 tests, ~30 s; GUI tests run offscr
   network with `rest.allowed_ips` set.
 * Testing tab on the real robot (`--link ros`): manual Nav2 goals there need orchestrator services that do
   not exist yet (the panel is disabled); the mock-cell view reads the real PLC tags only through the bridge.
+* Damaged parts back to the drop-off (`return_spot`, team 2026-12-25) - tested in the built-in simulation and the
+  `damaged_return` scenario only; on the real robot check that the cell holds the chute while the robot waits
+  there with `Return_Request` set (⚠ RA-25).
 * A station added with the editor has only been checked in software (map clearance, router, sim) - drive it
   on the real robot before using it for deliveries (⚠ RA-23: the clearance comes from the map; furniture
   moved since the scan is not seen).
