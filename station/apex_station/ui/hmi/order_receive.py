@@ -178,6 +178,7 @@ class PartsPanel(Panel):
         while self.grid.count():
             it = self.grid.takeAt(0)
             if it.widget():
+                it.widget().hide()
                 it.widget().deleteLater()
         cols = max(2, min(4, (self.width() - 40) // 250))
         for i, p in enumerate(self._parts):
@@ -244,6 +245,7 @@ class CartPanel(Panel):
         while self.lines.count():
             it = self.lines.takeAt(0)
             if it.widget():
+                it.widget().hide()
                 it.widget().deleteLater()
         units = 0
         for part, qty in lines:

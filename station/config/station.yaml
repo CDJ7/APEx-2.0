@@ -18,6 +18,15 @@ destinations:
   Station 2: station_2
   Station 3: station_3
 
+# Window style and Home-tab wait estimate (shown as approximate, refined from closed orders).
+ui:
+  style: hmi                           # hmi = restyled 3-tab HMI | classic = previous sidebar window
+hmi:
+  wait:
+    speed_mps: 0.22                    # nominal robot speed incl. slow zones (real robot; sim uses its own)
+    load_s_per_part: 8.0               # KUKA pick + chute drop per part [TBD at commissioning]
+    station_dwell_s: 15.0              # = receipt_auto_s in job_timeouts.yaml
+
 # How the station reaches the orchestrator.
 #   sim  - built-in simulation (job machine + cell simulator + kinematic robot in this process);
 #          runs anywhere, no ROS needed. Shows SIMULATION and SIMULATED SAFETY banners.

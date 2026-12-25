@@ -58,7 +58,7 @@ hardware still being built → `tilt:=none` by default on the real robot). Desig
 | TourBot building frame | Central Lobby tag = (0, 0); metres = (CAD inches − (16801.6, 1809.2)) · 0.0254; Room 101 room→building: rotate 16.00°, shift (1.4302, 13.2648) |
 | Job logic | `apex_orchestrator/job_machine.py` (states, timeouts, faults, RETURN_DUMP, interlocks), `router.py` (loop, both directions, remembered blockages), `nav2_adapter.py` (not run yet) |
 | PLC | `apex_plc_bridge` (only path to the PLC), tags in `apex_bringup/config/plc_tags.yaml`; `apex_cell_sim` simulates the cell with the same tags |
-| Station HMI | `station/` (PySide6; built-in sim or ROS link; REST API); pages incl. Sensors and Drive & Map (W A S D, SLAM) |
+| Station HMI | `station/` (PySide6; built-in sim or ROS link; REST API); pages incl. Sensors and Drive & Map (W A S D, SLAM). **Restyle in progress** (team brief 2026-12-25): `station/apex_station/ui/hmi/` - 3 tabs Home · Order / Receive · Testing, theme tokens in `tokens.py`, default window (`--ui classic` = old one); design approved, Home live; next Order / Receive, then Testing + station editing (admin PIN), then - only after GUI approval - routing from the YAML |
 | Mapping on the robot | `apex_mapping` (adapted from TourBot with permission, `NOTICE.md`), `docs/MAPPING_ON_ROBOT.md`, CAD tools `cad_blueprint` / `blueprint_merge` in `apex_bringup/blueprint.py` |
 | Map alignment | `align_map` (pairs + ICP) - not needed for maps merged into the blueprint once `flexbase_in_room` is measured (`maps/apex_lab_real.yaml`) |
 | Layout vs furniture | `layout_check [--search] [--at X Y YAW]` → png + json |

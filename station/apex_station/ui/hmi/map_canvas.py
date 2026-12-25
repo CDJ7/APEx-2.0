@@ -153,8 +153,9 @@ class _Robot(QGraphicsItem):
 
     def paint(self, p: QPainter, _o, _w=None) -> None:
         p.setRenderHint(QPainter.Antialiasing)
-        scale = p.worldTransform().m11()
-        r = max(self.r, 9.0 / max(abs(scale), 1e-6))          # >= 9 px on screen
+        w = p.worldTransform()
+        scale = math.hypot(w.m11(), w.m12())                   # rotation-proof (m11 alone is 0 at 90°)
+        r = max(self.r, 9.0 / max(scale, 1.0))                 # >= 9 px on screen
         glow = QColor(P.robot)
         glow.setAlphaF(0.18)
         p.setPen(Qt.NoPen)
@@ -402,6 +403,14 @@ class MapCanvas(QGraphicsView):
             self.scene().addItem(ring)
             self._marker = [ring]
 
+    def clear_reroute(self) -> None:
+        """The blockage has cleared: remove the ring and hide the banner (the note stays in the history)."""
+        for it in self._marker:
+            self.scene().removeItem(it)
+        self._marker = []
+        if self.overlay:
+            self.overlay.banner.hide()
+
     def set_layer_visible(self, layer: str, on: bool) -> None:
         for it in self._layers.get(layer, []):
             it.setVisible(on)
@@ -494,8 +503,23 @@ class _Banner(QFrame):
         self.text.setText(text)
         self.hist.setText(f"History ({count})")
         self.setFixedWidth(min(640, max(380, self.parent().width() - 360)))
-        self.adjustSize()
+        self.fit_height()
         self.show()
+
+
+def _fit_height(self) -> None:
+    """Height for the wrapped message at the banner's current width (layouts don't do this for overlays)."""
+    from PySide6.QtCore import QRect
+    from PySide6.QtGui import QFontMetrics
+    fixed = 12 + 18 + 10 + self.hist.sizeHint().width() + 10 + 30 + 8 + 10
+    avail = max(120, self.width() - fixed)
+    fm = QFontMetrics(self.text.font())
+    h = fm.boundingRect(QRect(0, 0, avail, 2000), int(Qt.TextWordWrap), self.text.text()).height()
+    self.text.setFixedHeight(h)
+    self.setFixedHeight(h + self.title.sizeHint().height() + 1 + 16 + 2)
+
+
+_Banner.fit_height = _fit_height
 
 
 class _Legend(QFrame):
@@ -530,6 +554,7 @@ class _Overlays:
         self.view = view
         vp = view.viewport()
         self.banner = _Banner(vp)
+        self.banner.hist.clicked.connect(self.show_history)
         self.legend = _Legend(vp, view.site)
         self.tools = QFrame(vp)
         self.tools.setStyleSheet(f"QFrame {{ background: {rgba(P.surface, .92)}; border: 1px solid {P.border};"
@@ -558,13 +583,28 @@ class _Overlays:
             self.layer_buttons[key] = b
             ll.addWidget(b)
 
+    def show_history(self) -> None:
+        """Reroute history (newest first, last 20) as a drop-down under the banner."""
+        from PySide6.QtWidgets import QMenu
+        menu = QMenu(self.banner)
+        menu.setStyleSheet(f"QMenu {{ background: {P.raised}; border: 1px solid {P.border_strong}; padding: 6px; }}"
+                           f"QMenu::item {{ padding: 6px 12px; color: {P.text}; }}"
+                           f"QMenu::item:disabled {{ color: {P.text_2}; }}")
+        if not self.view.history:
+            menu.addAction("No reroutes yet").setEnabled(False)
+        for note in self.view.history:
+            act = menu.addAction(f"{note.time}   {note.text}")
+            if note.at:
+                act.triggered.connect(lambda _c=False, at=note.at: self.view.centerOn(QPointF(*at)))
+        menu.exec(self.banner.mapToGlobal(self.banner.rect().bottomLeft()))
+
     def place(self) -> None:
         vp = self.view.viewport()
         w, h = vp.width(), vp.height()
         m = 12
         self.banner.move(m, m)
         self.banner.setFixedWidth(min(640, max(360, w - self.layers.sizeHint().width() - 3 * m)))
-        self.banner.adjustSize()
+        self.banner.fit_height()
         self.legend.adjustSize()
         self.legend.move(m, h - self.legend.height() - m)
         self.tools.adjustSize()

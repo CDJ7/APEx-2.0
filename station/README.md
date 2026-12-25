@@ -39,7 +39,30 @@ parts are loaded into an empty database. Everything is labelled **SIMULATION** /
 **SIMULATED SAFETY**. The *Robot & Cell* page has a simulation panel to inject cell faults
 (lost part, failed pick, no PLC ack, robot not detected) and to block a corridor.
 
-Useful options: `--db /tmp/test.db` (throw-away database), `--no-rest`, `--time-scale 10`.
+Useful options: `--db /tmp/test.db` (throw-away database), `--no-rest`, `--time-scale 10`,
+`--ui classic` (the previous sidebar window; `ui.style` in `station.yaml`, default `hmi`).
+
+### Testing the restyled HMI (no robot, no ROS)
+
+```bash
+cd apex-2.0/station
+python -m apex_station.app --db /tmp/hmi.db --no-rest --time-scale 8
+```
+
+1. **Order / Receive → Order & history**: send two or three orders to different stations.
+2. **Home**: the robot leaves the dock, loads at the drop-off and drives; the queue shows each order with
+   an approximate wait (`≈`), the status panel the robot's state, battery, speed and job.
+3. **Testing → Robot & cell → simulation panel**: tick *barrier top* while the robot drives to Station 2 -
+   Home shows the top path dashed red with "Blocked · static object", the obstacle, a red ring and the
+   banner "Top path blocked by a static object - rerouting via the bottom path" (*History* lists all
+   reroutes; the banner clears when the blockage expires).
+4. With `link.receipt_mode: station` (or a fault injected), the amber / red **needs you** strip above the
+   status offers the action (Receive, Reset fault, Resume, send / cancel a shortfall).
+5. Resize the window to a laptop size (1366 × 768): the right column hides the connections block (they
+   are in the top bar) and scrolls.
+
+Design mock-up of all three tabs with sample data (no simulation): `QT_QPA_PLATFORM=offscreen python
+tools/mockup.py [out_dir]`.
 
 ### With ROS 2 (Gazebo or the real robot)
 
@@ -89,7 +112,28 @@ team's real map ([`docs/ROUTE_LAYOUT.md`](../docs/ROUTE_LAYOUT.md)). `link.sim_s
 * **Robot & Cell map:** the real map, main path (blocked edges red), zones, FlexBase keepout, robot,
   route. Simulation panel: test obstacles from `scenarios.yaml` and a "charger broken" switch.
 
-## 2. Pages
+## 2. Window and pages
+
+**Restyled HMI (default, Station HMI Upgrade - in progress).** ISA-101 style: calm near-black / navy
+surfaces, colour only for status (green OK, amber warning, red alarm, grey offline) and electric blue for
+primary actions, the robot and its path. All colours, sizes and fonts are tokens in
+`apex_station/ui/hmi/tokens.py`. A fixed **top bar** shows Robot, PLC, KUKA and Network status,
+SIMULATION / REAL ROBOT, the active-alarm count (click for the list), the user, the clock and the software
+**STOP** (F12, not an E-stop). Three tabs (Ctrl+1..3):
+
+| Tab | State | What it shows |
+|---|---|---|
+| **Home** | **new, live** | Vector map of Room 101 (CAD walls, faint furniture from the scan, FlexBase keepout, zones in their colours, route graph), robot with heading and its remaining path, blocked edges with the reason, test obstacles labelled (simulation: static / person; real robot: "not classified" until vision runs), reroute banner + history, pan / zoom / fit and layer toggles. Right: **needs you** strip, status (state, battery, dock, speed, job, connections, delivered today, quarantine, alarms), **order queue** (delivering now, next, later) with approximate waits |
+| **Order / Receive** | existing pages for now | Order & history, Receive, Inventory, Quarantine (the pages below); the new ordering / receiving views come next |
+| **Testing** | existing pages for now | Robot & cell (with the simulation panel), Sensors, Drive & Map, Logs; Nav2 test controls, scenarios and mock cell come with station editing |
+
+**Wait estimate** (`ui/hmi/wait_estimate.py`, shown as `≈`): route length along the route graph ÷ robot
+speed (measured while moving, else `hmi.wait.speed_mps`) + `load_s_per_part` × parts still to load +
+`station_dwell_s` at each station; each later order adds station → drop-off, loading and drop-off →
+station. Once three orders have closed, the median measured / modelled drop-off → station time (clamped
+0.5-2) scales the driving terms.
+
+**Classic window** (`--ui classic`) - the previous sidebar window with these pages:
 
 | Page | What it is for |
 |---|---|
@@ -233,10 +277,14 @@ station/
 │   │   └── mapping.py       start / stop slam_toolbox, save the map (map_saver_cli)
 │   ├── net/rest_api.py      FastAPI for the workstation laptop
 │   └── ui/                  theme, widgets, bridge, map_view, actions, main_window, pages/*
+│       └── hmi/             restyled HMI: tokens (theme), icons (drawn line icons), components,
+│                            map_geometry + map_canvas (vector map), topbar, toast, home (+ home_controller,
+│                            live_model, wait_estimate), order_receive / testing (mock-up views), window
 ├── config/station.yaml
 ├── tests/                   pytest: flow, REST, GUI (offscreen), ROS link (rclpy stand-in)
 └── tools/
     ├── screenshots.py       renders docs/img/station_*.png
+    ├── mockup.py            renders the restyled HMI design mock-up (sample data)
     └── teleop_wasd.py       drive the real TurtleBot from the laptop keyboard (W A S D) - see
                              docs/TURTLEBOT_NETWORK.md, "Driving with the keyboard"
 ```
@@ -244,13 +292,16 @@ station/
 ## 8. Tests
 
 ```bash
-python -m pytest station/tests -q        # 42 tests, ~10 s; GUI tests run offscreen
+python -m pytest station/tests -q        # 61 tests, ~15 s; GUI tests run offscreen
 ```
 
 * `test_station_flow.py` - full order, receipt rules, damaged return to quarantine, shortfall
   send / cancel, cancel rules, fault Reset → Resume, operator STOP, validation, reroute.
 * `test_rest_api.py` - API key, IP allow-list, full order over HTTP, no PLC/safety endpoints.
 * `test_gui.py` - every page builds; receiving page closes an order; Robot & Cell shows a fault.
+* `test_hmi_home.py` - restyled HMI: wait estimates (queue position, loading, time scale, history factor),
+  route / reroute wording, alarms from the snapshot, map regression (robot at 90° blanked the map), the
+  live window following a delivery that reroutes round a blocked top path, top bar.
 * `test_sensors.py` - scan geometry and lidar mount yaw, rate meter, config modes; the Sensors
   page with sample data (live values, wrong-clock warning, no-feed notice, start buttons).
 * `test_drive.py` - keys -> velocity, the deadman gate, map rendering and zoom, mapping commands;

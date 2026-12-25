@@ -70,7 +70,8 @@ def build(app: QApplication):
         QueueItem(1045, "Station 2", "red", [(6, "Washer M5"), (2, "Spring")], "Pending", 760),
     ], "Wait ≈ path left ÷ 0.24 m/s + 25 s per part loaded + 15 s at each station · refines from history")
     home.action.show_action("Order #1041 at Station 1 needs receiving",
-                            "The robot left after 15 s (auto receipt). Check the parts and confirm.", "Receive")
+                            "The robot left after 15 s (auto receipt). Check the parts and confirm.",
+                            [("Receive", lambda: None, "primary")])
     stack.addWidget(home)
 
     # ---------------- Order / Receive

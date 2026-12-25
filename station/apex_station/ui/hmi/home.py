@@ -13,6 +13,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
 
+from apex_station.ui.hmi import icons
 from apex_station.ui.hmi.components import (
     Badge, Card, KeyValue, Led, Metric, MiniBar, Panel, Swatch, button, divider, hbox, icon_label, label,
     side_column, vbox,
@@ -108,6 +109,7 @@ class QueuePanel(Panel):
         while self.cards.count():
             it = self.cards.takeAt(0)
             if it.widget():
+                it.widget().hide()
                 it.widget().deleteLater()
         if not items:
             empty = label("No orders in the queue. New orders appear here with an estimated wait.", "Muted",
@@ -178,8 +180,8 @@ class StatusPanel(Panel):
         top.addWidget(self.robot_icon)
         col = QVBoxLayout()
         col.setSpacing(2)
-        self.state = label("-", "H2")
-        self.detail = label("-", "Muted")
+        self.state = label("-", "H2", wrap=True)
+        self.detail = label("-", "Muted", wrap=True)
         col.addWidget(self.state)
         col.addWidget(self.detail)
         top.addLayout(col, 1)
@@ -261,16 +263,16 @@ class StatusPanel(Panel):
 
 
 class ActionStrip(QFrame):
-    """'Needs you' strip above the queue: shown only when the job waits for a person (amber, not red)."""
+    """'Needs you' strip above the status: shown only when a person must act. Amber = waiting for someone,
+    red = fault (needs an operator reset)."""
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
-        self.setStyleSheet(f"ActionStrip {{ background: {rgba(P.warn, .08)}; border: 1px solid {rgba(P.warn, .45)};"
-                           f" border-left: 3px solid {P.warn}; border-radius: 8px; }}")
         lay = QHBoxLayout(self)
         lay.setContentsMargins(12, 10, 10, 10)
         lay.setSpacing(10)
-        lay.addWidget(icon_label("inbox", P.warn, 20))
+        self.icon = icon_label("inbox", P.warn, 20)
+        lay.addWidget(self.icon, 0, Qt.AlignTop)
         col = QVBoxLayout()
         col.setSpacing(1)
         self.title = QLabel()
@@ -279,24 +281,50 @@ class ActionStrip(QFrame):
         self.text = label("", "Muted", wrap=True)
         col.addWidget(self.title)
         col.addWidget(self.text)
+        self.buttons = QHBoxLayout()
+        self.buttons.setSpacing(6)
+        col.addSpacing(4)
+        col.addLayout(self.buttons)
         lay.addLayout(col, 1)
-        self.action = button("Open", "primary")
-        lay.addWidget(self.action)
+        self._key: tuple = ()
+        self._compact = False
+        self._style(P.warn)
         self.hide()
 
-    def set_compact(self, on: bool) -> None:
-        self.text.setVisible(not on)
+    def _style(self, c: str) -> None:
+        self.setStyleSheet(f"ActionStrip {{ background: {rgba(c, .08)}; border: 1px solid {rgba(c, .45)};"
+                           f" border-left: 3px solid {c}; border-radius: 8px; }}")
 
-    def show_action(self, title: str, text: str, action: str, slot: Callable[[], None] | None = None) -> None:
+    def set_compact(self, on: bool) -> None:
+        self._compact = on
+        self.text.setVisible(not on and bool(self.text.text()))
+
+    def show_action(self, title: str, text: str, actions: list[tuple[str, Callable[[], None], str]],
+                    severity: str = "warn", icon_name: str = "inbox") -> None:
+        """``actions`` = [(button text, slot, variant)]; rebuilt only when the content changes."""
+        key = (title, text, tuple(a[0] for a in actions), severity)
+        if key == self._key and self.isVisible():
+            return
+        self._key = key
+        c = P.alarm if severity == "alarm" else P.warn
+        self._style(c)
+        self.icon.setPixmap(icons.pixmap(icon_name, c, 20))
         self.title.setText(title)
         self.text.setText(text)
-        self.action.setText(action)
-        if getattr(self, "_slot", None):
-            self.action.clicked.disconnect(self._slot)
-        self._slot = slot
-        if slot:
-            self.action.clicked.connect(slot)
+        self.text.setVisible(bool(text) and not self._compact)
+        while self.buttons.count():
+            it = self.buttons.takeAt(0)
+            if it.widget():
+                it.widget().hide()
+                it.widget().deleteLater()
+        for txt, slot, variant in actions:
+            self.buttons.addWidget(button(txt, variant or None, slot))
+        self.buttons.addStretch(1)
         self.show()
+
+    def clear(self) -> None:
+        self._key = ()
+        self.hide()
 
 
 class HomeTab(QWidget):
