@@ -53,7 +53,7 @@ python -m apex_station.app --db /tmp/hmi.db --no-rest --time-scale 8
    adjust the steppers, press **Send order** (Ctrl+Enter). Send two or three orders to different stations.
 2. **Home**: the robot leaves the dock, loads at the drop-off and drives; the queue shows each order with
    an approximate wait (`≈`), the status panel the robot's state, battery, speed and job.
-3. **Testing → Robot & cell → simulation panel**: tick *barrier top* while the robot drives to Station 2 -
+3. **Testing → Nav2 & map → Test obstacles**: tick *Barrier · top path* while the robot drives to Station 2 -
    Home shows the top path dashed red with "Blocked · static object", the obstacle, a red ring and the
    banner "Top path blocked by a static object - rerouting via the bottom path" (*History* lists all
    reroutes; the banner clears when the blockage expires).
@@ -67,9 +67,59 @@ python -m apex_station.app --db /tmp/hmi.db --no-rest --time-scale 8
    part cards get a pencil to change the part's icon and category.
 6. Resize the window to a laptop size (1366 × 768): the right column hides the connections block (they
    are in the top bar) and scrolls.
+7. **Testing → Nav2 & map**, robot idle on the dock with no orders: **Start manual test** (pauses the job
+   machine; orders sent meanwhile wait), press a zone (*Station 2*) or double-click a map point and **Go to
+   point** - the robot undocks and drives along the route graph; the map shows the planned path and (chip
+   *Stop / slow zones*) the 0.39 m stop box and 0.60 m slow circle. Double-click + **Set start pose** puts
+   the robot there (heading along the nearest path). **Box at picked point** adds a 0.4 m test box (this
+   session only). **End manual test**: the job machine takes over again (sends the robot to the dock).
+8. **Testing → Scenarios → Run all**: the 7 headless Room 101 scenarios (real job machine + router,
+   kinematic robot) run in the background (~1 min); each row gets PASS / FAIL, what was measured (deliveries,
+   reroutes, faults, stop gaps) and **Replay** (slider / Play on the map).
+9. **Testing → Mock cell**: the handshake LEDs and cell / KUKA tags (read-only; safety only shown).
+   **Inject** a fault (*no_ack*, then send an order) - the job stops with a red fault on Home; **Clear
+   faults** removes the injection; the operator still resets. *Charger broken* makes `CHARGE_CHECK` fail.
+10. **Testing → Logs & telemetry**: audit log / job events / application log + status rate, pose, measured
+   speed, battery, distance driven, route, blocked edges and 2-minute speed / battery trends.
+11. **Home → Edit stations** (admin): see "Station editing" below.
 
 Design mock-up of all three tabs with sample data (no simulation): `QT_QPA_PLATFORM=offscreen python
 tools/mockup.py [out_dir]`.
+
+### Station editing (admin)
+
+**Home → Edit stations** asks for the admin PIN, then opens the editor: the Room 101 map, the station list
+(with open deliveries), version history.
+
+* **Add station**: double-click where the robot should **stop**. The editor proposes the whole station -
+  junction on the nearest main-path (loop) edge (an existing node within 0.20 m is reused, otherwise the
+  edge is split into `<edge>` + `<edge>_2`), approach node 0.40 m before the stop, spur `s<N>_spur`, a
+  0.70 m zone square round the stop, the station mark 1.2 × 0.3 m just beyond the robot's 0.39 m stop
+  distance, robot facing the mark - and lists every check. **Save** only when all pass:
+  * stop on mapped free floor, **robot radius 0.19 m + 0.20 m = 0.39 m** clear of every mapped object at the
+    stop and along the spur (from the map `room101_merged`, which is **only read**);
+  * 0.6-3 m off the main path; outside the FlexBase keepout; no overlap with another zone (stops ≥ 0.8 m
+    apart); the spur crosses no other path; unique name; a known colour;
+  * the router finds a route from the drop-off to the new stop.
+  The three existing stations pass the same checks (test).
+* **Move** (double-click the new stop), **Rename**, **Colour**, **Remove** - refused while the station has
+  an open delivery (Pending … Delivered). The last station cannot be removed.
+* **Saves** go to `ros2_ws/src/apex_bringup/maps/apex_lab/route_graph.yaml` + `zones.yaml` and the
+  `destinations` in `config/station.yaml` as line edits (comments kept), are re-read and checked, and rolled
+  back if anything is off. Before every save the three files are copied to `hmi.station_history`
+  (`station/data/station_history/<n>_<time>_<action>_<zone>/`, git-ignored); **Undo last change** puts the
+  newest copy back. After a save the generated files (`preferred_path_mask`, route report, labelled picture,
+  Room 101 Gazebo worlds) are rebuilt in the background so their `--check` stays green.
+* A new layout is used **after a restart** (the station, and `apex.launch.py` on the robot - they load the
+  files at start); closing the editor offers the restart. Routing policy is unchanged: stations are reached
+  exactly like stations 1-3.
+
+### Simulation / Real robot switch
+
+**Testing → MODE**: switching asks first, then restarts the station with `--link sim` or `--link ros` (all
+other command-line options kept). It is refused while a job or a manual test runs or any order is still
+open. On the real robot the simulation-only panels (manual test, test obstacles, fault injection) are
+disabled; the scenarios still run (they are headless).
 
 ### With ROS 2 (Gazebo or the real robot)
 
@@ -132,8 +182,8 @@ SIMULATION / REAL ROBOT, the active-alarm count (click for the list), the user, 
 |---|---|---|
 | **Home** | **new, live** | Vector map of Room 101 (CAD walls, faint furniture from the scan, FlexBase keepout, zones in their colours, route graph), robot with heading and its remaining path, blocked edges with the reason, test obstacles labelled (simulation: static / person; real robot: "not classified" until vision runs), reroute banner + history, pan / zoom / fit and layer toggles. Right: **needs you** strip, status (state, battery, dock, speed, job, connections, delivered today, quarantine, alarms), **order queue** (delivering now, next, later) with approximate waits |
 | **Order / Receive** | **new, live** | **Order**: searchable parts grid (Ctrl+F) with drawn icons, categories, stock bar (low / out of stock / manual pick), quantity steppers; cart with destination chips (defaults to `hmi.default_destination`, else the station used last here), PLC limits (`station.max_lines_per_order` lines, `max_units_per_order` parts per trip - Send is blocked over them), priority, requester (remembered), note; recent orders with **Reorder**. **Receive** (count on the tab): deliveries (robot here / waiting / on the way), OK = loaded − damaged − missing per line, **Part Received** (Ctrl+Enter; sent in the background - in ROS mode it is a service call). **History**: search, filters (open / closed / cancelled / discrepancies), lines, discrepancies, job timeline in plain words, Approve / Cancel / Reorder. **Inventory** and **Quarantine**: the existing pages |
-| *(admin)* | **new** | The user chip asks for the admin PIN (`hmi.admin_pin` in station.yaml; an accident lock, not security). Admin: change a part's icon and category (stored in `parts.icon` / `parts.category`; empty = guessed from the part number); station editing follows |
-| **Testing** | existing pages for now | Robot & cell (with the simulation panel), Sensors, Drive & Map, Logs; Nav2 test controls, scenarios and mock cell come with station editing |
+| *(admin)* | **new** | The user chip asks for the admin PIN (`hmi.admin_pin` in station.yaml; an accident lock, not security). Admin: change a part's icon and category (stored in `parts.icon` / `parts.category`; empty = guessed from the part number); **Home → Edit stations** (see "Station editing") |
+| **Testing** | **new, live** | MODE Simulation / Real robot (restart after a confirm). **Nav2 & map**: manual goals (zones, picked point), start pose, cancel, goal state + last stop gap, overlays (planned path, stop / slow zones; costmap not drawn yet), test obstacles (scenario barriers, a box at a picked point, remove all). **Scenarios**: the 7 Room 101 scenarios with results + replay. **Mock cell**: handshake LEDs, cell / KUKA tags, safety (read-only), fault injection, broken charger. **Logs & telemetry**: the Logs page + live telemetry and trends. **Sensors**, **Drive & Map**, **Robot & cell**: the existing pages |
 
 **Wait estimate** (`ui/hmi/wait_estimate.py`, shown as `≈`): route length along the route graph ÷ robot
 speed (measured while moving, else `hmi.wait.speed_mps`) + `load_s_per_part` × parts still to load +
@@ -248,7 +298,10 @@ curl -H "X-API-Key: change-me-apex-2" -H "Content-Type: application/json" -X POS
 | `station.seed_demo_data` | load demo parts into an empty database |
 | `station.max_lines_per_order` | = PLC array size in `plc_tags.yaml` (10) |
 | `station.max_units_per_order` | parts per trip `[TBD]` - bin size / 9 kg payload (Q-S4) |
-| `destinations` | display name → pose name in `lab.yaml` |
+| `destinations` | display name → zone in `maps/apex_lab/zones.yaml` (the station editor keeps it in step) |
+| `hmi.admin_pin` | admin PIN (part icons, station editing) - an accident lock, change it |
+| `hmi.default_destination` | preselected station on this computer (`""` = the last one used here) |
+| `hmi.station_history` | station editor backups (a copy of the 3 site files before every save) |
 | `link.mode` | `sim` (built-in simulation) or `ros` |
 | `link.sim_time_scale`, `link.ros_timeout_s` | simulation speed, service timeout |
 | `sensors.mode` | `"off"` (default) or `"ros"` - live lidar + camera on the Sensors page; quote `"off"` (plain `off` is a YAML boolean) |
@@ -273,11 +326,13 @@ station/
 │   │   ├── inventory.py     parts, part codes, quarantine, CSV
 │   │   ├── orders.py        order lifecycle + inventory booking rules
 │   │   ├── station.py       StationCore: business API, job submission, event booking
+│   │   ├── site_editor.py   station editing: proposals + checks, YAML line edits, history / undo
 │   │   ├── states.py        OrderStatus, PartStatus, DiscrepancyKind
 │   │   └── events.py        thread-safe event bus
 │   ├── links/
 │   │   ├── base.py          JobLink interface + status schema
-│   │   ├── local_link.py    built-in simulation (job machine + cell model + kinematic robot)
+│   │   ├── local_link.py    built-in simulation (job machine + cell model + kinematic robot; manual
+│   │   │                    nav tests test_begin / test_goto / test_set_pose / test_end, place_box)
 │   │   └── ros_link.py      ROS 2 client of apex_orchestrator / apex_plc_bridge
 │   ├── sensors/
 │   │   ├── feed.py          sensor frames, scan geometry, rate meter, "off" + sample feeds (no Qt, no ROS)
@@ -288,7 +343,8 @@ station/
 │       └── hmi/             restyled HMI: tokens (theme), icons (drawn line icons), components,
 │                            map_geometry + map_canvas (vector map), topbar, toast, home (+ home_controller,
 │                            live_model, wait_estimate), order_receive (+ order_controller, part_style),
-│                            admin (PIN), testing (mock-up views), window
+│                            admin (PIN), testing (+ testing_controller), station_editor (dialog),
+│                            window
 ├── config/station.yaml
 ├── tests/                   pytest: flow, REST, GUI (offscreen), ROS link (rclpy stand-in)
 └── tools/
@@ -301,7 +357,7 @@ station/
 ## 8. Tests
 
 ```bash
-python -m pytest station/tests -q        # 69 tests, ~20 s; GUI tests run offscreen
+python -m pytest station/tests -q        # 90 tests, ~30 s; GUI tests run offscreen
 ```
 
 * `test_station_flow.py` - full order, receipt rules, damaged return to quarantine, shortfall
@@ -316,6 +372,15 @@ python -m pytest station/tests -q        # 69 tests, ~20 s; GUI tests run offscr
   requester, note and lines and reserves stock; Reorder; search and categories; **Part Received** books
   OK / damaged / missing and the discrepancies (damaged + missing can never exceed what was loaded), the
   history filter and timeline; cancel returns stock; icon editing needs admin.
+* `test_hmi_testing.py` - restyled HMI Testing tab: manual goal to Station 2 (orders wait, then run), refused
+  while a job runs, point goal + start pose (keepout refused), test obstacles + picked box, fault injection,
+  telemetry, the mode switch (confirm, blocked by open orders, restart command keeps the other options), one
+  scenario in the background + replay; the station editor dialog (bad spot refused, add, undo, a station with
+  open deliveries locked) and the admin PIN gate.
+* `test_site_editor.py` - station editing on copies of the site files: the 3 existing stations pass the
+  checks; path-too-close / keepout / mapped-object spots refused; add → rename → recolour → move → remove,
+  the router reaches the new station, comments kept, five undos give byte-identical files; node reuse; a
+  failed verification restores the files; the last station stays.
 * `test_sensors.py` - scan geometry and lidar mount yaw, rate meter, config modes; the Sensors
   page with sample data (live values, wrong-clock warning, no-feed notice, start buttons).
 * `test_drive.py` - keys -> velocity, the deadman gate, map rendering and zoom, mapping commands;
@@ -333,3 +398,8 @@ python -m pytest station/tests -q        # 69 tests, ~20 s; GUI tests run offscr
 * The station GUI next to Gazebo (`--link ros`) for demos (a)-(c).
 * Touch-screen use at the station PC (button sizes), and the workstation laptop over the lab
   network with `rest.allowed_ips` set.
+* Testing tab on the real robot (`--link ros`): manual Nav2 goals there need orchestrator services that do
+  not exist yet (the panel is disabled); the mock-cell view reads the real PLC tags only through the bridge.
+* A station added with the editor has only been checked in software (map clearance, router, sim) - drive it
+  on the real robot before using it for deliveries (⚠ RA-23: the clearance comes from the map; furniture
+  moved since the scan is not seen).
