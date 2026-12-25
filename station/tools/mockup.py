@@ -20,7 +20,7 @@ from PySide6.QtWidgets import QApplication, QStackedWidget, QVBoxLayout, QWidget
 
 def build(app: QApplication):
     from apex_station.ui.hmi.home import HomeTab, QueueItem
-    from apex_station.ui.hmi.order_receive import OrderReceiveTab, PartInfo, ReceiveLine, StationChoice
+    from apex_station.ui.hmi.order_receive import Delivery, OrderReceiveTab, PartInfo, ReceiveLine, StationChoice
     from apex_station.ui.hmi.testing import TestingTab
     from apex_station.ui.hmi.topbar import TabStrip, TopBar
 
@@ -100,14 +100,15 @@ def build(app: QApplication):
                                  (1031, "Station 2", "red", "1× I/O board", "yesterday"),
                                  (1024, "Station 2", "red", "10× M3 nut · 2× Fuse", "Mon")])
     orr.nav.set_count(1, 1)
-    orr.receive.set_deliveries([(1041, "Station 1", "blue", "", "10× M3 nut · 2× Fuse 5 A · 1× Relay", True),
-                                (1042, "Station 2", "red", "In transit", "4× M5 bolt · 2× Bearing · 1× Relay", False)],
-                               1041)
-    orr.receive.set_order("Receive · order #1041 · Station 1",
-                          "Check each line, then press Part Received so the robot can leave. Damaged parts go back "
-                          "in the return bin.", "waiting 0:42",
-                          [ReceiveLine(byid[2], 10, 9, 1, 0), ReceiveLine(byid[7], 2, 2, 0, 0),
-                           ReceiveLine(byid[8], 1, 0, 0, 1)])
+    orr.receive.set_deliveries([Delivery(1041, "Station 1", "blue", "Robot here", "10× M3 nut · 2× Fuse 5 A · 1× Relay",
+                                         True, True),
+                                Delivery(1042, "Station 2", "red", "On the way", "4× M5 bolt · 2× Bearing · 1× Relay",
+                                         False)], 1041)
+    orr.receive.set_order(1041, "Receive order #1041", "Robot is at Station 1",
+                          "Check every part, set Damaged and Missing, then press Part Received - the robot leaves as "
+                          "soon as you confirm.", "0:42",
+                          [ReceiveLine(1, byid[2], 10, 9, 1, 0), ReceiveLine(2, byid[7], 2, 2, 0, 0),
+                           ReceiveLine(3, byid[8], 1, 0, 0, 1)])
     stack.addWidget(orr)
 
     # ---------------- Testing

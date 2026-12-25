@@ -8,6 +8,7 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 pytest.importorskip("PySide6")
 
+from PySide6.QtCore import Qt  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from apex_station.ui.bridge import QtBridge  # noqa: E402
@@ -102,9 +103,18 @@ def _window(sim):
     from apex_station.ui.hmi.window import HmiWindow
     bridge = QtBridge(sim.core.bus)
     win = HmiWindow(lambda t: AppContext(cfg=sim.core.cfg, core=sim.core, bridge=bridge, toasts=t))
+    win.setAttribute(Qt.WA_DeleteOnClose)   # free it on close (later theme changes would restyle live windows)
     win.resize(1600, 960)
     win.show()
     return win
+
+
+@pytest.fixture(autouse=True)
+def _free_windows():
+    """Closed windows are only deleted by the event loop; flush so later tests don't restyle them."""
+    yield
+    from PySide6.QtCore import QCoreApplication, QEvent
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
 
 
 def test_home_follows_a_rerouted_delivery(qapp, sim):

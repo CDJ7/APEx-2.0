@@ -49,7 +49,8 @@ cd apex-2.0/station
 python -m apex_station.app --db /tmp/hmi.db --no-rest --time-scale 8
 ```
 
-1. **Order / Receive → Order & history**: send two or three orders to different stations.
+1. **Order / Receive → Order**: pick a station, click **Add** on two or three parts (or double-click a card),
+   adjust the steppers, press **Send order** (Ctrl+Enter). Send two or three orders to different stations.
 2. **Home**: the robot leaves the dock, loads at the drop-off and drives; the queue shows each order with
    an approximate wait (`≈`), the status panel the robot's state, battery, speed and job.
 3. **Testing → Robot & cell → simulation panel**: tick *barrier top* while the robot drives to Station 2 -
@@ -58,7 +59,13 @@ python -m apex_station.app --db /tmp/hmi.db --no-rest --time-scale 8
    reroutes; the banner clears when the blockage expires).
 4. With `link.receipt_mode: station` (or a fault injected), the amber / red **needs you** strip above the
    status offers the action (Receive, Reset fault, Resume, send / cancel a shortfall).
-5. Resize the window to a laptop size (1366 × 768): the right column hides the connections block (they
+   **Receive** opens *Order / Receive → Receive*: set Damaged / Missing per line (OK follows), press
+   **Part Received** - the robot leaves; damaged parts go to the return bin, missing ones become a
+   discrepancy. *History* shows the order with its lines, discrepancies and timeline; *Reorder* refills the
+   cart.
+5. Click **Operator** in the top bar, enter the admin PIN (`hmi.admin_pin`, default `2580` - change it):
+   part cards get a pencil to change the part's icon and category.
+6. Resize the window to a laptop size (1366 × 768): the right column hides the connections block (they
    are in the top bar) and scrolls.
 
 Design mock-up of all three tabs with sample data (no simulation): `QT_QPA_PLATFORM=offscreen python
@@ -124,7 +131,8 @@ SIMULATION / REAL ROBOT, the active-alarm count (click for the list), the user, 
 | Tab | State | What it shows |
 |---|---|---|
 | **Home** | **new, live** | Vector map of Room 101 (CAD walls, faint furniture from the scan, FlexBase keepout, zones in their colours, route graph), robot with heading and its remaining path, blocked edges with the reason, test obstacles labelled (simulation: static / person; real robot: "not classified" until vision runs), reroute banner + history, pan / zoom / fit and layer toggles. Right: **needs you** strip, status (state, battery, dock, speed, job, connections, delivered today, quarantine, alarms), **order queue** (delivering now, next, later) with approximate waits |
-| **Order / Receive** | existing pages for now | Order & history, Receive, Inventory, Quarantine (the pages below); the new ordering / receiving views come next |
+| **Order / Receive** | **new, live** | **Order**: searchable parts grid (Ctrl+F) with drawn icons, categories, stock bar (low / out of stock / manual pick), quantity steppers; cart with destination chips (defaults to `hmi.default_destination`, else the station used last here), PLC limits (`station.max_lines_per_order` lines, `max_units_per_order` parts per trip - Send is blocked over them), priority, requester (remembered), note; recent orders with **Reorder**. **Receive** (count on the tab): deliveries (robot here / waiting / on the way), OK = loaded − damaged − missing per line, **Part Received** (Ctrl+Enter; sent in the background - in ROS mode it is a service call). **History**: search, filters (open / closed / cancelled / discrepancies), lines, discrepancies, job timeline in plain words, Approve / Cancel / Reorder. **Inventory** and **Quarantine**: the existing pages |
+| *(admin)* | **new** | The user chip asks for the admin PIN (`hmi.admin_pin` in station.yaml; an accident lock, not security). Admin: change a part's icon and category (stored in `parts.icon` / `parts.category`; empty = guessed from the part number); station editing follows |
 | **Testing** | existing pages for now | Robot & cell (with the simulation panel), Sensors, Drive & Map, Logs; Nav2 test controls, scenarios and mock cell come with station editing |
 
 **Wait estimate** (`ui/hmi/wait_estimate.py`, shown as `≈`): route length along the route graph ÷ robot
@@ -143,7 +151,7 @@ station. Once three orders have closed, the median measured / modelled drop-off 
 | **Robot & Cell** | Live map, job step with chute count, queue and fault text, **STOP / Reset / Resume**, TurtleBot battery / dock / pose, **return-tray state + Tray flat button**, the read-only FlexBase + KUKA summary, simulation panel (built-in simulation only: cell faults, tray jam, corridor barriers) |
 | **Drive & Map** | Manual driving of the real TurtleBot with **W A S D** (hold to drive, release = stop; off until *Driving enabled*; blocked while a job runs) and **SLAM mapping**: Start mapping (slam_toolbox on this computer), live map with the robot's pose, Save map (`~/apex_maps/<name>.yaml/.pgm`), Stop mapping. Camera and lidar alongside. See `docs/TURTLEBOT_NETWORK.md` |
 | **Sensors** | Read-only live view of the real TurtleBot (`--sensors ros`): OAK-D RGB preview and a top-down lidar plot (front up, range rings), with rate, age, **clock offset** (flags a wrong robot clock), point count and nearest obstacle. **Start lidar / Start camera** buttons (the robot stops both on the dock); nothing here moves the robot |
-| **Inventory** | Parts master data: slot, **PLC part code** (selects the KRL pick program; 0 = not in the cell), on hand, quarantine, reorder threshold; add / edit / audited stock adjustment / delete; CSV import & export |
+| **Inventory** | Parts master data: slot, **PLC part code** (selects the KRL pick program; 0 = not in the cell), on hand, quarantine, reorder threshold; add / edit / audited stock adjustment / delete; CSV import & export (columns include `category` and `icon` for the restyled parts grid) |
 | **Quarantine** | Discrepancies - *Damaged*, *Missing* (at delivery), *NotLoaded* (chute short count), *ReturnMismatch* - resolved with a note; not-loaded / missing parts that turn up can be restocked. Quarantine stock (damaged units, never restocked) with disposal |
 | **Logs** | Audit log (who, from where - `gui`, `rest:<ip>`, `orchestrator`), job events, live application log |
 
@@ -279,7 +287,8 @@ station/
 │   └── ui/                  theme, widgets, bridge, map_view, actions, main_window, pages/*
 │       └── hmi/             restyled HMI: tokens (theme), icons (drawn line icons), components,
 │                            map_geometry + map_canvas (vector map), topbar, toast, home (+ home_controller,
-│                            live_model, wait_estimate), order_receive / testing (mock-up views), window
+│                            live_model, wait_estimate), order_receive (+ order_controller, part_style),
+│                            admin (PIN), testing (mock-up views), window
 ├── config/station.yaml
 ├── tests/                   pytest: flow, REST, GUI (offscreen), ROS link (rclpy stand-in)
 └── tools/
@@ -292,7 +301,7 @@ station/
 ## 8. Tests
 
 ```bash
-python -m pytest station/tests -q        # 61 tests, ~15 s; GUI tests run offscreen
+python -m pytest station/tests -q        # 69 tests, ~20 s; GUI tests run offscreen
 ```
 
 * `test_station_flow.py` - full order, receipt rules, damaged return to quarantine, shortfall
@@ -302,6 +311,11 @@ python -m pytest station/tests -q        # 61 tests, ~15 s; GUI tests run offscr
 * `test_hmi_home.py` - restyled HMI: wait estimates (queue position, loading, time scale, history factor),
   route / reroute wording, alarms from the snapshot, map regression (robot at 90° blanked the map), the
   live window following a delivery that reroutes round a blocked top path, top bar.
+* `test_hmi_order.py` - restyled HMI Order / Receive: an old database gains `category` / `icon` (data kept),
+  icon guess and validation, admin PIN; the cart follows stock and the PLC limits; sending stores station,
+  requester, note and lines and reserves stock; Reorder; search and categories; **Part Received** books
+  OK / damaged / missing and the discrepancies (damaged + missing can never exceed what was loaded), the
+  history filter and timeline; cancel returns stock; icon editing needs admin.
 * `test_sensors.py` - scan geometry and lidar mount yaw, rate meter, config modes; the Sensors
   page with sample data (live values, wrong-clock warning, no-feed notice, start buttons).
 * `test_drive.py` - keys -> velocity, the deadman gate, map rendering and zoom, mapping commands;

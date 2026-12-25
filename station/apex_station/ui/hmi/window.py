@@ -1,8 +1,10 @@
 """The restyled station window: fixed top bar, three tabs (Home · Order / Receive · Testing).
 
-Home is the new live view. Until their new views are built, Order / Receive and Testing host the existing
-pages unchanged in function (orders, receiving, inventory, quarantine / robot & cell, sensors, drive & map,
-logs), each as a sub-view - nothing the old window could do is lost.
+Home and Order / Receive (Order · Receive · History) are the new views; Inventory and Quarantine stay the
+existing pages as sub-views of Order / Receive. Until its new views are built, Testing hosts the existing
+pages (robot & cell, sensors, drive & map, logs) - nothing the old window could do is lost.
+
+The user chip switches admin mode (PIN ``hmi.admin_pin`` in station.yaml): part icons now, station editing later.
 """
 
 from __future__ import annotations
@@ -15,10 +17,12 @@ from PySide6.QtWidgets import QMainWindow, QMenu, QStackedWidget, QVBoxLayout, Q
 
 from apex_station import __version__
 from apex_station.ui.bridge import run_in_background
+from apex_station.ui.hmi.admin import DEFAULT_PIN, AdminSession
 from apex_station.ui.hmi.home import HomeTab
 from apex_station.ui.hmi.home_controller import HomeController
 from apex_station.ui.hmi.live_model import Alarm, robot_text
-from apex_station.ui.hmi.order_receive import SubNav
+from apex_station.ui.hmi.order_controller import OrderController
+from apex_station.ui.hmi.order_receive import OrderReceiveTab, SubNav
 from apex_station.ui.hmi.tokens import P
 from apex_station.ui.hmi.toast import ToastStack
 from apex_station.ui.hmi.topbar import TabStrip, TopBar
@@ -94,13 +98,11 @@ class HmiWindow(QMainWindow):
         from apex_station.ui.pages.drive import DrivePage
         from apex_station.ui.pages.inventory import InventoryPage
         from apex_station.ui.pages.logs import LogsPage
-        from apex_station.ui.pages.orders import OrdersPage
         from apex_station.ui.pages.quarantine import QuarantinePage
-        from apex_station.ui.pages.receiving import ReceivingPage
         from apex_station.ui.pages.robot import RobotCellPage
         from apex_station.ui.pages.sensors import SensorsPage
-        self.order_tab = PagesTab([("Order & history", OrdersPage(self.ctx)), ("Receive", ReceivingPage(self.ctx)),
-                                   ("Inventory", InventoryPage(self.ctx)), ("Quarantine", QuarantinePage(self.ctx))])
+        self.admin = AdminSession(str(self.ctx.cfg.get("hmi.admin_pin", DEFAULT_PIN)), self)
+        self.order_tab = OrderReceiveTab(InventoryPage(self.ctx), QuarantinePage(self.ctx))
         self.test_tab = PagesTab([("Robot & cell", RobotCellPage(self.ctx, self.open_receive)),
                                   ("Sensors", SensorsPage(self.ctx)), ("Drive & Map", DrivePage(self.ctx)),
                                   ("Logs", LogsPage(self.ctx))])
@@ -108,11 +110,12 @@ class HmiWindow(QMainWindow):
         self.stack.addWidget(self.test_tab)
 
         self.home_ctl = HomeController(self.ctx, self.home, self.open_receive, self._notify, self._set_alarms)
+        self.order_ctl = OrderController(self.ctx, self.order_tab, self.home.map.site, self.admin, self._notify)
         self.tabs.changed.connect(self.show_tab)
         self.top.stop_pressed.connect(self._stop)
         self.top.alarms_clicked.connect(self._show_alarms)
-        self.top.user_clicked.connect(lambda: self.toasts.show(
-            "info", "Admin sign-in (station editing, part icons) comes with the station-editing step"))
+        self.top.user_clicked.connect(lambda: self.admin.toggle(self))
+        self.admin.changed.connect(self._admin_changed)
         self.ctx.bridge.notify.connect(self._notify)
         self._timer = QTimer(self)
         self._timer.timeout.connect(self._tick)
@@ -129,7 +132,12 @@ class HmiWindow(QMainWindow):
 
     def open_receive(self) -> None:
         self.show_tab(1)
-        self.order_tab.show_named("Receive")
+        self.order_tab.show_view(1)
+
+    def _admin_changed(self, on: bool) -> None:
+        self.top.user.set_user("Operator", on)
+        self.toasts.show("info", "Admin mode on - part icons can be changed (pencil on a part card); press the "
+                         "user chip again to leave" if on else "Admin mode off")
 
     # ------------------------------------------------------------------ top bar
     def _tick(self) -> None:
