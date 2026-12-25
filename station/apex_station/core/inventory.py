@@ -22,7 +22,8 @@ from apex_station.core.states import PartStatus
 log = logging.getLogger("station.inventory")
 
 CSV_FIELDS = ["part_number", "name", "description", "location", "part_code", "quantity", "reorder_threshold", "unit",
-              "status"]
+              "status", "category", "icon"]
+ICON_RE = re.compile(r"^[a-z_]{0,24}$")         # HMI line-icon key ('' = guessed from the part number)
 MAX_PART_CODE = 9999          # [TBD] matches the PLC / KRL program numbering
 PART_NUMBER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,39}$")
 
@@ -51,7 +52,7 @@ def _clean_part(data: dict[str, Any], partial: bool = False) -> dict[str, Any]:
         if not name or len(name) > 120:
             raise ValidationError("Name is required (max 120 characters)")
         out["name"] = name
-    for key, maxlen in (("description", 500), ("location", 60), ("unit", 12)):
+    for key, maxlen in (("description", 500), ("location", 60), ("unit", 12), ("category", 40)):
         if key in data or not partial:
             val = str(data.get(key, "") or ("ea" if key == "unit" else "")).strip()
             if len(val) > maxlen:
@@ -74,6 +75,11 @@ def _clean_part(data: dict[str, Any], partial: bool = False) -> dict[str, Any]:
         if not 0 <= code <= MAX_PART_CODE:
             raise ValidationError(f"part_code must be 0..{MAX_PART_CODE} (0 = not orderable through the cell)")
         out["part_code"] = code
+    if "icon" in data or not partial:
+        icon = str(data.get("icon", "") or "").strip().lower()
+        if not ICON_RE.match(icon):
+            raise ValidationError("icon must be an icon name (letters and _)")
+        out["icon"] = icon
     if "status" in data or not partial:
         status = str(data.get("status", PartStatus.ACTIVE.value) or PartStatus.ACTIVE.value).strip().title()
         if status not in {s.value for s in PartStatus}:
@@ -135,8 +141,8 @@ class InventoryService:
                 raise ValidationError(f"Part code {part['part_code']} is already used by another part")
             cur = c.execute(
                 "INSERT INTO parts(part_number,name,description,location,part_code,quantity,reorder_threshold,unit,status,"
-                "updated_at) VALUES (:part_number,:name,:description,:location,:part_code,:quantity,:reorder_threshold,"
-                ":unit,:status,:ts)", {**part, "ts": now_iso()})
+                "category,icon,updated_at) VALUES (:part_number,:name,:description,:location,:part_code,:quantity,"
+                ":reorder_threshold,:unit,:status,:category,:icon,:ts)", {**part, "ts": now_iso()})
             pid = cur.lastrowid
             self.db.audit(actor, source, "part.create", "part", pid, part, conn=c)
         self._changed()
@@ -256,19 +262,19 @@ class InventoryService:
         """Populate an empty database with realistic demo parts."""
         if self.db.scalar("SELECT COUNT(*) FROM parts"):
             return
-        demo = [   # part_number, name, description, shelf slot, part code, qty, reorder threshold
-            ("BRG-6204-2RS", "Ball bearing 6204-2RS", "20x47x14 mm sealed deep groove", "S1-A", 10, 40, 10),
-            ("BLT-M8x25", "Hex bolt M8x25 8.8", "DIN 933 zinc plated", "S1-B", 11, 120, 30),
-            ("NUT-M8", "Hex nut M8", "DIN 934 zinc plated", "S1-C", 12, 150, 30),
-            ("WSH-M8", "Flat washer M8", "DIN 125", "S1-D", 13, 25, 30),
-            ("SNS-PROX-M12", "Inductive sensor M12 PNP", "Sn 4 mm, NO, 3-wire", "S2-A", 20, 18, 5),
-            ("RLY-24VDC", "Relay 24 VDC 2CO", "Plug-in with socket", "S2-B", 21, 12, 6),
-            ("FUS-5A-5x20", "Fuse 5 A 5x20 mm", "Slow blow", "S2-C", 22, 64, 25),
-            ("CBL-M12-1M", "M12 cable 4-pin 1 m", "PUR, straight female", "S2-D", 23, 7, 10),
-            ("GRP-PAD-01", "Gripper finger pad", "Spare pad for the KUKA gripper", "S3-A", 30, 4, 2),
-            ("FLT-AIR-01", "Air filter cartridge", "Not stored in the cell - manual pick", "shelf B", 0, 3, 3),
+        demo = [   # part_number, name, description, shelf slot, part code, qty, reorder threshold, category, icon
+            ("BRG-6204-2RS", "Ball bearing 6204-2RS", "20x47x14 mm sealed deep groove", "S1-A", 10, 40, 10, "Motion", "bearing"),
+            ("BLT-M8x25", "Hex bolt M8x25 8.8", "DIN 933 zinc plated", "S1-B", 11, 120, 30, "Fasteners", "bolt"),
+            ("NUT-M8", "Hex nut M8", "DIN 934 zinc plated", "S1-C", 12, 150, 30, "Fasteners", "nut"),
+            ("WSH-M8", "Flat washer M8", "DIN 125", "S1-D", 13, 25, 30, "Fasteners", "washer"),
+            ("SNS-PROX-M12", "Inductive sensor M12 PNP", "Sn 4 mm, NO, 3-wire", "S2-A", 20, 18, 5, "Electrical", "sensor"),
+            ("RLY-24VDC", "Relay 24 VDC 2CO", "Plug-in with socket", "S2-B", 21, 12, 6, "Electrical", "relay"),
+            ("FUS-5A-5x20", "Fuse 5 A 5x20 mm", "Slow blow", "S2-C", 22, 64, 25, "Electrical", "fuse"),
+            ("CBL-M12-1M", "M12 cable 4-pin 1 m", "PUR, straight female", "S2-D", 23, 7, 10, "Electrical", "cable"),
+            ("GRP-PAD-01", "Gripper finger pad", "Spare pad for the KUKA gripper", "S3-A", 30, 4, 2, "Gripper", "pad"),
+            ("FLT-AIR-01", "Air filter cartridge", "Not stored in the cell - manual pick", "shelf B", 0, 3, 3, "Other", "box"),
         ]
-        for pn, name, desc, loc, code, qty, thr in demo:
+        for pn, name, desc, loc, code, qty, thr, cat, icon in demo:
             self.create({"part_number": pn, "name": name, "description": desc, "location": loc, "part_code": code,
-                         "quantity": qty, "reorder_threshold": thr}, "system", "seed")
+                         "quantity": qty, "reorder_threshold": thr, "category": cat, "icon": icon}, "system", "seed")
         log.info("seeded %d demo parts", len(demo))

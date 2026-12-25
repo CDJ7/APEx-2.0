@@ -25,7 +25,7 @@ from typing import Any, Iterator
 
 log = logging.getLogger("station.db")
 
-SCHEMA_VERSION = 1          # APEx 2.0 schema (fresh database; not compatible with the old AGV station)
+SCHEMA_VERSION = 2          # 2: parts.category + parts.icon (station HMI restyle); 1 -> 2 migrates in place
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS parts (
@@ -40,7 +40,9 @@ CREATE TABLE IF NOT EXISTS parts (
     reorder_threshold INTEGER NOT NULL DEFAULT 0 CHECK (reorder_threshold >= 0),
     unit              TEXT    NOT NULL DEFAULT 'ea',
     status            TEXT    NOT NULL DEFAULT 'Active',
-    updated_at        TEXT    NOT NULL
+    updated_at        TEXT    NOT NULL,
+    category          TEXT    NOT NULL DEFAULT '',     -- grouping in the parts grid ('' = guessed from the number)
+    icon              TEXT    NOT NULL DEFAULT ''      -- line icon key in the HMI ('' = guessed)
 );
 
 CREATE TABLE IF NOT EXISTS orders (
@@ -148,9 +150,19 @@ class Database:
             if self.path != ":memory:":
                 self._conn.execute("PRAGMA journal_mode = WAL")
             self._conn.executescript(SCHEMA)
+            self._migrate()
             self._conn.execute("INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)",
                                (str(SCHEMA_VERSION),))
+            self._conn.execute("UPDATE meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
         log.info("database ready path=%s", self.path)
+
+    def _migrate(self) -> None:
+        """Add columns newer versions need to an older database (never drops or rewrites data)."""
+        cols = {r[1] for r in self._conn.execute("PRAGMA table_info(parts)")}
+        for name in ("category", "icon"):
+            if name not in cols:
+                self._conn.execute(f"ALTER TABLE parts ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
+                log.info("database migrated: parts.%s added", name)
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
